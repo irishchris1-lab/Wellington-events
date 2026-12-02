@@ -4418,10 +4418,10 @@ const STATIC_EVENTS = [
     "url": "https://gather.rsvp/jxuhzmm",
     "cost": "Free entry, miniature train rides, face painting and festival shuttles. Food and crafts are sold separately.",
     "description": "The lagoon parade starts at 10 am with the Tongan Brass Band and Tautua Dance. Stage performances start at noon, and the miniature train runs 11 am–3 pm. Shop for food and crafts from Pacific community stalls. Free festival shuttles run from Porirua Station and Waitangirua Mall; the first station departure is 9:15 am and the last lagoon pickup is 4:30 pm. In bad weather the festival may move to the Porirua Cook Islands Hall, 14 Mentor Lane, Cannons Creek. Check the organiser’s update before leaving.",
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Aotea_Railway_at_the_Aotea_Lagoon.jpg/960px-Aotea_Railway_at_the_Aotea_Lagoon.jpg",
-    "imgAlt": "Yellow and blue miniature train at the Aotea Lagoon railway.",
-    "imgCredit": "Aotea Lagoon railway photo: Karora, Wikimedia Commons (public domain; venue photo)",
-    "imgSource": "https://commons.wikimedia.org/wiki/File:Aotea_Railway_at_the_Aotea_Lagoon.jpg",
+    "img": "images/events/pacific-nations-festival-poster-2026",
+    "imgAlt": "Porirua City Council poster for the Pacific Nations Festival on 5 December, 10 am to 4 pm at Aotea Lagoon.",
+    "imgCredit": "Official festival poster: Porirua City Council",
+    "imgSource": "https://poriruacity.govt.nz/discover-porirua/events/pacific-nations-festival/",
     "pick": false
   },
   {
