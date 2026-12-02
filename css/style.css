@@ -622,6 +622,20 @@
     .card-listing:hover .card-title a { text-decoration: underline; }
   }
 
+  /* Text-bearing artwork must stay readable, even in the compact mobile list. */
+  .card .card-img-artwork .card-img,
+  .highlight-card .card-img-artwork .card-img,
+  .event-panel-pick .card-img-artwork .card-img { object-fit: contain; transform: none; }
+  .event-panel-pick .card-img-artwork { margin-bottom: 12px; }
+  @media (max-width: 600px) {
+    .card.card-listing.card-fitted-artwork {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'image' 'body' 'actions' 'details';
+      grid-template-rows: auto 1fr auto auto;
+    }
+    .card-listing.card-fitted-artwork .card-img-wrap { aspect-ratio: 16 / 9; }
+  }
+
   /* ── EMPTY STATE ── */
   .empty { text-align: center; padding: 48px 20px; color: #bbb; }
 

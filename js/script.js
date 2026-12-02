@@ -157,25 +157,26 @@ const SECTION_TITLES = {
   // For locally-hosted images (path starts with "images/"), emit a <picture>
   // element with WebP source + JPEG fallback.  Pass useThumb=true to use the
   // 400 px thumbnail variant for listing cards and Picks.
-  function localImgHTML(base, altEsc, useThumb) {
+  function localImgHTML(base, altEsc, useThumb, fitClass) {
     const src = useThumb ? `${base}-thumb` : base;
-    return `<div class="card-img-wrap"><picture><source srcset="${src}.webp" type="image/webp"><img class="card-img" src="${src}.jpg" width="960" height="540" loading="lazy" decoding="async" onload="this.classList.add('loaded')" onerror="onImgError(this)" alt="${altEsc}"></picture></div>`;
+    return `<div class="card-img-wrap${fitClass}"><picture><source srcset="${src}.webp" type="image/webp"><img class="card-img" src="${src}.jpg" width="960" height="540" loading="lazy" decoding="async" onload="this.classList.add('loaded')" onerror="onImgError(this)" alt="${altEsc}"></picture></div>`;
   }
 
-  function cardImgHTML(url, alt, useThumb) {
+  function cardImgHTML(url, alt, useThumb, artwork = false) {
     if (!url) return '';
-    const altEsc = (alt || '').replace(/"/g, '&quot;');
+    const altEsc = escHtml(alt || '');
+    const fitClass = artwork ? ' card-img-artwork' : '';
 
     // Local repo image — no external request, no srcset needed
     if (url.startsWith('images/')) {
       const base = url.replace(/\.(webp|jpe?g|png)$/i, '');
-      return localImgHTML(base, altEsc, useThumb);
+      return localImgHTML(base, altEsc, useThumb, fitClass);
     }
 
     const esc = url.replace(/"/g, '&quot;');
     const ws = wikimediaSrcset(url);
     const srcsetAttr = ws ? ` srcset="${ws}" sizes="(max-width:640px) calc(100vw - 32px), 400px"` : '';
-    return `<div class="card-img-wrap"><img class="card-img" src="${esc}"${srcsetAttr} width="960" height="540" loading="lazy" decoding="async" onload="this.classList.add('loaded')" onerror="onImgError(this)" alt="${altEsc}"></div>`;
+    return `<div class="card-img-wrap${fitClass}"><img class="card-img" src="${esc}"${srcsetAttr} width="960" height="540" loading="lazy" decoding="async" onload="this.classList.add('loaded')" onerror="onImgError(this)" alt="${altEsc}"></div>`;
   }
 
   // ── Focus trap helpers ──
@@ -879,11 +880,17 @@ const SECTION_TITLES = {
     return `<button type="button" class="share-btn" aria-label="Share ${title}">${SHARE_ICON}<span class="share-btn-label">Share</span></button>`;
   }
 
+  function eventUsesFittedArtwork(ev) {
+    return ev.imgFit === 'contain' || ev.imgPoster === true;
+  }
+
   function eventPanelHTML(ev, panelId, titleId, pick = false) {
     const title = escHtml(ev.title);
     const actions = sourceEventLink(ev, 'Event website') + (pick ? shareButtonHTML(title) : '');
+    const artwork = pick && eventUsesFittedArtwork(ev) ? cardImgHTML(ev.img, ev.imgAlt || ev.title, false, true) : '';
     return `<div class="event-panel${pick ? ' event-panel-pick' : ''}" id="${panelId}" role="region" aria-labelledby="${titleId}" hidden${pick ? ` data-event-id="${escHtml(eventSlug(ev))}"` : ''}>
       ${pick ? `<div class="event-panel-header"><h3 class="card-title" id="${titleId}">${title}</h3><button type="button" class="event-panel-close" data-event-dismiss aria-controls="${panelId}">Hide details</button></div>` : ''}
+      ${artwork}
       ${eventDetailsHTML(ev)}
       ${actions ? `<div class="event-panel-actions">${actions}</div>` : ''}
     </div>`;
@@ -936,10 +943,10 @@ const SECTION_TITLES = {
     const titleHTML = `<a href="${eventHref(eventId)}" title="${title}" ${toggleAttrs}>${title}</a>`;
     const action = detail ? sourceEventLink(ev, 'View event', past)
       : `<button type="button" class="event-btn card-toggle" ${toggleAttrs} aria-describedby="${titleId}"><span>View event</span><span class="card-toggle-icon" aria-hidden="true"></span></button>`;
-    const image = ev.img ? cardImgHTML(ev.img, detail ? (ev.imgAlt || ev.title) : '', !detail && !ev.imgPoster)
+    const image = ev.img ? cardImgHTML(ev.img, detail ? (ev.imgAlt || ev.title) : '', !detail && !ev.imgPoster, eventUsesFittedArtwork(ev))
       : detail ? '' : '<div class="card-img-wrap img-failed" aria-hidden="true"></div>';
     return `
-      <article class="card card-${tierAttr} revealed${ev.imgPoster ? ' card-poster' : ''}${detail ? ' open' : ' card-listing'}" aria-labelledby="${titleId}" data-tier="${tierAttr}" data-region="${escHtml(region)}" data-event-id="${escHtml(eventId)}" ${idAttr} data-weekend="${escHtml(ev.weekend || '')}" data-day="${escHtml(ev.day || 'sat')}" data-date="${listingDate}" data-category="${eventCategory(ev)}" data-price-tier="${price.tier}"${ev.img ? ` data-img="${escHtml(ev.img)}"` : ''}${ev.imgGenerated ? ' data-img-generated="1"' : ''}${picked && !past ? ' data-pick="1"' : ''}${ev.indoor ? ' data-indoor="1"' : ''}>
+      <article class="card card-${tierAttr} revealed${ev.imgPoster ? ' card-poster' : ''}${eventUsesFittedArtwork(ev) ? ' card-fitted-artwork' : ''}${detail ? ' open' : ' card-listing'}" aria-labelledby="${titleId}" data-tier="${tierAttr}" data-region="${escHtml(region)}" data-event-id="${escHtml(eventId)}" ${idAttr} data-weekend="${escHtml(ev.weekend || '')}" data-day="${escHtml(ev.day || 'sat')}" data-date="${listingDate}" data-category="${eventCategory(ev)}" data-price-tier="${price.tier}"${ev.img ? ` data-img="${escHtml(ev.img)}"` : ''}${ev.imgGenerated ? ' data-img-generated="1"' : ''}${picked && !past ? ' data-pick="1"' : ''}${ev.indoor ? ' data-indoor="1"' : ''}>
         ${detail ? stripHtml : ''}
         ${image}
         <div class="card-body">
@@ -969,7 +976,7 @@ const SECTION_TITLES = {
       const date = eventDateInWeek(scheduleFor(event), week, now);
       const title = escHtml(event.title);
       const price = eventPrice(event, curatedEvents);
-      const image = cardImgHTML(event.img, '', true) || '<div class="card-img-wrap" aria-hidden="true"></div>';
+      const image = cardImgHTML(event.img, '', true, eventUsesFittedArtwork(event)) || '<div class="card-img-wrap" aria-hidden="true"></div>';
       const panelId = `pick-details-${escHtml(id)}`;
       cards.push(`<a class="highlight-card" href="${eventHref(id)}" title="${title}" data-event-toggle aria-expanded="false" aria-controls="${panelId}">
         ${image}
