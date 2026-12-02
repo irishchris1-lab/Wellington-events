@@ -842,6 +842,14 @@ const SECTION_TITLES = {
     return mapUrl && venue ? `<a href="${escHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">${venue}</a>` : venue;
   }
 
+  function imageAttributionHTML(ev) {
+    if (!ev.imgCredit) return '';
+    const source = safeUrl(ev.imgSource);
+    const license = safeUrl(ev.imgLicenseUrl);
+    const credit = escHtml(ev.imgCredit);
+    return `<p class="card-desc"><small>${source ? `<a href="${escHtml(source)}" target="_blank" rel="noopener noreferrer">${credit}</a>` : credit}${license && ev.imgLicense ? ` · <a href="${escHtml(license)}" target="_blank" rel="noopener noreferrer">${escHtml(ev.imgLicense)}</a>` : ''}</small></p>`;
+  }
+
   function eventDetailsHTML(ev, past = false) {
     const schedule = scheduleFor(ev);
     const dates = eventScheduleRange(schedule);
@@ -858,7 +866,8 @@ const SECTION_TITLES = {
     ].join('');
     return `${meta ? `<div class="card-meta">${meta}</div>` : ''}
       ${schedule.length && ev.occurrences?.length ? sessionDatesHTML(schedule) : ''}
-      ${ev.description ? `<div class="card-desc">${escHtml(ev.description)}</div>` : ''}`;
+      ${ev.description ? `<div class="card-desc">${escHtml(ev.description)}</div>` : ''}
+      ${imageAttributionHTML(ev)}`;
   }
 
   function sourceEventLink(ev, label, past = false) {
@@ -929,7 +938,7 @@ const SECTION_TITLES = {
     const titleHTML = `<a href="${eventHref(eventId)}" title="${title}" ${toggleAttrs}>${title}</a>`;
     const action = detail ? sourceEventLink(ev, 'View event', past)
       : `<button type="button" class="event-btn card-toggle" ${toggleAttrs} aria-describedby="${titleId}"><span>View event</span><span class="card-toggle-icon" aria-hidden="true"></span></button>`;
-    const image = ev.img ? cardImgHTML(ev.img, detail ? ev.title : '', !detail && !ev.imgPoster, ev.imgGenerated)
+    const image = ev.img ? cardImgHTML(ev.img, detail ? (ev.imgAlt || ev.title) : '', !detail && !ev.imgPoster, ev.imgGenerated)
       : detail ? '' : '<div class="card-img-wrap img-failed" aria-hidden="true"></div>';
     return `
       <article class="card card-${tierAttr} revealed${ev.imgPoster ? ' card-poster' : ''}${detail ? ' open' : ' card-listing'}" aria-labelledby="${titleId}" data-tier="${tierAttr}" data-region="${escHtml(region)}" data-event-id="${escHtml(eventId)}" ${idAttr} data-weekend="${escHtml(ev.weekend || '')}" data-day="${escHtml(ev.day || 'sat')}" data-date="${listingDate}" data-category="${eventCategory(ev)}" data-price-tier="${price.tier}"${ev.img ? ` data-img="${escHtml(ev.img)}"` : ''}${ev.imgGenerated ? ' data-img-generated="1"' : ''}${picked && !past ? ' data-pick="1"' : ''}${ev.indoor ? ' data-indoor="1"' : ''}>
