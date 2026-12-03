@@ -4637,6 +4637,7 @@ const STATIC_EVENTS = [
   {
     "title": "Kaitoke Anytime Bingo",
     "publicId": "kaitoke-anytime-bingo-2026",
+    "scheduleType": "ongoing",
     "date": "2026-12-01",
     "endDate": "2027-03-31",
     "region": "upper-hutt",
