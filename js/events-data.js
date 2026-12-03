@@ -4423,9 +4423,12 @@ const STATIC_EVENTS = [
     "url": "https://www.pkbhub.org.nz/whatson/christmas-on-the-field-yknmh",
     "cost": "Admission price not published.",
     "description": "Browse the kids’ market, hear live music and look out for Santa at this school-field celebration. Local food stalls will be there, and the organiser says it goes ahead rain or shine. Kāpiti Line buses replace trains between Porirua and Waikanae that day.",
-    "imgAlt": "Illustration of a small festive market on an imagined coastal school field.",
-    "img": "images/events/christmas-on-the-field-pukerua-bay-2026",
-    "imgGenerated": true,
+    "img": "https://images.squarespace-cdn.com/content/v1/66834f0df7d68f18b5d34ef0/1791929538642-Y8IO1YJZXRQTJQAT7EUY/Christmas%2BPoster%2B2026.jpg",
+    "imgAlt": "Christmas on the Field poster: Saturday 5 December, 3–7 pm, Pukerua Bay School field. Music, food and family fun.",
+    "imgCredit": "Official event poster: Pukerua Bay Hub",
+    "imgSource": "https://www.pkbhub.org.nz/whatson/christmas-on-the-field-yknmh",
+    "imgPoster": true,
+    "imgFit": "contain",
     "pick": false
   },
   {
