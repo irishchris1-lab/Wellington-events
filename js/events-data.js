@@ -4677,4 +4677,26 @@ const STATIC_EVENTS = [
     "description": "Find Pacific food stalls and food trucks outside, with crafts, clothing and packaged food inside Te Akapuanga. Porirua City Council lists extra parking at Cannons Creek School.",
     "pick": false
   },
+  {
+    "title": "Ōtaki Kids Christmas Market",
+    "publicId": "otaki-kids-christmas-market-2026",
+    "date": "2026-12-06",
+    "startTime": "10:00",
+    "endTime": "14:00",
+    "region": "kapiti",
+    "category": "festivals",
+    "type": "market",
+    "family": "Family",
+    "venue": "Ōtaki Market, Main Highway, Ōtaki",
+    "url": "https://www.otakiwomensclub.org/kidsmarket",
+    "priceUnknown": true,
+    "cost": "Visitor admission price not shown by the organiser; stallholder places are waitlisted.",
+    "description": "Browse stalls run by young makers aged 5–19. Their stalls can include handmade gifts, baking, toys and books. The outdoor market is opposite New World.",
+    "img": "https://static.wixstatic.com/media/db56cd_3bc6460f9e094877b0b252cc629de928~mv2.png",
+    "imgAlt": "Official Ōtaki Kids Christmas Market artwork with blue and red lettering on yellow.",
+    "imgFit": "contain",
+    "imgCredit": "Official artwork: Ōtaki Women’s Club Kids Market",
+    "imgSource": "https://www.otakiwomensclub.org/kidsmarket",
+    "pick": false
+  },
 ];
