@@ -148,7 +148,7 @@ const SECTION_TITLES = {
   }
 
   function setEagerImages() {
-    document.querySelectorAll('.event-home .card-listing img.card-img').forEach((img, i) => {
+    document.querySelectorAll('#highlightsTrack img.card-img').forEach((img, i) => {
       img.loading = i < 2 ? 'eager' : 'lazy';
       if (i === 0) img.setAttribute('fetchpriority', 'high');
     });
@@ -369,12 +369,17 @@ const SECTION_TITLES = {
 
   function syncFilterControls() {
     for (const [id, value] of [
-      ['regionFilter', currentRegion], ['categoryFilter', currentCategory], ['priceFilter', maxPriceLevel],
+      ['regionFilter', currentRegion], ['categoryFilter', currentCategory],
     ]) {
       const select = document.getElementById(id);
       select.value = String(value);
       select.classList.toggle('is-filtered', select.selectedOptions[0]?.defaultSelected === false);
     }
+    const slider = document.getElementById('priceFilter');
+    slider.value = String(maxPriceLevel);
+    const priceLabel = ['Free only', 'Under $30', 'Under $80', 'Any price'][maxPriceLevel];
+    slider.setAttribute('aria-valuetext', priceLabel);
+    document.getElementById('priceLabel').value = priceLabel;
     document.querySelectorAll('[data-date-filter]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.dateFilter === datePreset));
     });
@@ -887,7 +892,7 @@ const SECTION_TITLES = {
   function eventPanelHTML(ev, panelId, titleId, pick = false) {
     const title = escHtml(ev.title);
     const actions = sourceEventLink(ev, 'Event website') + (pick ? shareButtonHTML(title) : '');
-    const artwork = pick && eventUsesFittedArtwork(ev) ? cardImgHTML(ev.img, ev.imgAlt || ev.title, false, true) : '';
+    const artwork = (!pick || eventUsesFittedArtwork(ev)) ? cardImgHTML(ev.img, ev.imgAlt || ev.title, false, eventUsesFittedArtwork(ev)) : '';
     return `<div class="event-panel${pick ? ' event-panel-pick' : ''}" id="${panelId}" role="region" aria-labelledby="${titleId}" hidden${pick ? ` data-event-id="${escHtml(eventSlug(ev))}"` : ''}>
       ${pick ? `<div class="event-panel-header"><h3 class="card-title" id="${titleId}">${title}</h3><button type="button" class="event-panel-close" data-event-dismiss aria-controls="${panelId}">Hide details</button></div>` : ''}
       ${artwork}
@@ -943,8 +948,7 @@ const SECTION_TITLES = {
     const titleHTML = `<a href="${eventHref(eventId)}" title="${title}" ${toggleAttrs}>${title}</a>`;
     const action = detail ? sourceEventLink(ev, 'View event', past)
       : `<button type="button" class="event-btn card-toggle" ${toggleAttrs} aria-describedby="${titleId}"><span>View event</span><span class="card-toggle-icon" aria-hidden="true"></span></button>`;
-    const image = ev.img ? cardImgHTML(ev.img, detail ? (ev.imgAlt || ev.title) : '', !detail && !ev.imgPoster, eventUsesFittedArtwork(ev))
-      : detail ? '' : '<div class="card-img-wrap img-failed" aria-hidden="true"></div>';
+    const image = detail ? cardImgHTML(ev.img, ev.imgAlt || ev.title, false, eventUsesFittedArtwork(ev)) : '';
     return `
       <article class="card card-${tierAttr} revealed${ev.imgPoster ? ' card-poster' : ''}${eventUsesFittedArtwork(ev) ? ' card-fitted-artwork' : ''}${detail ? ' open' : ' card-listing'}" aria-labelledby="${titleId}" data-tier="${tierAttr}" data-region="${escHtml(region)}" data-event-id="${escHtml(eventId)}" ${idAttr} data-weekend="${escHtml(ev.weekend || '')}" data-day="${escHtml(ev.day || 'sat')}" data-date="${listingDate}" data-category="${eventCategory(ev)}" data-price-tier="${price.tier}"${ev.img ? ` data-img="${escHtml(ev.img)}"` : ''}${ev.imgGenerated ? ' data-img-generated="1"' : ''}${picked && !past ? ' data-pick="1"' : ''}${ev.indoor ? ' data-indoor="1"' : ''}>
         ${detail ? stripHtml : ''}
@@ -964,6 +968,24 @@ const SECTION_TITLES = {
       </article>`;
   }
 
+  function currentPick(track) {
+    return Math.round(track.scrollLeft / (track.clientWidth || 1));
+  }
+
+  function updatePickPosition() {
+    const track = document.getElementById('highlightsTrack');
+    const count = track.children.length;
+    document.getElementById('pickPosition').value = count ? (currentPick(track) + 1) + ' / ' + count : '';
+  }
+
+  function movePick(direction) {
+    const track = document.getElementById('highlightsTrack');
+    const count = track.children.length;
+    if (!count) return;
+    const index = (currentPick(track) + direction + count) % count;
+    track.scrollTo({ left: index * track.clientWidth, behavior: 'instant' });
+  }
+
   let renderedWeekendPicks = '';
 
   function renderWeekendPicks(now) {
@@ -976,12 +998,13 @@ const SECTION_TITLES = {
       const date = eventDateInWeek(scheduleFor(event), week, now);
       const title = escHtml(event.title);
       const price = eventPrice(event, curatedEvents);
-      const image = cardImgHTML(event.img, '', true, eventUsesFittedArtwork(event)) || '<div class="card-img-wrap" aria-hidden="true"></div>';
+      const image = cardImgHTML(event.img, event.imgAlt || '', false, eventUsesFittedArtwork(event)) || '<div class="card-img-wrap" aria-hidden="true"></div>';
       const panelId = `pick-details-${escHtml(id)}`;
       cards.push(`<a class="highlight-card" href="${eventHref(id)}" title="${title}" data-event-toggle aria-expanded="false" aria-controls="${panelId}">
         ${image}
         <div class="highlight-card-body">
           <div class="highlight-card-title">${title}</div>
+          <p class="pick-copy">${escHtml(event.description || event.venue || '')}</p>
           <div class="highlight-card-meta"><span>${listingDateHTML(event, date)}</span>${priceBadge(price.tier, price.estimated)}</div>
         </div>
       </a>`);
@@ -993,8 +1016,11 @@ const SECTION_TITLES = {
       document.getElementById('highlightsTrack').innerHTML = cardsHTML;
       document.getElementById('highlightsDetails').innerHTML = panelsHTML;
       renderedWeekendPicks = cardsHTML + panelsHTML;
+      document.getElementById('highlightsTrack').scrollLeft = 0;
     }
     document.getElementById('highlights-section').hidden = !cards.length;
+    document.getElementById('pickControls').hidden = cards.length < 2;
+    updatePickPosition();
   }
 
   function escHtml(str) {
@@ -1178,6 +1204,31 @@ const SECTION_TITLES = {
 
     on('main-content', 'click', toggleEventDetails);
 
+    const themeButtons = document.querySelectorAll('[data-mode]');
+    function applyTheme(mode) {
+      document.documentElement.dataset.theme = mode;
+      themeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+      document.querySelector('meta[name="theme-color"]').content = mode === 'night' ? '#20211f' : '#f8f6ef';
+    }
+    applyTheme(document.documentElement.dataset.theme || 'day');
+    themeButtons.forEach(button => button.addEventListener('click', () => {
+      applyTheme(button.dataset.mode);
+      try { localStorage.setItem('welly-theme', button.dataset.mode); } catch {}
+    }));
+    document.querySelectorAll('[data-jump]').forEach(button => button.addEventListener('click', () => {
+      if (currentSection !== 'events') showSection('events');
+      const target = document.getElementById(button.dataset.jump);
+      (target.hidden ? document.getElementById('upcomingHeading') : target).scrollIntoView();
+    }));
+    on('previousPick', 'click', () => movePick(-1));
+    on('nextPick', 'click', () => movePick(1));
+    on('highlightsTrack', 'scroll', updatePickPosition);
+    on('highlightsTrack', 'keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      movePick(event.key === 'ArrowRight' ? 1 : -1);
+    });
+
     // Header
     on('headerInstallBtn', 'click', () => handleInstallClick());
     on('mobileInfoBtn',    'click', () => toggleInfoPopover());
@@ -1200,7 +1251,7 @@ const SECTION_TITLES = {
     // Calendar filters share the same date range and results.
     on('regionFilter', 'change', e => { currentRegion = e.target.value; filterEvents(); });
     on('categoryFilter', 'change', e => { currentCategory = e.target.value; filterEvents(); });
-    on('priceFilter', 'change', e => { maxPriceLevel = Number(e.target.value); filterEvents(); });
+    on('priceFilter', 'input', e => { maxPriceLevel = Number(e.target.value); filterEvents(); });
     document.querySelectorAll('[data-date-filter]').forEach(btn =>
       btn.addEventListener('click', () => changeDatePreset(btn.dataset.dateFilter))
     );

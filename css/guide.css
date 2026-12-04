@@ -1,0 +1,87 @@
+:root {
+  --paper: #f8f6ef; --ink: #26261f; --sub: #626156;
+  --line: #bdbbb0; --accent: #8c3828; --panel: #efece2;
+  --teal: var(--accent); --teal2: var(--accent); --muted: var(--sub);
+  --serif: Georgia, 'Times New Roman', serif;
+  color-scheme: light;
+}
+:root[data-theme="night"] {
+  --paper: #20211f; --ink: #f3eee2; --sub: #c0bcb1;
+  --line: #64645a; --accent: #f2a28d; --panel: #2b2c28;
+  color-scheme: dark;
+}
+body {background:var(--paper); color:var(--ink); font:1rem/1.5 system-ui,sans-serif}
+.masthead, main.event-home, footer {width:min(1120px,91%); max-width:none; margin-inline:auto; padding-inline:0}
+.masthead-top,.section-nav,.switch,.footer-brand,.pick-controls {display:flex; align-items:center}
+.masthead-top {justify-content:space-between; border-bottom:1px solid; padding:14px 0 10px; font-size:.9rem}
+.switch {border:1px solid; border-radius:999px; padding:2px}
+.switch button {display:grid; place-items:center; width:42px; height:32px; border:0; border-radius:999px; background:transparent; color:inherit; cursor:pointer}
+.switch button[aria-pressed="true"] {background:var(--ink);color:var(--paper)}
+.masthead h1 {font:400 clamp(2.7rem,7.9vw,6.9rem)/1.04 var(--serif); letter-spacing:-.065em; margin:25px 0 7px}
+.masthead p {font:clamp(1.1rem,2vw,1.4rem)/1.5 var(--serif); color:var(--sub); margin-bottom:24px}
+.section-nav {gap:clamp(12px,3vw,28px); border-block:1px solid; flex-wrap:wrap}
+.section-nav button {border:0; background:none; color:inherit; cursor:pointer; font:inherit; font-size:.9rem; min-height:44px}
+.section-nav button:last-child {margin-left:auto}
+.section-nav button:hover,.section-nav button:first-child {color:var(--accent)}
+main.event-home {padding-top:30px; gap:32px}
+.home-section-heading,.card-title,.highlight-card-title,.section-intro h2 {font-family:var(--serif); font-weight:400; color:var(--ink);letter-spacing:-.035em}
+.home-section-heading {font-size:clamp(1.8rem,3.8vw,2.7rem); margin-bottom:14px}
+.highlights-track {gap:0; padding:0; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain}
+.highlight-card {flex:0 0 100%;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:0;box-shadow:none}
+.highlight-card .card-img-wrap {height:clamp(230px,27vw,330px);background:var(--panel)}
+.highlight-card-body {align-content:center;gap:12px;padding:clamp(20px,3vw,48px)}
+.highlight-card-title {display:block;font-size:clamp(1.9rem,3.6vw,3.4rem);line-height:1.05}
+.highlight-card-meta {order:-1;justify-content:flex-start;color:var(--accent);font-size:.9rem}
+.pick-copy {display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:1.12rem/1.5 var(--serif)}
+.pick-controls {justify-content:flex-end;gap:12px;margin-top:8px;font-size:.875rem}
+.pick-controls button {width:44px;height:36px;font-size:1.5rem;cursor:pointer}
+[hidden] {display:none!important}
+.pick-controls button,.event-filter-banner,.event-filter-field,.date-presets,.calendar-dialog,.calendar-control,.calendar-day,.newsletter-section,.event-panel-pick,.card,.dropdown-panel,.info-popover,.ios-install-modal,.install-banner {
+  background:var(--paper);color:var(--ink);border-color:var(--line);border-radius:0;box-shadow:none}
+.event-filter-banner {--filter-border:var(--line);--filter-active:var(--panel);padding:10px 0;gap:8px;border-inline:0}
+.date-preset,.event-filter-banner select,.event-filter-field span,.calendar-dialog button,.event-btn,.share-btn,.badge,.holiday-cta,.no-results-reset {border-radius:0;font-family:system-ui,sans-serif}
+.event-filter-banner select,.date-preset,.date-range-summary,.event-filter-field span,.calendar-dialog p,.calendar-dialog th,.calendar-dialog h2,.calendar-dialog h3,.meta-row,.meta-text,.card-desc {color:var(--sub)}
+.event-filter-banner select {background-color:var(--paper)}
+.filter-price {display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px}
+.filter-price input {width:100%;accent-color:var(--accent);cursor:pointer;order:1}
+.filter-price output {font-size:.85rem;color:var(--ink)}
+.calendar-apply,.calendar-dialog :is(.range-start,.range-end) .calendar-day {background:var(--ink);color:var(--paper)}
+.calendar-dialog .in-range,.calendar-dialog .calendar-day:hover {background:var(--panel);color:var(--ink)}
+.event-home .events-grid {grid-template-columns:minmax(0,1fr);gap:0}
+.event-home .card.card-listing {grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"body actions" "details details";grid-template-rows:auto auto;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--paper);transform:none;box-shadow:none}
+.card-listing .card-body {padding:12px 0}
+.card-listing .card-title {height:auto;font:400 clamp(1.2rem,2.2vw,1.65rem)/1.25 var(--serif)}
+.card-listing .card-top {justify-content:flex-start;gap:8px;height:auto}
+.card-cat {color:var(--sub)!important}
+.card-listing > .card-body .card-meta {height:auto;flex-direction:row;flex-wrap:wrap;gap:4px 12px}
+.card-listing > .card-body .card-desc {display:none}
+.card-listing .card-footer {border:0;align-items:center;padding:6px;gap:5px}
+.card-listing .event-panel {border-color:var(--line);padding:16px 0;max-width:76ch}
+.event-panel .card-img-wrap {width:min(100%,480px);aspect-ratio:16/9;margin-bottom:14px}
+.event-panel .card-img-artwork img.card-img {object-fit:contain}
+.event-panel .card-desc,.event-detail .card-desc {font:1.12rem/1.5 var(--serif);color:var(--ink)}
+.card .event-btn,.event-panel .event-btn,.newsletter-section .event-btn,.calendar-apply {background:var(--ink);color:var(--paper)}
+.event-home .day-label {color:var(--sub);letter-spacing:.08em}
+.event-home .day-label .pip,.card-strip {display:none}
+.event-home .day-label .line {background:var(--line)}
+footer {background:var(--paper);color:var(--sub);border-top:1px solid var(--ink);text-align:left;padding:18px 0 30px}
+footer .footer-links {display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px 16px}
+.footer-brand {margin-right:auto;color:var(--ink);font-size:.95rem}
+footer a,footer .social-icon-link {color:var(--ink);background:none}
+footer .social-icon-link {display:grid;place-items:center;width:44px;height:44px;border:0}
+[data-theme="night"] :is(.card-cat,.calendar-instructions,.calendar-selection,.dropdown-title,.dropdown-about p,.dropdown-contact,.install-banner-text strong,.ios-install-title,.ios-install-sub,.ios-install-steps,.no-results,.event-until) {color:var(--sub)!important}
+[data-theme="night"] #section-about div[style*="background"] {background:var(--panel)!important}
+[data-theme="night"] #section-about :is(p,strong,h2) {color:var(--ink)!important}
+@media(max-width:700px){
+  .highlight-card {grid-template-columns:1fr;align-content:start}
+  .highlight-card .card-img-wrap {height:210px}
+  .highlight-card-body {padding:20px}
+  .event-home .card.card-listing {grid-template-columns:1fr;grid-template-areas:"body" "actions" "details";grid-template-rows:auto auto auto}
+  .card-listing .card-footer {justify-content:flex-start;padding:0 0 10px}
+}
+@media(prefers-reduced-motion:reduce){html {scroll-behavior:auto}}
+.event-filter-field.filter-price > span {position:static}
+.filter-price::after {display:none}
+.filter-price {padding:4px 8px}
+.event-detail .card.card-featured {background:var(--panel);border:1px solid var(--line)}
+.dropdown-nav-btn,.dropdown-close {color:var(--ink);background:var(--panel)}
