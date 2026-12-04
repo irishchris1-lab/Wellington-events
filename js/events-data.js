@@ -2918,6 +2918,7 @@ const STATIC_EVENTS = [
     weekend: "2026-12-05",
     region: "porirua",
     category: "festivals",
+    priceTier: "Free",
     venue: "Battle Hill Farm Forest Park, 610 Paekākāriki Hill Road, Porirua",
     description: "Greater Wellington has cancelled the entire Saturday 5 December event because forecast gusts make the outdoor setup unsafe. The market, carols and Home Alone screening will not go ahead.",
     url: "https://www.gw.govt.nz/your-region/events-and-meetings/christmas-at-battle-hill/",
