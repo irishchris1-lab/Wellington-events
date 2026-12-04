@@ -168,26 +168,27 @@
 <main class="event-home" id="main-content" tabindex="-1">
 
 <section id="highlights-section" aria-labelledby="picksHeading" hidden>
-  <h2 class="home-section-heading" id="picksHeading">Weekend Picks</h2>
+  <h2 class="home-section-heading" id="picksHeading">Weekend picks</h2>
   <div class="highlights-track" id="highlightsTrack" tabindex="0" aria-label="Weekend picks carousel"></div>
   <div id="pickControls" class="pick-controls" hidden><button id="previousPick" aria-label="Previous weekend pick">‹</button><output id="pickPosition"></output><button id="nextPick" aria-label="Next weekend pick">›</button></div>
   <div id="highlightsDetails"></div>
 </section>
 
 <section class="upcoming-section" aria-labelledby="upcomingHeading">
-<h2 class="home-section-heading" id="upcomingHeading">Upcoming Events</h2>
+<h2 class="home-section-heading" id="upcomingHeading">Upcoming events</h2>
 <div class="event-filter-banner" id="eventDateFilters" role="group" aria-label="Upcoming event filters" tabindex="-1">
-  <div class="date-presets" id="datePresets" role="group" aria-label="Event dates" aria-describedby="dateRangeSummary">
-    <button type="button" class="date-preset" data-date-filter="this-week" aria-pressed="true">This Week</button>
-    <button type="button" class="date-preset" data-date-filter="next-week" aria-pressed="false">Next Week</button>
-    <button type="button" class="date-preset" data-date-filter="custom" aria-pressed="false" aria-expanded="false" aria-haspopup="dialog" aria-controls="customDates">Custom Dates</button>
-  </div>
-  <p class="date-range-summary" id="dateRangeSummary" aria-live="polite" aria-atomic="true"></p>
-
+  <label class="event-filter-field"><span>Day</span>
+    <select id="dayFilter" aria-describedby="dateRangeSummary">
+      <option value="this-week">This week</option><option value="next-week">Next week</option>
+      <optgroup id="dayOptions" label="Choose a day"></optgroup>
+      <option id="activeRange" value="custom" hidden></option><option value="choose">Custom dates…</option>
+    </select>
+  </label>
+  <p class="sr-only" id="dateRangeSummary" aria-live="polite"></p>
   <label class="event-filter-field filter-location">
-    <span>Location</span>
+    <span>Area</span>
     <select id="regionFilter">
-      <option value="all" selected>All regions</option>
+      <option value="all" selected>All areas</option>
       <option value="wellington">Wellington City</option>
       <option value="lower-hutt">Lower Hutt</option>
       <option value="upper-hutt">Upper Hutt</option>
@@ -249,7 +250,7 @@
 </section>
 
 <section aria-labelledby="onNowHeading" id="onNowEvents" hidden>
-  <h2 class="home-section-heading" id="onNowHeading">On Now in Wellington</h2>
+  <h2 class="home-section-heading" id="onNowHeading">On now in Wellington</h2>
   <div class="events-grid" id="onNowResults"></div>
 </section>
 

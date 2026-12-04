@@ -380,14 +380,27 @@ const SECTION_TITLES = {
     const priceLabel = ['Free only', 'Under $30', 'Under $80', 'Any price'][maxPriceLevel];
     slider.setAttribute('aria-valuetext', priceLabel);
     document.getElementById('priceLabel').value = priceLabel;
-    document.querySelectorAll('[data-date-filter]').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.dateFilter === datePreset));
-    });
-
     const range = selectedRange();
     const summary = document.getElementById('dateRangeSummary');
     const label = CALENDAR_DATE_LABEL.formatRange?.(calendarDay(range.start), calendarDay(range.end)) ?? rangeLabel(range);
     if (summary.textContent !== label) summary.textContent = label;
+    const select = document.getElementById('dayFilter');
+    const dayOptions = document.getElementById('dayOptions');
+    if (dayOptions.dataset.start !== currentToday) {
+      dayOptions.replaceChildren(...Array.from({ length: 7 }, (_, offset) => {
+        const date = addCalendarDays(currentToday, offset);
+        return new Option(EVENT_LISTING_DAY.format(calendarDay(date)), date);
+      }));
+      dayOptions.dataset.start = currentToday;
+    }
+    const activeRange = document.getElementById('activeRange');
+    activeRange.hidden = datePreset !== 'custom';
+    activeRange.textContent = label;
+    select.value = datePreset;
+    if (datePreset === 'custom' && range.start === range.end && dayOptions.querySelector('option[value="' + range.start + '"]')) {
+      select.value = range.start;
+      activeRange.hidden = true;
+    }
   }
 
   function filterEvents() {
@@ -517,7 +530,7 @@ const SECTION_TITLES = {
     pickingEnd = false;
     renderDatePicker();
     document.getElementById('customDates').showModal();
-    document.querySelector('[data-date-filter="custom"]').setAttribute('aria-expanded', 'true');
+
     document.querySelector('#calendarDays [tabindex="0"]')?.focus();
   }
 
@@ -664,7 +677,7 @@ const SECTION_TITLES = {
   // Elsewhere: copy the link.
   async function shareEvent(card) {
     const url = eventLink(card);
-    const title = card.querySelector('.card-title')?.textContent.trim() || "What's On Wellington";
+    const title = card.querySelector('.card-title, .row-title')?.textContent.trim() || "What's On Wellington";
     const firstMeta = card.querySelector('.meta-row');
     let when = (firstMeta?.querySelector('.meta-text') || firstMeta)?.textContent.replace(/^[🕐📅]/u, '').trim() || '';
     // Times like "5:00 pm" need the date in front to make sense in a message
@@ -891,7 +904,7 @@ const SECTION_TITLES = {
 
   function eventPanelHTML(ev, panelId, titleId, pick = false) {
     const title = escHtml(ev.title);
-    const actions = sourceEventLink(ev, 'Event website') + (pick ? shareButtonHTML(title) : '');
+    const actions = sourceEventLink(ev, 'Event website') + shareButtonHTML(title);
     const artwork = (!pick || eventUsesFittedArtwork(ev)) ? cardImgHTML(ev.img, ev.imgAlt || ev.title, false, eventUsesFittedArtwork(ev)) : '';
     return `<div class="event-panel${pick ? ' event-panel-pick' : ''}" id="${panelId}" role="region" aria-labelledby="${titleId}" hidden${pick ? ` data-event-id="${escHtml(eventSlug(ev))}"` : ''}>
       ${pick ? `<div class="event-panel-header"><h3 class="card-title" id="${titleId}">${title}</h3><button type="button" class="event-panel-close" data-event-dismiss aria-controls="${panelId}">Hide details</button></div>` : ''}
@@ -933,38 +946,36 @@ const SECTION_TITLES = {
     }
     const badgesHtml = `<div class="card-badges">${badgeParts.join('')}</div>`;
 
-    const venue = escHtml(ev.venue || '');
-    const ongoing = eventScheduleType(ev) === 'ongoing';
-    const schedule = scheduleFor(ev);
-    const weekday = !detail && !ongoing ? EVENT_WEEKDAYS[calendarDay(listingDate).getUTCDay()] : '';
-    const period = weekday && schedule.find(slot => slot.start <= listingDate &&
-      (!slot.end || listingDate <= slot.end) && (!slot.days || slot.days.includes(weekday)));
-    const hours = period?.opening && formatEventClock(period.opening);
-    const meta = detail ? '' : `<div class="meta-row${ongoing ? ' event-until' : ''}"><span class="meta-icon" aria-hidden="true">📅</span><span class="meta-text">${listingDateHTML(ev, listingDate)}${hours ? ` · ${escHtml(hours)}` : ''}</span></div>
-      ${venue ? `<div class="meta-row"><span class="meta-icon" aria-hidden="true">📍</span><span class="meta-text" title="${venue}">${eventVenueHTML(ev)}</span></div>` : ''}`;
     const eventId = eventSlug(ev);
-    const tierAttr = detail && picked && !past ? 'featured' : 'standard';
     const title = escHtml(ev.title);
-    const titleHTML = `<a href="${eventHref(eventId)}" title="${title}" ${toggleAttrs}>${title}</a>`;
-    const action = detail ? sourceEventLink(ev, 'View event', past)
-      : `<button type="button" class="event-btn card-toggle" ${toggleAttrs} aria-describedby="${titleId}"><span>View event</span><span class="card-toggle-icon" aria-hidden="true"></span></button>`;
-    const image = detail ? cardImgHTML(ev.img, ev.imgAlt || ev.title, false, eventUsesFittedArtwork(ev)) : '';
+    if (!detail) {
+      const area = document.getElementById('regionFilter').querySelector('option[value="' +
+        CSS.escape(region) + '"]')?.textContent;
+      return `<article class="guide-row card-listing" data-event-id="${escHtml(eventId)}" data-price-tier="${price.tier}" ${idAttr}>
+        <a class="row-summary" href="${eventHref(eventId)}" ${toggleAttrs}>
+          <span class="row-date">${listingDateHTML(ev, listingDate)}</span>
+          <span class="row-title" id="${titleId}">${title}</span>
+          <span class="row-area">${region !== 'all' ? escHtml(area || region) : ''}</span>
+          <span class="row-plus" aria-hidden="true"></span>
+        </a>
+        ${eventPanelHTML(ev, panelId, titleId)}
+      </article>`;
+    }
+    const tierAttr = picked && !past ? 'featured' : 'standard';
+    const action = sourceEventLink(ev, 'View event', past);
+    const image = cardImgHTML(ev.img, ev.imgAlt || ev.title, false, eventUsesFittedArtwork(ev));
     return `
       <article class="card card-${tierAttr} revealed${ev.imgPoster ? ' card-poster' : ''}${eventUsesFittedArtwork(ev) ? ' card-fitted-artwork' : ''}${detail ? ' open' : ' card-listing'}" aria-labelledby="${titleId}" data-tier="${tierAttr}" data-region="${escHtml(region)}" data-event-id="${escHtml(eventId)}" ${idAttr} data-weekend="${escHtml(ev.weekend || '')}" data-day="${escHtml(ev.day || 'sat')}" data-date="${listingDate}" data-category="${eventCategory(ev)}" data-price-tier="${price.tier}"${ev.img ? ` data-img="${escHtml(ev.img)}"` : ''}${ev.imgGenerated ? ' data-img-generated="1"' : ''}${picked && !past ? ' data-pick="1"' : ''}${ev.indoor ? ' data-indoor="1"' : ''}>
         ${detail ? stripHtml : ''}
         ${image}
         <div class="card-body">
           <div class="card-top">
-            ${detail ? `<div><div class="card-cat"${catStyle}>${catLabel}</div><h2 class="card-title" id="${titleId}">${title}</h2></div>`
-              : `<div class="card-cat"${catStyle}>${catLabel}</div>`}
+            <div><div class="card-cat"${catStyle}>${catLabel}</div><h2 class="card-title" id="${titleId}">${title}</h2></div>
             ${badgesHtml}
           </div>
-          ${detail ? '' : `<div class="card-title" id="${titleId}">${titleHTML}</div>`}
-          ${detail ? eventDetailsHTML(ev, past)
-            : `<div class="card-meta">${meta}</div><div class="card-desc">${escHtml(ev.description)}</div>`}
+          ${eventDetailsHTML(ev, past)}
         </div>
         <div class="card-footer">${action}${shareButtonHTML(title)}</div>
-        ${detail ? '' : eventPanelHTML(ev, panelId, titleId)}
       </article>`;
   }
 
@@ -1067,14 +1078,9 @@ const SECTION_TITLES = {
     document.getElementById('onNowEvents').hidden = !ongoingCards;
 
     if (dates.length) {
-      results.innerHTML = dates.map(iso => {
-        const d = calendarDay(iso);
-        const weekday = CALENDAR_DAY_LABEL.formatToParts(d).find(part => part.type === 'weekday').value;
-        return `<div class="day-label day-${weekday.slice(0, 3).toLowerCase()}" id="day-${iso}" data-date="${iso}">
-          <span class="pip"></span><h3>${CALENDAR_DAY_LABEL.format(d)}</h3><span class="line"></span>
-        </div><div class="events-grid">${groups.get(iso).map(ev => buildEventCardHTML(ev, { listingDate: iso })).join('')}</div>`;
-      }).join('');
-      if (dates.length > 1) renderDaySelector(results, dates, groups);
+      results.innerHTML = dates.flatMap(iso =>
+        groups.get(iso).map(ev => buildEventCardHTML(ev, { listingDate: iso }))
+      ).join('');
     } else {
       const message = filteredEvents
         ? (maxPriceLevel === 0 ? 'No free upcoming events match these filters.' : 'No upcoming events match these filters.')
@@ -1084,23 +1090,6 @@ const SECTION_TITLES = {
       </div>`;
     }
     setEagerImages();
-  }
-
-  function renderDaySelector(results, dates, groups) {
-    const selector = document.createElement('nav');
-    selector.className = 'day-selector';
-    selector.setAttribute('aria-label', 'Jump to day');
-    selector.innerHTML = dates.map((iso, i) => {
-      const day = calendarDay(iso);
-      const name = CALENDAR_DAY_LABEL.formatToParts(day).find(part => part.type === 'weekday').value;
-      const count = groups.get(iso).length;
-      return `<button class="day-pill${i === 0 ? ' active' : ''}" type="button" data-date="${iso}" aria-label="${CALENDAR_DAY_LABEL.format(day)}, ${count} ${count === 1 ? 'event' : 'events'}">
-        <span class="day-pill-name">${name.slice(0, 3)}</span>
-        <span class="day-pill-date">${day.getUTCDate()}</span>
-        <span class="day-pill-count">${count}</span>
-      </button>`;
-    }).join('');
-    results.prepend(selector);
   }
 
   function loadFirestoreEvents() {
@@ -1252,14 +1241,21 @@ const SECTION_TITLES = {
     on('regionFilter', 'change', e => { currentRegion = e.target.value; filterEvents(); });
     on('categoryFilter', 'change', e => { currentCategory = e.target.value; filterEvents(); });
     on('priceFilter', 'input', e => { maxPriceLevel = Number(e.target.value); filterEvents(); });
-    document.querySelectorAll('[data-date-filter]').forEach(btn =>
-      btn.addEventListener('click', () => changeDatePreset(btn.dataset.dateFilter))
-    );
+    on('dayFilter', 'change', event => {
+      const value = event.target.value;
+      if (value === 'choose') {
+        syncFilterControls();
+        showDatePicker();
+      } else if (isCalendarDate(value)) {
+        datePreset = 'custom';
+        customRange = { start: value, end: value };
+        filterEvents();
+      } else {
+        changeDatePreset(value);
+      }
+    });
     const dialog = document.getElementById('customDates');
     on('closeCalendar', 'click', () => dialog.close());
-    on('customDates', 'close', () => {
-      document.querySelector('[data-date-filter="custom"]').setAttribute('aria-expanded', 'false');
-    });
     on('customDates', 'click', e => {
       if (e.target !== dialog) return;
       const { left, right, top, bottom } = dialog.getBoundingClientRect();
@@ -1286,12 +1282,7 @@ const SECTION_TITLES = {
         document.getElementById('categoryFilter').focus();
         return;
       }
-      const pill = e.target.closest('.day-pill');
-      if (!pill) return;
-      pill.closest('.day-selector').querySelector('.day-pill.active')?.classList.remove('active');
-      pill.classList.add('active');
-      const label = document.getElementById('day-' + pill.dataset.date);
-      window.scrollTo({ top: window.scrollY + label.getBoundingClientRect().top - 12, behavior: 'smooth' });
+
     });
 
     const holidayLink = document.getElementById('holidayCta');

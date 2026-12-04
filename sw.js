@@ -1,4 +1,4 @@
-const CACHE = 'wow-v15';   // Editorial guide and day/night appearance
+const CACHE = 'wow-v16';   // Editorial guide and day/night appearance
 const SHELL = [
   '/', '/css/style.css', '/css/guide.css', '/js/event-dates.js', '/js/event-catalogue.js', '/js/events-data.js', '/js/script.js',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'
