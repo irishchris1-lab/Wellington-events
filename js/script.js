@@ -93,7 +93,7 @@ const SECTION_TITLES = {
   let savedWeeklyPicks = {};
 
   function weeklyPickIds(week, now = Date.now()) {
-    return new Set(resolveWeeklyPicks(calendarEvents, week, savedWeeklyPicks, now, scheduleFor));
+    return new Set(resolveWeeklyPicks(calendarEvents.filter(event => !event.cancelled), week, savedWeeklyPicks, now, scheduleFor));
   }
 
   // Generate a 2-stop srcset from a Wikimedia thumb URL by swapping the width token.
@@ -346,6 +346,7 @@ const SECTION_TITLES = {
     if (currentSection === 'event') renderLinkedEvent(now);
     if (currentSection === 'events') {
       syncFilterControls();
+      renderCancellationNotices();
       renderWeekendPicks(now);
       renderCalendar(now);
       restoreExpandedEvent();
@@ -615,6 +616,26 @@ const SECTION_TITLES = {
     }
   }
 
+  function renderCancellationNotices() {
+    const main = document.getElementById('main-content');
+    if (!main) return;
+    const notices = calendarEvents.filter(event => event.cancelled && eventDate(event) >= currentToday &&
+      eventDate(event) <= addCalendarDays(currentToday, 2));
+    let box = document.getElementById('eventCancellationNotices');
+    if (!box && notices.length) {
+      box = document.createElement('div');
+      box.id = 'eventCancellationNotices';
+      box.setAttribute('aria-label', 'Event cancellations');
+      main.prepend(box);
+    }
+    if (box) {
+      box.hidden = !notices.length;
+      box.innerHTML = notices.map(event =>
+        `<p class="event-detail-status"><strong>Cancelled:</strong> <a href="${eventHref(eventSlug(event))}">${escHtml(event.title)}</a> · ${EVENT_LISTING_DAY.format(calendarDay(eventDate(event)))}.</p>`
+      ).join('');
+    }
+  }
+
   function renderLinkedEvent(now) {
     const detail = document.getElementById('eventDetail');
     const event = calendarEvents.find(ev => eventSlug(ev) === linkedEventId) ||
@@ -635,14 +656,15 @@ const SECTION_TITLES = {
 
     const schedule = scheduleFor(event);
     const past = eventIsPast(schedule, now);
-    document.title = `${event.title}${past ? ' (Past event)' : ''} — What's On Wellington`;
+    document.title = `${event.title}${event.cancelled ? ' (Cancelled)' : past ? ' (Past event)' : ''} — What's On Wellington`;
     const nextDate = past ? '' : nextEventDate(schedule, currentToday, '9999-12-31', now);
     const picked = Boolean(nextDate && weeklyPickIds(eventWeekStart(nextDate)).has(eventSlug(event)));
-    detail.innerHTML = (past ? '<p class="event-detail-status" role="status">Past event · This event has ended.</p>' : '') +
+    detail.innerHTML = (event.cancelled ? '<p class="event-detail-status" role="status">Cancelled · This event will not go ahead.</p>' :
+      past ? '<p class="event-detail-status" role="status">Past event · This event has ended.</p>' : '') +
       buildEventCardHTML(event, { detail: true, past, picked }) +
       (past ? buildRecommendations(event, now) : '');
     updateEventIndexing(id, !past && schedule.length > 0);
-    renderEventStructuredData(past ? null : event, schedule);
+    renderEventStructuredData(past && !event.cancelled ? null : event, schedule);
   }
 
   const EVENT_END_LABEL = new Intl.DateTimeFormat('en-NZ', { day: 'numeric', month: 'long', timeZone: 'UTC' });
@@ -708,6 +730,7 @@ const SECTION_TITLES = {
       '@type': eventCategory(event) === 'exhibitions' ? 'ExhibitionEvent' : 'Event',
       '@id': url, url, name: event.title,
     };
+    if (event.cancelled) data.eventStatus = 'https://schema.org/EventCancelled';
     if (event.description) data.description = event.description;
     if (event.venue) data.location = { '@type': 'Place', name: event.venue };
     const image = event.img?.startsWith('images/') ? event.img.replace(/\.(webp|jpe?g|png)$/i, '') + '.jpg' : event.img;
@@ -745,6 +768,7 @@ const SECTION_TITLES = {
     const seriesTitle = event => String(event.title || '').replace(/\s+[–—-]\s+(?:opening weekend|final weekend|final day)$/i, '');
     const pastTitle = seriesTitle(pastEvent);
     const candidates = calendarEvents.flatMap(event => {
+      if (event.cancelled) return [];
       const date = nextEventDate(scheduleFor(event), currentToday, '9999-12-31', now);
       if (!date) return [];
       const title = seriesTitle(event);
@@ -850,7 +874,7 @@ const SECTION_TITLES = {
     const catStyle = ev.labelStyle ? ` style="${escHtml(ev.labelStyle)}"` : '';
 
     const price = eventPrice(ev, curatedEvents);
-    const badgeParts = [priceBadge(price.tier, price.estimated)];
+    const badgeParts = ev.cancelled ? [] : [priceBadge(price.tier, price.estimated)];
     if (detail) {
       if (ev.free && ev.free !== true && price.tier !== 'Free') badgeParts.push(`<span class="badge badge-free">${escHtml(ev.free)}</span>`);
       if (ev.ticketed && !past) badgeParts.push('<span class="badge badge-ticketed">Ticketed</span>');
@@ -875,7 +899,7 @@ const SECTION_TITLES = {
       </article>`;
     }
     const tierAttr = picked && !past ? 'featured' : 'standard';
-    const action = sourceEventLink(ev, 'View event', past);
+    const action = sourceEventLink(ev, ev.cancelled ? 'Organiser’s cancellation notice' : 'View event', past && !ev.cancelled);
     const image = cardImgHTML(ev.img, ev.imgAlt || ev.title, false, eventUsesFittedArtwork(ev));
     return `
       <article class="card card-${tierAttr} revealed${ev.imgPoster ? ' card-poster' : ''}${eventUsesFittedArtwork(ev) ? ' card-fitted-artwork' : ''}${detail ? ' open' : ' card-listing'}" aria-labelledby="${titleId}" data-tier="${tierAttr}" data-region="${escHtml(region)}" data-event-id="${escHtml(eventId)}" ${idAttr} data-weekend="${escHtml(ev.weekend || '')}" data-day="${escHtml(ev.day || 'sat')}" data-date="${listingDate}" data-category="${eventCategory(ev)}" data-price-tier="${price.tier}"${ev.img ? ` data-img="${escHtml(ev.img)}"` : ''}${ev.imgGenerated ? ' data-img-generated="1"' : ''}${picked && !past ? ' data-pick="1"' : ''}${ev.indoor ? ' data-indoor="1"' : ''}>
@@ -964,6 +988,7 @@ const SECTION_TITLES = {
     let filteredEvents = false;
 
     for (const ev of calendarEvents) {
+      if (ev.cancelled) continue;
       const schedule = scheduleFor(ev);
       const day = nextEventDate(schedule, start, end, now);
       if (!day) continue;
