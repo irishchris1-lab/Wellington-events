@@ -23,7 +23,7 @@ body {background:var(--paper); color:var(--ink); font:1rem/1.5 system-ui,sans-se
 .section-nav button {border:0; background:none; color:inherit; cursor:pointer; font:inherit; font-size:.9rem; min-height:44px}
 .section-nav button:last-child {margin-left:auto}
 .section-nav button:hover,.section-nav button:first-child {color:var(--accent)}
-main.event-home {padding-top:30px; gap:32px}
+main.event-home {padding-bottom:0;padding-top:30px; gap:32px}
 .home-section-heading,.card-title,.highlight-card-title,.section-intro h2 {font-family:var(--serif); font-weight:400; color:var(--ink);letter-spacing:-.035em}
 .home-section-heading {font-size:clamp(1.8rem,3.8vw,2.7rem); margin-bottom:14px}
 .highlights-track {gap:0; padding:0; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain}
@@ -72,6 +72,8 @@ footer {
 .footer-brand {gap:3px}
 footer a {color:inherit; text-decoration:underline; text-underline-offset:4px}
 footer a:hover {color:var(--accent)}
+footer .instagram-link, footer .instagram-link:visited {color:var(--ink);background:transparent}
+footer .instagram-link svg {display:block;background:transparent;stroke:currentColor}
 footer .instagram-link {display:inline-grid; place-items:center; width:44px; height:44px}
 [data-theme="night"] :is(.card-cat,.calendar-instructions,.calendar-selection,.dropdown-title,.dropdown-about p,.dropdown-contact,.install-banner-text strong,.ios-install-title,.ios-install-sub,.ios-install-steps,.no-results,.event-until) {color:var(--sub)!important}
 [data-theme="night"] #section-about div[style*="background"] {background:var(--panel)!important}

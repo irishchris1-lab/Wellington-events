@@ -1288,6 +1288,8 @@ const SECTION_TITLES = {
     const holidayLink = document.getElementById('holidayCta');
     holidayLink.addEventListener('click', e => {
       e.preventDefault();
+      closeMenu();
+      if (currentSection !== 'events') showSection('events');
       datePreset = 'custom';
       customRange = SCHOOL_HOLIDAYS;
       filterEvents();

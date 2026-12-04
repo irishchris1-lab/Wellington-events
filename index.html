@@ -140,6 +140,8 @@
   <nav class="dropdown-nav">
     <button class="dropdown-nav-btn" data-nav="events"><span>🗓</span> Events</button>
     <button class="dropdown-nav-btn" data-nav="about"><span>👋</span> About</button>
+    <div id="seasonalGuides" hidden><a class="dropdown-nav-btn" id="holidayCta" href="#school-holidays">School holiday guide</a></div>
+    <a class="dropdown-nav-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeXLPLoTGZZYSEZGSKKObtnJfBd3_QSbigC0rj3cQ0P1nEVBw/viewform?usp=publish-editor">Join our mailing list</a>
     <button class="dropdown-nav-btn" id="installMenuBtn" style="display:none"><span>📲</span> Add to Home Screen</button>
   </nav>
   <div class="dropdown-about">
@@ -254,16 +256,6 @@
   <div class="events-grid" id="onNowResults"></div>
 </section>
 
-<section aria-labelledby="seasonalHeading" id="seasonalGuides" hidden>
-  <h2 class="home-section-heading" id="seasonalHeading">Seasonal Guides</h2>
-  <a class="holiday-cta" id="holidayCta" href="#school-holidays"><span aria-hidden="true">🎄</span> <span>School holidays · 19 Dec – 2 Feb</span> <span aria-hidden="true">→</span></a>
-</section>
-
-<section class="newsletter-section" aria-labelledby="newsletterHeading">
-  <h2 class="home-section-heading" id="newsletterHeading">Newsletter</h2>
-  <a class="event-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeXLPLoTGZZYSEZGSKKObtnJfBd3_QSbigC0rj3cQ0P1nEVBw/viewform?usp=publish-editor">Join our mailing list</a>
-</section>
-
 </main>
 
 </div><!-- /section-events -->
@@ -331,7 +323,10 @@
   </div>
 </div>
 
-<footer><div class="footer-brand"><span>What’s On Wellington</span><a class="instagram-link" href="https://www.instagram.com/whatsonwellington/" aria-label="What’s On Wellington on Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.5" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></div><a href="mailto:whatsonwelly@gmail.com?subject=New%20Wellington%20event&amp;body=Event%20name%3A%0D%0ADate%20and%20time%3A%0D%0AVenue%3A%0D%0AEvent%20link%3A%0D%0ADetails%3A%0D%0A">Suggest an event</a></footer>
+<footer id="site-footer">
+  <div class="footer-brand"><span>What’s On Wellington</span><a class="instagram-link" href="https://www.instagram.com/whatsonwellington/" aria-label="What’s On Wellington on Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.5" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></div>
+  <a href="mailto:whatsonwelly@gmail.com?subject=New%20Wellington%20event&amp;body=Event%20name%3A%0D%0ADate%20and%20time%3A%0D%0AVenue%3A%0D%0AEvent%20link%3A%0D%0ADetails%3A%0D%0A">Suggest an event</a>
+</footer>
 
 <!-- ── Firebase SDK (compat) ── -->
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
