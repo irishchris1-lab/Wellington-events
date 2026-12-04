@@ -20,10 +20,6 @@
   window.addEventListener('appinstalled', () => {
     hideInstallBanner();
     deferredInstallPrompt = null;
-    ['installMenuBtn', 'headerInstallBtn', 'infoInstallBtn'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.style.display = 'none';
-    });
     showToast('App installed — find it on your home screen 🎉');
   });
 
@@ -59,25 +55,7 @@
     localStorage.setItem('installDismissed', '1');
   }
 
-  // Entry point for menu button — handles both Android and iOS
-  function handleInstallClick() {
-    if (isIOS()) {
-      showIOSModal();
-    } else if (deferredInstallPrompt) {
-      triggerInstall();
-    } else {
-      showToast('Open this site in Chrome or Safari to install it');
-    }
-  }
-
-  // On load: show install buttons for any non-standalone user
   document.addEventListener('DOMContentLoaded', () => {
-    if (!isStandalone()) {
-      ['installMenuBtn', 'headerInstallBtn', 'infoInstallBtn'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.style.display = '';
-      });
-    }
     if (isIOS() && !isStandalone() && !localStorage.getItem('installDismissed')) {
       setTimeout(showIOSModal, 5000);
     }
@@ -177,70 +155,6 @@ const SECTION_TITLES = {
     const ws = wikimediaSrcset(url);
     const srcsetAttr = ws ? ` srcset="${ws}" sizes="(max-width:640px) calc(100vw - 32px), 400px"` : '';
     return `<div class="card-img-wrap${fitClass}"><img class="card-img" src="${esc}"${srcsetAttr} width="960" height="540" loading="lazy" decoding="async" onload="this.classList.add('loaded')" onerror="onImgError(this)" alt="${altEsc}"></div>`;
-  }
-
-  // ── Focus trap helpers ──
-  const FOCUSABLE = 'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])';
-
-  function trapFocus(el) {
-    const focusable = [...el.querySelectorAll(FOCUSABLE)];
-    const first = focusable[0], last = focusable[focusable.length - 1];
-    el._trapHandler = function(e) {
-      if (e.key !== 'Tab') return;
-      if (e.shiftKey) { if (document.activeElement === first) { e.preventDefault(); last.focus(); } }
-      else            { if (document.activeElement === last)  { e.preventDefault(); first.focus(); } }
-    };
-    el.addEventListener('keydown', el._trapHandler);
-    if (first) first.focus();
-  }
-  function releaseFocus(el) {
-    if (el._trapHandler) el.removeEventListener('keydown', el._trapHandler);
-  }
-
-  function toggleMenu() {
-    const panel = document.getElementById('dropdownPanel');
-    const isOpen = panel.classList.contains('open');
-    isOpen ? closeMenu() : openMenu();
-  }
-  function openMenu() {
-    const btn = document.getElementById('hamburgerBtn');
-    const panel = document.getElementById('dropdownPanel');
-    document.getElementById('dropdownMenu').classList.add('open');
-    panel.classList.add('open');
-    panel.inert = false;
-    panel.removeAttribute('aria-hidden');
-    btn.setAttribute('aria-expanded', 'true');
-    btn.setAttribute('aria-label', 'Close menu');
-    trapFocus(panel);
-    // Close on Escape
-    panel._escHandler = (e) => { if (e.key === 'Escape') closeMenu(); };
-    document.addEventListener('keydown', panel._escHandler);
-  }
-  function closeMenu() {
-    const btn = document.getElementById('hamburgerBtn');
-    const panel = document.getElementById('dropdownPanel');
-    document.getElementById('dropdownMenu').classList.remove('open');
-    panel.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-label', 'Open menu');
-    releaseFocus(panel);
-    if (panel._escHandler) document.removeEventListener('keydown', panel._escHandler);
-    btn.focus();
-    panel.inert = true;
-    panel.setAttribute('aria-hidden', 'true');
-  }
-
-  function toggleInfoPopover() {
-    const open = document.getElementById('infoPopover').classList.toggle('open');
-    document.getElementById('infoPopoverOverlay').classList.toggle('open', open);
-  }
-  function closeInfoPopover() {
-    document.getElementById('infoPopover').classList.remove('open');
-    document.getElementById('infoPopoverOverlay').classList.remove('open');
-  }
-
-  function showSectionFromMenu(section) {
-    showSection(section);
   }
 
   const SCHOOL_HOLIDAYS = { start: '2026-12-19', end: '2027-02-02' };
@@ -428,7 +342,6 @@ const SECTION_TITLES = {
       pickerFocus = laterDate(pickerFocus);
       renderDatePicker(Boolean(document.activeElement.dataset.pickerDate));
     }
-    document.getElementById('seasonalGuides').hidden = currentToday > SCHOOL_HOLIDAYS.end;
 
     if (currentSection === 'event') renderLinkedEvent(now);
     if (currentSection === 'events') {
@@ -1113,15 +1026,10 @@ const SECTION_TITLES = {
       const picks = readWeeklyPicks(d.weeklyPicks);
       const changed = JSON.stringify(picks) !== JSON.stringify(savedWeeklyPicks);
       savedWeeklyPicks = picks;
-      [['para1', 'aboutPara1', 'dropAboutPara1'],
-       ['para2', 'aboutPara2', 'dropAboutPara2'],
-       ['para3', 'aboutPara3', 'dropAboutPara3']].forEach(([field, mainId, dropId]) => {
-        if (!d[field]) return;
-        [mainId, dropId].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.textContent = d[field];
-        });
-      });
+      for (const number of [1, 2, 3]) {
+        const text = d['para' + number];
+        if (text) document.getElementById('aboutPara' + number).textContent = text;
+      }
       if (changed && calendarReady) renderEventView();
     }, e => console.warn('Could not load site configuration:', e));
   }
@@ -1218,25 +1126,6 @@ const SECTION_TITLES = {
       movePick(event.key === 'ArrowRight' ? 1 : -1);
     });
 
-    // Header
-    on('headerInstallBtn', 'click', () => handleInstallClick());
-    on('mobileInfoBtn',    'click', () => toggleInfoPopover());
-    on('hamburgerBtn',     'click', () => toggleMenu());
-
-    // Dropdown menu
-    on('dropdownMenu',  'click', () => closeMenu());
-    on('dropdownClose', 'click', () => closeMenu());
-    document.querySelectorAll('.dropdown-nav-btn[data-nav]').forEach(btn =>
-      btn.addEventListener('click', () => { showSectionFromMenu(btn.dataset.nav); closeMenu(); })
-    );
-    on('installMenuBtn', 'click', () => { handleInstallClick(); closeMenu(); });
-
-    // Info popover
-    on('infoPopoverOverlay', 'click', () => closeInfoPopover());
-    document.querySelector('.info-popover-btn[data-action="about"]')
-      ?.addEventListener('click', () => { showSectionFromMenu('about'); closeInfoPopover(); });
-    on('infoInstallBtn', 'click', () => { handleInstallClick(); closeInfoPopover(); });
-
     // Calendar filters share the same date range and results.
     on('regionFilter', 'change', e => { currentRegion = e.target.value; filterEvents(); });
     on('categoryFilter', 'change', e => { currentCategory = e.target.value; filterEvents(); });
@@ -1283,19 +1172,6 @@ const SECTION_TITLES = {
         return;
       }
 
-    });
-
-    const holidayLink = document.getElementById('holidayCta');
-    holidayLink.addEventListener('click', e => {
-      e.preventDefault();
-      closeMenu();
-      if (currentSection !== 'events') showSection('events');
-      datePreset = 'custom';
-      customRange = SCHOOL_HOLIDAYS;
-      filterEvents();
-      const filters = document.getElementById('eventDateFilters');
-      filters.focus({ preventScroll: true });
-      filters.scrollIntoView();
     });
 
     // Install banner

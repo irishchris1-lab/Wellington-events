@@ -126,42 +126,8 @@
   <p>Events, exhibitions and family days out across the Wellington region.</p>
   <nav class="section-nav" aria-label="Guide navigation">
     <button data-jump="highlights-section">Weekend picks</button><button data-jump="upcomingHeading">Events</button><button data-jump="onNowEvents">On now</button>
-    <button id="hamburgerBtn" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="dropdownPanel">Menu</button>
   </nav>
 </header>
-
-<!-- ── DROPDOWN MENU ── -->
-<div class="dropdown-overlay" id="dropdownMenu"></div>
-<div class="dropdown-panel" id="dropdownPanel" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true" inert>
-  <div class="dropdown-header">
-    <span class="dropdown-title">Menu</span>
-    <button class="dropdown-close" id="dropdownClose" aria-label="Close menu">✕</button>
-  </div>
-  <nav class="dropdown-nav">
-    <button class="dropdown-nav-btn" data-nav="events"><span>🗓</span> Events</button>
-    <button class="dropdown-nav-btn" data-nav="about"><span>👋</span> About</button>
-    <div id="seasonalGuides" hidden><a class="dropdown-nav-btn" id="holidayCta" href="#school-holidays">School holiday guide</a></div>
-    <a class="dropdown-nav-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeXLPLoTGZZYSEZGSKKObtnJfBd3_QSbigC0rj3cQ0P1nEVBw/viewform?usp=publish-editor">Join our mailing list</a>
-    <button class="dropdown-nav-btn" id="installMenuBtn" style="display:none"><span>📲</span> Add to Home Screen</button>
-  </nav>
-  <div class="dropdown-about">
-    <div class="dropdown-about-title">About this guide</div>
-    <p id="dropAboutPara1">Built with love by <strong>Chris, Ash and their family</strong> — a Wellington whānau who know how hard it can be to find great things to do with young kids on the weekend.</p>
-    <p id="dropAboutPara2">Our mission is simple: help families across the Wellington region discover brilliant experiences for their tamariki, whether that's a waterfront festival, a hidden fairy trail, or just a great café with a playground out back.</p>
-    <p id="dropAboutPara3">Updated regularly. If you spot something missing or wrong, we'd love to hear from you.</p>
-    <div class="dropdown-made-with">Made with ❤️ in Wellington</div>
-    <div class="dropdown-contact">
-      For questions or event suggestions, email <a href="mailto:whatsonwelly@gmail.com">whatsonwelly@gmail.com</a>.
-    </div>
-  </div>
-</div>
-
-<!-- ── MOBILE INFO POPOVER ── -->
-<div class="info-popover" id="infoPopover" role="dialog" aria-label="About &amp; settings">
-  <button class="info-popover-btn" data-action="about"><span>👋</span> About this guide</button>
-  <button class="info-popover-btn" id="infoInstallBtn" style="display:none"><span>📲</span> Add to Home Screen</button>
-</div>
-<div class="info-popover-overlay" id="infoPopoverOverlay"></div>
 
 <!-- ══════════════════════════════════════
      EVENTS SECTION

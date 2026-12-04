@@ -21,7 +21,6 @@ body {background:var(--paper); color:var(--ink); font:1rem/1.5 system-ui,sans-se
 .masthead p {font:clamp(1.1rem,2vw,1.4rem)/1.5 var(--serif); color:var(--sub); margin-bottom:24px}
 .section-nav {gap:clamp(12px,3vw,28px); border-block:1px solid; flex-wrap:wrap}
 .section-nav button {border:0; background:none; color:inherit; cursor:pointer; font:inherit; font-size:.9rem; min-height:44px}
-.section-nav button:last-child {margin-left:auto}
 .section-nav button:hover,.section-nav button:first-child {color:var(--accent)}
 main.event-home {padding-bottom:0;padding-top:30px; gap:32px}
 .home-section-heading,.card-title,.highlight-card-title,.section-intro h2 {font-family:var(--serif); font-weight:400; color:var(--ink);letter-spacing:-.035em}
