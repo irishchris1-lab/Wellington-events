@@ -198,7 +198,8 @@ if (eventSlug({ title: 'Renamed exhibition', date, publicId: 'stable-exhibition-
 
 const { eventCatalogue, readWeeklyPicks, resolveWeeklyPicks } = vm.runInNewContext(
   read('js/event-dates.js') + '\n' + read('js/event-catalogue.js') + '\n({ eventCatalogue, readWeeklyPicks, resolveWeeklyPicks })');
-const pickWeek = '2026-12-07';
+// Keep this synthetic fixture outside the live editorial calendar.
+const pickWeek = '2030-01-07';
 const currentTime = aucklandInstant(pickWeek, '09:00:00');
 const legacyPick = { title: 'Catalogue pick', date: pickWeek, pick: true };
 const draftPick = { ...legacyPick, active: false, id: 'draft-doc' };
@@ -207,8 +208,8 @@ const { published, drafts } = eventCatalogue([legacyPick], [draftPick, activePic
 if (drafts.length !== 1 || published.length !== 2 || resolveWeeklyPicks(published, pickWeek, {}, currentTime).length !== 1) {
   fail('picks', 'the public catalogue must retain its listing when a draft exists');
 }
-const selection = readWeeklyPicks({ [pickWeek]: ['live-event', 'live-event', 'unavailable'], '2026-12-08': ['bad-week'] });
-if (resolveWeeklyPicks(published, pickWeek, selection, currentTime).join(',') !== 'live-event' || Object.hasOwn(selection, '2026-12-08')) {
+const selection = readWeeklyPicks({ [pickWeek]: ['live-event', 'live-event', 'unavailable'], '2030-01-08': ['bad-week'] });
+if (resolveWeeklyPicks(published, pickWeek, selection, currentTime).join(',') !== 'live-event' || Object.hasOwn(selection, '2030-01-08')) {
   fail('picks', 'an explicit Wellington week must resolve selected published events, with duplicates and unavailable events removed');
 }
 if (resolveWeeklyPicks(published, pickWeek, { [pickWeek]: [] }, currentTime).length) {
