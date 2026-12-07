@@ -58,12 +58,33 @@ function priceBadge(tier, estimated) {
   return `<span class="badge badge-price ${style}" title="${PRICE_LABELS[tier]}${estimated ? ' (estimated)' : ''}">${tier}${estimated ? ' <abbr title="Estimated">est.</abbr>' : ''}</span>`;
 }
 
+function shortEventDashes(text) {
+  return typeof text === 'string' ? text.replace(/[\u2013\u2014]/g, '-') : text;
+}
+
+function eventHasGeneratedImage(event) {
+  return event.imgGenerated === true || /^ai[- ]generated\b/i.test(event.imgCredit || '');
+}
+
+function publicEventCopy(event) {
+  const copy = { ...event };
+  for (const field of ['title', 'description', 'time', 'venue', 'cost', 'free', 'family', 'label', 'imgAlt', 'imgCredit', 'imgLicense']) {
+    if (typeof copy[field] === 'string') copy[field] = shortEventDashes(copy[field]);
+  }
+  if (eventHasGeneratedImage(event)) {
+    for (const field of Object.keys(copy)) {
+      if (field.startsWith('img')) delete copy[field];
+    }
+  }
+  return copy;
+}
+
 function eventListingKey(ev) {
-  return `${(ev.title || '').trim()}|${eventDate(ev)}`;
+  return `${shortEventDashes(ev.title || '').trim()}|${eventDate(ev)}`;
 }
 
 function legacyEventKey(ev) {
-  return `${(ev.title || '').trim()}|${ev.weekend || ''}|${ev.day || 'sat'}`;
+  return `${shortEventDashes(ev.title || '').trim()}|${ev.weekend || ''}|${ev.day || 'sat'}`;
 }
 
 // Merge live records the same way in Admin and on the public calendar. A draft
