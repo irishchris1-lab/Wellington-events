@@ -20,7 +20,7 @@
   window.addEventListener('appinstalled', () => {
     hideInstallBanner();
     deferredInstallPrompt = null;
-    showToast('App installed — find it on your home screen 🎉');
+    showToast('App installed - find it on your home screen 🎉');
   });
 
   function showInstallBanner() {
@@ -64,9 +64,9 @@
 const MONTHS_FULL  = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 const SECTION_TITLES = {
-    events:  "Wellington Events — What's On Wellington",
-    about:   "About — What's On Wellington",
-    event:   "Event details — What's On Wellington",
+    events:  "Wellington Events - What's On Wellington",
+    about:   "About - What's On Wellington",
+    event:   "Event details - What's On Wellington",
   };
 
   // Filter values: 'all', a category, or 'rainy' (anything marked indoor)
@@ -74,7 +74,7 @@ const SECTION_TITLES = {
   const PRICE_TIERS = Object.keys(PRICE_LABELS);
   const MAX_PRICE_LEVEL = PRICE_TIERS.length - 1;
   const staticEvents = (typeof STATIC_EVENTS === 'undefined' ? [] : STATIC_EVENTS)
-    .map((ev, i) => ({ ...ev, _static: true, _staticId: `s${i}` }));
+    .map((ev, i) => ({ ...publicEventCopy(ev), _static: true, _staticId: `s${i}` }));
   const curatedEvents = new Map(staticEvents.map(ev => [eventListingKey(ev), ev]));
   let calendarEvents = staticEvents;
   let calendarReady = false;
@@ -145,7 +145,7 @@ const SECTION_TITLES = {
     const altEsc = escHtml(alt || '');
     const fitClass = artwork ? ' card-img-artwork' : '';
 
-    // Local repo image — no external request, no srcset needed
+    // Local repo image - no external request, no srcset needed
     if (url.startsWith('images/')) {
       const base = url.replace(/\.(webp|jpe?g|png)$/i, '');
       return localImgHTML(base, altEsc, useThumb, fitClass);
@@ -209,7 +209,7 @@ const SECTION_TITLES = {
 
   function rangeLabel({ start, end }) {
     const from = CALENDAR_DATE_LABEL.format(calendarDay(start));
-    return start === end ? from : `${from} – ${CALENDAR_DATE_LABEL.format(calendarDay(end))}`;
+    return start === end ? from : `${from} - ${CALENDAR_DATE_LABEL.format(calendarDay(end))}`;
   }
 
   // Save the selected view without turning relative presets into stale dates.
@@ -508,7 +508,7 @@ const SECTION_TITLES = {
   }
 
 // ═══════════════════════════════════════════════════════
-  // ✏️  FIREBASE — events added in the admin portal, and the About text
+  // ✏️  FIREBASE - events added in the admin portal, and the About text
   //
   //  The public site only reads Firestore. Lock it down with security rules:
   //  the admin email check in admin/admin.js is client-side only, so the
@@ -539,7 +539,7 @@ const SECTION_TITLES = {
   }
 
   // ═══════════════════════════════════════
-  //  FIRESTORE EVENTS — live injection
+  //  FIRESTORE EVENTS - live injection
   // ═══════════════════════════════════════
 
   const EVENT_TYPE_MAP = {
@@ -600,14 +600,14 @@ const SECTION_TITLES = {
     }
     if (navigator.share) {
       try {
-        await navigator.share({ title, text: when ? `${title} — ${when}` : title, url });
+        await navigator.share({ title, text: when ? `${title} - ${when}` : title, url });
         trackShare('native', card);
       } catch (e) { /* closed the share sheet */ }
       return;
     }
     try {
       await navigator.clipboard.writeText(url);
-      showToast('Link copied — paste it anywhere to share');
+      showToast('Link copied - paste it anywhere to share');
       trackShare('copy', card);
     } catch (e) {
       window.prompt('Copy this link to share the event:', url);
@@ -635,7 +635,7 @@ const SECTION_TITLES = {
 
     const schedule = scheduleFor(event);
     const past = eventIsPast(schedule, now);
-    document.title = `${event.title}${past ? ' (Past event)' : ''} — What's On Wellington`;
+    document.title = `${event.title}${past ? ' (Past event)' : ''} - What's On Wellington`;
     const nextDate = past ? '' : nextEventDate(schedule, currentToday, '9999-12-31', now);
     const picked = Boolean(nextDate && weeklyPickIds(eventWeekStart(nextDate)).has(eventSlug(event)));
     detail.innerHTML = (past ? '<p class="event-detail-status" role="status">Past event · This event has ended.</p>' : '') +
@@ -673,7 +673,7 @@ const SECTION_TITLES = {
   }
 
   function scheduleHours(period) {
-    if (period.opening && period.closing) return `${formatEventClock(period.opening)} – ${formatEventClock(period.closing)}`;
+    if (period.opening && period.closing) return `${formatEventClock(period.opening)} - ${formatEventClock(period.closing)}`;
     if (period.opening) return `From ${formatEventClock(period.opening)}`;
     return period.closing ? `Until ${formatEventClock(period.closing)}` : '';
   }
@@ -878,7 +878,7 @@ const SECTION_TITLES = {
     const action = sourceEventLink(ev, 'View event', past);
     const image = cardImgHTML(ev.img, ev.imgAlt || ev.title, false, eventUsesFittedArtwork(ev));
     return `
-      <article class="card card-${tierAttr} revealed${ev.imgPoster ? ' card-poster' : ''}${eventUsesFittedArtwork(ev) ? ' card-fitted-artwork' : ''}${detail ? ' open' : ' card-listing'}" aria-labelledby="${titleId}" data-tier="${tierAttr}" data-region="${escHtml(region)}" data-event-id="${escHtml(eventId)}" ${idAttr} data-weekend="${escHtml(ev.weekend || '')}" data-day="${escHtml(ev.day || 'sat')}" data-date="${listingDate}" data-category="${eventCategory(ev)}" data-price-tier="${price.tier}"${ev.img ? ` data-img="${escHtml(ev.img)}"` : ''}${ev.imgGenerated ? ' data-img-generated="1"' : ''}${picked && !past ? ' data-pick="1"' : ''}${ev.indoor ? ' data-indoor="1"' : ''}>
+      <article class="card card-${tierAttr} revealed${ev.imgPoster ? ' card-poster' : ''}${eventUsesFittedArtwork(ev) ? ' card-fitted-artwork' : ''}${detail ? ' open' : ' card-listing'}" aria-labelledby="${titleId}" data-tier="${tierAttr}" data-region="${escHtml(region)}" data-event-id="${escHtml(eventId)}" ${idAttr} data-weekend="${escHtml(ev.weekend || '')}" data-day="${escHtml(ev.day || 'sat')}" data-date="${listingDate}" data-category="${eventCategory(ev)}" data-price-tier="${price.tier}"${ev.img ? ` data-img="${escHtml(ev.img)}"` : ''}${picked && !past ? ' data-pick="1"' : ''}${ev.indoor ? ' data-indoor="1"' : ''}>
         ${detail ? stripHtml : ''}
         ${image}
         <div class="card-body">
@@ -922,9 +922,9 @@ const SECTION_TITLES = {
       const date = eventDateInWeek(scheduleFor(event), week, now);
       const title = escHtml(event.title);
       const price = eventPrice(event, curatedEvents);
-      const image = cardImgHTML(event.img, event.imgAlt || '', false, eventUsesFittedArtwork(event)) || '<div class="card-img-wrap" aria-hidden="true"></div>';
+      const image = cardImgHTML(event.img, event.imgAlt || '', false, eventUsesFittedArtwork(event));
       const panelId = `pick-details-${escHtml(id)}`;
-      cards.push(`<a class="highlight-card" href="${eventHref(id)}" title="${title}" data-event-toggle aria-expanded="false" aria-controls="${panelId}">
+      cards.push(`<a class="highlight-card${image ? '' : ' highlight-card-text'}" href="${eventHref(id)}" title="${title}" data-event-toggle aria-expanded="false" aria-controls="${panelId}">
         ${image}
         <div class="highlight-card-body">
           <div class="highlight-card-title">${title}</div>
@@ -1009,7 +1009,7 @@ const SECTION_TITLES = {
     if (!firebaseReady) return;
     db.collection('events').where('active', '==', true).onSnapshot(snapshot => {
       const liveEvents = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }));
-      calendarEvents = eventCatalogue(staticEvents, liveEvents).published;
+      calendarEvents = eventCatalogue(staticEvents, liveEvents).published.map(publicEventCopy);
       liveEventsLoaded = true;
       if (calendarReady) renderEventView();
     }, err => {
@@ -1028,7 +1028,7 @@ const SECTION_TITLES = {
       savedWeeklyPicks = picks;
       for (const number of [1, 2, 3]) {
         const text = d['para' + number];
-        if (text) document.getElementById('aboutPara' + number).textContent = text;
+        if (text) document.getElementById('aboutPara' + number).textContent = shortEventDashes(text);
       }
       if (changed && calendarReady) renderEventView();
     }, e => console.warn('Could not load site configuration:', e));
@@ -1221,10 +1221,10 @@ const SECTION_TITLES = {
       function weatherMessage(sat, sun) {
         const satRainy = isRainy(sat.code, sat.rainChance);
         const sunRainy = isRainy(sun.code, sun.rainChance);
-        if (satRainy && sunRainy) return 'A wet one — perfect for indoor adventures';
+        if (satRainy && sunRainy) return 'A wet one - perfect for indoor adventures';
         if (satRainy && !sunRainy) return 'Rainy Saturday, better Sunday ahead';
-        if (!satRainy && sunRainy) return 'Get outside Saturday — rain on Sunday';
-        return 'Great weekend ahead — get outside!';
+        if (!satRainy && sunRainy) return 'Get outside Saturday - rain on Sunday';
+        return 'Great weekend ahead - get outside!';
       }
 
       function renderWeatherStrip(sat, sun) {

@@ -1,4 +1,4 @@
-/* ── Admin portal — What's On Wellington ── */
+/* ── Admin portal - What's On Wellington ── */
 
 // ✏️  Add your Google account email here
 const ADMIN_EMAILS = ['whatsonwelly@gmail.com', 'irishchris1@gmail.com'];
@@ -58,7 +58,7 @@ auth.onAuthStateChanged(user => {
     showDashboard(user);
   } else if (user) {
     // Signed in but not an admin
-    showToast('Access denied — this account is not authorised.');
+    showToast('Access denied - this account is not authorised.');
     auth.signOut();
     showLogin();
   } else {
@@ -203,7 +203,7 @@ function syncWeekControls() {
   const start = calendarDay(selectedWeek);
   const end = calendarDay(addCalendarDays(selectedWeek, 6));
   document.getElementById('adminRange').textContent = adminWeekLabel.formatRange?.(start, end)
-    ?? `${adminWeekLabel.format(start)} – ${adminWeekLabel.format(end)}`;
+    ?? `${adminWeekLabel.format(start)} - ${adminWeekLabel.format(end)}`;
 }
 
 function adminWeekPicks(week, saved, now) {
@@ -516,7 +516,7 @@ function loadImageFile(file) {
     const cleanup = () => URL.revokeObjectURL(url);
     const timer   = setTimeout(() => {
       cleanup();
-      reject(new Error('Image load timed out — file may be corrupted or in an unsupported format.'));
+      reject(new Error('Image load timed out - file may be corrupted or in an unsupported format.'));
     }, 8000);
     img.onload = () => { clearTimeout(timer); cleanup(); resolve(img); };
     img.onerror = () => {
@@ -544,18 +544,18 @@ function resizeToCanvas(img, targetW) {
 function canvasBlob(canvas, type, quality) {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() =>
-      reject(new Error('canvas.toBlob timed out — try a different image or browser.')), 6000);
+      reject(new Error('canvas.toBlob timed out - try a different image or browser.')), 6000);
     try {
       canvas.toBlob(blob => {
         clearTimeout(timer);
         if (blob && blob.size > 0) {
           resolve(blob);
         } else {
-          // Format unsupported (e.g. WebP on older iOS Safari) — fall back to JPEG
+          // Format unsupported (e.g. WebP on older iOS Safari) - fall back to JPEG
           canvas.toBlob(fb => {
             fb && fb.size > 0
               ? resolve(fb)
-              : reject(new Error('canvas.toBlob returned empty — please try a JPG or PNG source.'));
+              : reject(new Error('canvas.toBlob returned empty - please try a JPG or PNG source.'));
           }, 'image/jpeg', quality);
         }
       }, type, quality);
@@ -615,7 +615,7 @@ async function handleImageUpload(input) {
     if (timedOut) return;
 
     if (img.naturalWidth < 800) {
-      setUploadStatus(`⚠ Source is ${img.naturalWidth} × ${img.naturalHeight}px — ideally ≥ 800px. Processing anyway…`);
+      setUploadStatus(`⚠ Source is ${img.naturalWidth} × ${img.naturalHeight}px - ideally ≥ 800px. Processing anyway…`);
       await new Promise(r => setTimeout(r, 700));
     }
     if (timedOut) return;
@@ -641,7 +641,7 @@ async function handleImageUpload(input) {
     const slug     = imageSlug(rawName);
 
     // Stage 4: upload processed JPEG to Firebase Storage
-    // (using the processed blob — smaller file, no EXIF, consistent format)
+    // (using the processed blob - smaller file, no EXIF, consistent format)
     setUploadStatus('Uploading…');
     let storageUrl  = null;
     let storageErrMsg = null;
@@ -655,9 +655,9 @@ async function handleImageUpload(input) {
       } else if (code === 'storage/bucket-not-found' || code === 'storage/project-not-found') {
         storageErrMsg = `Bucket not found (${code}). Check storageBucket in admin.js config.`;
       } else if (code === 'storage/canceled') {
-        storageErrMsg = 'Upload timed out after 25 s — check connection.';
+        storageErrMsg = 'Upload timed out after 25 s - check connection.';
       } else {
-        // Likely a CORS or network error — show raw message
+        // Likely a CORS or network error - show raw message
         storageErrMsg = storageErr.message || code || 'Unknown Storage error';
       }
       console.warn('Firebase Storage upload failed:', code, storageErr.message);
@@ -686,7 +686,7 @@ async function handleImageUpload(input) {
       document.getElementById('imgProcessedInfo').textContent =
         `Storage upload failed. Download and commit to images/events/\n`
         + `${localPath}  ·  card ${kb(cardWebp)}  ·  thumb ${kb(thumbWebp)}  ·  jpg ${kb(cardJpeg)}`
-        + (gotWebp ? '' : '  (files are JPEG — WebP not supported by this browser)');
+        + (gotWebp ? '' : '  (files are JPEG - WebP not supported by this browser)');
 
       const downloads = [
         { blob: cardWebp,  name: `${slug}.webp`,       label: '⬇ card.webp' },
@@ -714,7 +714,7 @@ async function handleImageUpload(input) {
 
 // Upload a blob to Firebase Storage and return the download URL.
 // Rejects if the upload doesn't complete within 25 seconds.
-// onProgress(msg) is optional — defaults to setUploadStatus for the events modal.
+// onProgress(msg) is optional - defaults to setUploadStatus for the events modal.
 function uploadToStorage(blob, slug, onProgress) {
   return new Promise((resolve, reject) => {
     const filename = slug + '-' + Date.now() + '.jpg';
@@ -976,7 +976,7 @@ function esc(str) {
 // ── Bulk import (uses STATIC_EVENTS from js/events-data.js) ──────────────────
 async function bulkImportDraftEvents() {
   if (typeof STATIC_EVENTS === 'undefined' || !STATIC_EVENTS.length) {
-    showToast('STATIC_EVENTS not available — check events-data.js is loaded');
+    showToast('STATIC_EVENTS not available - check events-data.js is loaded');
     return;
   }
   const btn = document.getElementById('importBtn');
@@ -1223,7 +1223,7 @@ async function saveAbout() {
     updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
   };
   if (!data.para1 && !data.para2 && !data.para3) {
-    showToast('Nothing to save — fill in at least one paragraph.');
+    showToast('Nothing to save - fill in at least one paragraph.');
     return;
   }
   btn.disabled = true;

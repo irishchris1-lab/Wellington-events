@@ -1,4 +1,4 @@
-const CACHE = 'wow-v18';   // Editorial guide and day/night appearance
+const CACHE = 'wow-v19';   // Real event artwork only
 const SHELL = [
   '/', '/css/style.css', '/css/guide.css', '/js/event-dates.js', '/js/event-catalogue.js', '/js/events-data.js', '/js/script.js',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'
@@ -28,7 +28,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   // Same-origin only. Cross-origin requests (Wikimedia images, analytics, Firebase,
   // the weather API) go straight to the network: <img> loads are no-cors, so their
-  // responses are opaque — unreadable, and heavily padded against storage quota.
+  // responses are opaque and unreadable, and heavily padded against storage quota.
   if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request, { cache: 'no-cache' })

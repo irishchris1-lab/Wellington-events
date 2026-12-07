@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin — What's On Wellington</title>
+  <title>Admin - What's On Wellington</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
@@ -139,11 +139,11 @@
         <span class="about-chevron">▼</span>
       </button>
       <div class="about-panel-body hidden" id="jsonPanelBody">
-        <p class="about-panel-hint">Paste a single JSON object or an array of objects. Accepted fields: <code>title</code> (required), <code>date</code> YYYY-MM-DD (required), <code>time</code>, <code>location</code>, <code>description</code>. Events are saved as drafts with type <em>General Event</em> and region <em>Wellington City</em> — edit afterwards to refine.</p>
+        <p class="about-panel-hint">Paste a single JSON object or an array of objects. Accepted fields: <code>title</code> (required), <code>date</code> YYYY-MM-DD (required), <code>time</code>, <code>location</code>, <code>description</code>. Events are saved as drafts with type <em>General Event</em> and region <em>Wellington City</em> - edit afterwards to refine.</p>
         <p class="about-panel-hint">Optional schedule fields include <code>scheduleType</code> (one-off, multi-day, recurring or ongoing), <code>endDate</code>, <code>startTime</code> and <code>endTime</code> (24-hour Wellington time), and <code>daysOfOperation</code> (e.g. ["mon", "thu"]). Use <code>openingHours</code> for weekday overrides (e.g. {"thu": {"closes": "21:00"}}) or <code>occurrences</code> for specific dates and sessions.</p>
         <div class="form-row">
           <label class="form-label" for="jsonInput">JSON</label>
-          <textarea class="form-textarea" id="jsonInput" rows="8" placeholder='{"title": "My Event", "date": "2026-03-07", "time": "10am–4pm", "location": "Frank Kitts Park", "description": "..."}'></textarea>
+          <textarea class="form-textarea" id="jsonInput" rows="8" placeholder='{"title": "My Event", "date": "2026-03-07", "time": "10am-4pm", "location": "Frank Kitts Park", "description": "..."}'></textarea>
         </div>
         <div class="form-actions">
           <div id="jsonImportResult" class="json-import-result"></div>
@@ -278,9 +278,9 @@
             <select class="form-select" id="fPriceTier">
               <option value="">Automatic</option>
               <option value="Free">Free</option>
-              <option value="$">$ — under NZ$30</option>
-              <option value="$$">$$ — NZ$30 to under NZ$80</option>
-              <option value="$$$">$$$ — NZ$80 or more</option>
+              <option value="$">$ - under NZ$30</option>
+              <option value="$$">$$ - NZ$30 to under NZ$80</option>
+              <option value="$$$">$$$ - NZ$80 or more</option>
             </select>
           </div>
           <div class="form-row form-row-check">
@@ -294,7 +294,7 @@
         <div class="form-row">
           <label class="form-label">Image</label>
           <div class="img-field">
-            <!-- Drop zone — click or drag an image onto it -->
+            <!-- Drop zone - click or drag an image onto it -->
             <div class="img-drop-zone" id="imgDropZone"
               onclick="document.getElementById('fImgFile').click()"
               ondragover="event.preventDefault(); this.classList.add('drag-over')"
@@ -303,7 +303,7 @@
               <input type="file" id="fImgFile" accept="image/*" class="img-file-input" onchange="handleImageUpload(this)">
               <span class="drop-icon">📁</span>
               <span class="drop-label">Click to choose photo, or drag &amp; drop</span>
-              <span class="drop-hint">Resized &amp; compressed automatically — JPG and PNG work best</span>
+              <span class="drop-hint">Real photos and event posters only. JPG and PNG work best.</span>
             </div>
             <span class="upload-status" id="uploadStatus"></span>
             <!-- Processed image info + download buttons -->

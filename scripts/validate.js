@@ -25,7 +25,6 @@ const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 // ── 1. syntax ──────────────────────────────────────────────────────────
 const scripts = ['js/event-dates.js', 'js/event-catalogue.js', 'js/events-data.js', 'js/script.js', 'admin/admin.js', 'sw.js',
                  'scripts/process-image.js',
-                 'scripts/generate-event-image.js', 'scripts/ai-event-image.js',
                  'scripts/import-event-image.js'];
 for (const f of scripts) {
   if (!fs.existsSync(path.join(root, f))) { fail('syntax', `${f} is missing`); continue; }
@@ -106,6 +105,14 @@ const CATEGORIES = ['music', 'festivals', 'sports', 'exhibitions', 'workshops', 
 const PRICE_TIERS = ['Free', '$', '$$', '$$$'];
 const eventIds = new Set();
 (sandbox.STATIC_EVENTS || []).forEach(ev => {
+  if (ev.imgGenerated === true || /^ai[- ]generated\b/i.test(ev.imgCredit || '')) {
+    fail('images', `"${ev.title}" uses generated imagery; use an authentic photo or poster, or omit the image`);
+  }
+  for (const field of ['title', 'description', 'time', 'venue', 'cost', 'free', 'family', 'label', 'imgAlt', 'imgCredit', 'imgLicense']) {
+    if (typeof ev[field] === 'string' && /[\u2013\u2014]/.test(ev[field])) {
+      fail('copy', `"${ev.title}" uses a long dash in ${field}; use a short hyphen`);
+    }
+  }
   if (!CATEGORIES.includes(ev.category)) {
     fail('category', `"${ev.title}" (${ev.weekend}) has category ${JSON.stringify(ev.category)}; use one of ${CATEGORIES.join(', ')}`);
   }
@@ -196,8 +203,8 @@ if (eventSlug({ title: 'Renamed exhibition', date, publicId: 'stable-exhibition-
   fail('event URL', 'an assigned public ID must survive title and date changes');
 }
 
-const { eventCatalogue, readWeeklyPicks, resolveWeeklyPicks } = vm.runInNewContext(
-  read('js/event-dates.js') + '\n' + read('js/event-catalogue.js') + '\n({ eventCatalogue, readWeeklyPicks, resolveWeeklyPicks })');
+const { eventCatalogue, readWeeklyPicks, resolveWeeklyPicks, publicEventCopy } = vm.runInNewContext(
+  read('js/event-dates.js') + '\n' + read('js/event-catalogue.js') + '\n({ eventCatalogue, readWeeklyPicks, resolveWeeklyPicks, publicEventCopy })');
 // Keep this synthetic fixture outside the live editorial calendar.
 const pickWeek = '2030-01-07';
 const currentTime = aucklandInstant(pickWeek, '09:00:00');
@@ -214,6 +221,24 @@ if (resolveWeeklyPicks(published, pickWeek, selection, currentTime).join(',') !=
 }
 if (resolveWeeklyPicks(published, pickWeek, { [pickWeek]: [] }, currentTime).length) {
   fail('picks', 'an explicitly empty week must not fall back to defaults');
+}
+
+const liveArt = { title: 'A long \u2014 dash', date, img: 'images/events/test', imgPoster: true,
+  imgGenerated: true, imgAlt: 'Synthetic poster', url: 'https://example.com/event%20name' };
+const publicCopy = publicEventCopy(liveArt);
+if (publicCopy.title !== 'A long - dash' || publicCopy.url !== liveArt.url ||
+    eventSlug(publicCopy) !== eventSlug(liveArt) ||
+    Object.keys(publicCopy).some(field => field.startsWith('img'))) {
+  fail('public copy', 'hide generated artwork and shorten long dashes without changing URLs or IDs');
+}
+const authentic = { ...liveArt, imgGenerated: false };
+if (publicEventCopy(authentic).img !== liveArt.img || !publicEventCopy(authentic).imgPoster) {
+  fail('public copy', 'keep the authentic artwork and original poster sizing');
+}
+const dashStatic = { title: 'Example - evening', date };
+const dashLive = { ...dashStatic, title: 'Example \u2014 evening', active: true };
+if (eventCatalogue([dashStatic], [dashLive]).published.length !== 1) {
+  fail('public copy', 'shortening a dash must not create duplicate listings');
 }
 
 // ── report ─────────────────────────────────────────────────────────────
