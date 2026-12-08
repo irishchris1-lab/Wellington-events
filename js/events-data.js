@@ -4570,7 +4570,7 @@ const STATIC_EVENTS = [
     "url": "https://wellingtonracing.co.nz/upper-hutt-night-market",
     "priceTier": "Free",
     "cost": "Free entry; food and stall purchases extra.",
-    "description": "Browse local craft stalls, grab dinner from a food truck and listen to live music. Free parking is through the third gate on Racecourse Road. The organiser’s registration link is for stallholders, not visitors.",
+    "description": "Browse craft stalls, grab dinner from a food truck and listen to live music. Come earlier for the free Christmas Picnic at the Races: racing starts around 1 pm, with Santa, lawn games and a lolly scramble in the afternoon. The market itself starts at 4 pm. Free parking is through the third Racecourse Road gate. Registration on the organiser’s page is for stallholders.",
     "family": "Family",
     "pick": false
   },
@@ -4789,6 +4789,112 @@ const STATIC_EVENTS = [
     "url": "https://nzka.org.nz/events/otaki-beach-kite-festival/",
     "cost": "Free entry; food and stall purchases extra.",
     "description": "Watch kite flyers from New Zealand and overseas fill the sky above Ōtaki Beach. The festival also has live entertainment and food and craft stalls. Daily programme times are yet to be published.",
+    "pick": false
+  },
+  {
+    "title": "Ceremony of Carols",
+    "publicId": "ceremony-of-carols-wellington-cathedral-2026",
+    "date": "2026-12-10",
+    "startTime": "18:00",
+    "endTime": "19:30",
+    "region": "wellington",
+    "category": "music",
+    "type": "music",
+    "venue": "Wellington Cathedral of St Paul, 2 Hill Street, Thorndon",
+    "url": "https://www.wellingtoncathedral.org.nz/events/2026/12/11/ceremony-of-carols",
+    "priceTier": "$",
+    "cost": "$20 / $15 entry, as listed by the Cathedral.",
+    "description": "The Cathedral Choristers sing Benjamin Britten’s Ceremony of Carols with Michelle Velvin on harp.",
+    "indoor": true,
+    "img": "https://images.squarespace-cdn.com/content/v1/5a552ada32601ee67a36610a/c9262887-a545-4724-9140-646b97e8fa60/Ceremony%2Bof%2BCarols%2B2026%2B%283%29.png",
+    "imgAlt": "Ceremony of Carols poster: Thursday 10 December at 6 pm, Wellington Cathedral of St Paul.",
+    "imgFit": "contain",
+    "imgCredit": "Official event poster: Wellington Cathedral of St Paul",
+    "imgSource": "https://www.wellingtoncathedral.org.nz/events/2026/12/11/ceremony-of-carols",
+    "pick": false
+  },
+  {
+    "title": "Carmen Forever",
+    "publicId": "carmen-forever-wellington-museum-2026",
+    "date": "2026-12-15",
+    "startTime": "10:00",
+    "endTime": "16:00",
+    "region": "wellington",
+    "category": "workshops",
+    "type": "culture",
+    "venue": "Wellington Museum, 3 Jervois Quay, Wellington",
+    "url": "https://www.museumswellington.org.nz/carmen-forever/",
+    "priceUnknown": true,
+    "cost": "The museum lists free HIV and STI testing. Separate exhibition admission fees apply; price for the event itself is not listed.",
+    "description": "Wellington Museum and Burnett Foundation Aotearoa mark Carmen Rupe’s legacy and safe sex advocacy. Join the community packing session in the Von Kohorn Room. Free HIV and STI testing is available in the WHESA Room.",
+    "indoor": true,
+    "pick": false
+  },
+  {
+    "title": "The Ninja Run",
+    "publicId": "the-ninja-run-avalon-park-2026",
+    "date": "2026-12-18",
+    "occurrences": [
+      {
+        "date": "2026-12-18",
+        "startTime": "10:00",
+        "endTime": "18:00"
+      },
+      {
+        "date": "2026-12-19",
+        "startTime": "09:00",
+        "endTime": "18:00"
+      },
+      {
+        "date": "2026-12-20",
+        "startTime": "09:00",
+        "endTime": "18:00"
+      },
+      {
+        "date": "2026-12-21",
+        "startTime": "10:00",
+        "endTime": "18:00"
+      },
+      {
+        "date": "2026-12-22",
+        "startTime": "10:00",
+        "endTime": "18:00"
+      },
+      {
+        "date": "2026-12-23",
+        "startTime": "10:00",
+        "endTime": "18:00"
+      },
+      {
+        "date": "2026-12-24",
+        "startTime": "10:00",
+        "endTime": "18:00"
+      },
+      {
+        "date": "2026-12-26",
+        "startTime": "09:00",
+        "endTime": "18:00"
+      },
+      {
+        "date": "2026-12-27",
+        "startTime": "09:00",
+        "endTime": "16:00"
+      }
+    ],
+    "region": "lower-hutt",
+    "category": "sports",
+    "type": "outdoor",
+    "venue": "Avalon Park, Lower Hutt",
+    "url": "https://www.theninjarun.co.nz/events/the-ninja-run-lower-hutt",
+    "priceUnknown": true,
+    "cost": "Little Ninja Dojo: $10 for one hour, ages 1-5. Main-course prices and fees: check the Lower Hutt booking link. Free in designated spectator areas.",
+    "description": "Bounce, climb and slide through the inflatable obstacle course at Avalon Park. The main course is for ages 5+; ages 5-7 need a supervising 16+ participant with a full ticket. The separate Little Ninja Dojo needs active caregiver supervision. Book ahead, especially for the Dojo. Closed Christmas Day. Last general entry is 3 pm on 27 December.",
+    "family": "Family",
+    "ticketed": true,
+    "img": "https://cdn.prod.website-files.com/68f81473502ae725b6832d1f/697299ca034e0f58f5451984_LAUNCH_NINJARUN_DRONE_MAVIC3PRO_DJI_20260109151631_0019_D-p-800.jpg",
+    "imgAlt": "Aerial photo of inflatables from a previous Ninja Run event.",
+    "imgCredit": "Previous event photo: The Ninja Run",
+    "imgSource": "https://www.theninjarun.co.nz/events/the-ninja-run-lower-hutt",
     "pick": false
   },
 ];
