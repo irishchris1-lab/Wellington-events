@@ -4995,4 +4995,58 @@ const STATIC_EVENTS = [
     "imgSource": "https://www.southwardcarmuseum.co.nz/whats-on-at-southwards#:~:text=Outdoor%20Christmas%20Movie%20Night",
     "pick": false
   },
+  {
+    "title": "The Christmas Story",
+    "publicId": "heretaunga-christmas-story-2026",
+    "date": "2026-12-11",
+    "occurrences": [
+      {
+        "date": "2026-12-11",
+        "startTime": "18:00",
+        "endTime": "21:00"
+      },
+      {
+        "date": "2026-12-12",
+        "startTime": "18:00",
+        "endTime": "21:00"
+      },
+      {
+        "date": "2026-12-13",
+        "startTime": "10:00",
+        "endTime": "12:00"
+      }
+    ],
+    "region": "upper-hutt",
+    "category": "festivals",
+    "type": "kids",
+    "family": "Family",
+    "venue": "Heretaunga Community Church, 51 Lane Street, Upper Hutt",
+    "url": "https://www.heretaunga.com/",
+    "priceTier": "Free",
+    "cost": "Free entry.",
+    "description": "Walk through a re-created Bethlehem, meet the stable animals and hear a choir. The church opens the walkthrough on Friday and Saturday from 6-9 pm and on Sunday from 10 am to noon.",
+    "img": "images/events/heretaunga-christmas-story-poster-2026",
+    "imgPoster": true,
+    "imgFit": "contain",
+    "imgAlt": "The Christmas Story poster for 11-13 December at Heretaunga Community Church.",
+    "imgCredit": "Official event poster: Heretaunga Community Church via The Upper Hutt Connection",
+    "imgSource": "https://uhconnection.co.nz/community-events/the-christmas-story-friday-11th-saturday-12th-sunday-13th-of-december/",
+    "pick": false
+  },
+  {
+    "title": "Movies in the Park",
+    "publicId": "kapiti-movies-in-the-park-2027",
+    "date": "2027-02-20",
+    "startTime": "17:00",
+    "region": "kapiti",
+    "category": "festivals",
+    "type": "kids",
+    "family": "Family",
+    "venue": "Waikanae Park, Park Avenue and Ngarara Road, Waikanae",
+    "url": "https://www.kapiticoast.govt.nz/explore-kapiti/things-to-do-in-kapiti/key-council-events/movies-in-the-park/",
+    "priceTier": "Free",
+    "cost": "Free screenings; no tickets needed. Food from vendors is extra.",
+    "description": "Bring a picnic for outdoor screenings at Waikanae Park. Toy Story 5 starts at 5 pm, The Ultimate Linemarker screens at 6:45 pm and Mamma Mia starts at 7:10 pm. Come for one film or stay for the evening.",
+    "pick": false
+  },
 ];
