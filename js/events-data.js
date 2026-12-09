@@ -4185,7 +4185,6 @@ const STATIC_EVENTS = [
     "imgAlt": "Christmas on the Coast poster: Saturday 12 December. Free. Parade at 11 am from Paraparaumu College, festival noon - 3 pm at Mazengarb Reserve.",
     "imgCredit": "AI-generated illustration by What’s On Wellington (not the official event poster)",
     "imgFit": "contain",
-    "imgPoster": true,
   },
   {
     title: "Low-sensory Christmas",
