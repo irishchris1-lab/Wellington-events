@@ -103,9 +103,12 @@ const {
   '\n({ EVENT_SCHEDULE_TYPES, EVENT_WEEKDAYS, isCalendarDate, eventDate, eventSlug, eventSchedule, eventIsPast, nextEventDate, aucklandInstant })');
 const CATEGORIES = ['music', 'festivals', 'sports', 'exhibitions', 'workshops', 'food'];
 const PRICE_TIERS = ['Free', '$', '$$', '$$$'];
+const { eventHasGeneratedImage, eventAllowsGeneratedIllustration } = vm.runInNewContext(
+  read('js/event-dates.js') + '\n' + read('js/event-catalogue.js') +
+  '\n({ eventHasGeneratedImage, eventAllowsGeneratedIllustration })');
 const eventIds = new Set();
 (sandbox.STATIC_EVENTS || []).forEach(ev => {
-  if (ev.imgGenerated === true || /^ai[- ]generated\b/i.test(ev.imgCredit || '')) {
+  if (eventHasGeneratedImage(ev) && !eventAllowsGeneratedIllustration(ev)) {
     fail('images', `"${ev.title}" uses generated imagery; use an authentic photo or poster, or omit the image`);
   }
   for (const field of ['title', 'description', 'time', 'venue', 'cost', 'free', 'family', 'label', 'imgAlt', 'imgCredit', 'imgLicense']) {
@@ -230,6 +233,14 @@ if (publicCopy.title !== 'A long - dash' || publicCopy.url !== liveArt.url ||
     eventSlug(publicCopy) !== eventSlug(liveArt) ||
     Object.keys(publicCopy).some(field => field.startsWith('img'))) {
   fail('public copy', 'hide generated artwork and shorten long dashes without changing URLs or IDs');
+}
+const approvedIllustration = sandbox.STATIC_EVENTS.find(ev => ev.publicId === 'christmas-on-the-coast-2026');
+if (!approvedIllustration || !eventAllowsGeneratedIllustration(approvedIllustration) ||
+    publicEventCopy(approvedIllustration).img !== approvedIllustration.img ||
+    publicEventCopy({ ...approvedIllustration, img: 'images/events/unapproved-illustration' }).img ||
+    publicEventCopy({ ...approvedIllustration, imgCredit: '' }).img ||
+    publicEventCopy({ ...approvedIllustration, publicId: 'some-other-event' }).img) {
+  fail('public copy', 'keep only the approved, attributed Christmas cartoon; reject other generated images');
 }
 const authentic = { ...liveArt, imgGenerated: false };
 if (publicEventCopy(authentic).img !== liveArt.img || !publicEventCopy(authentic).imgPoster) {

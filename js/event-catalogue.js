@@ -66,12 +66,20 @@ function eventHasGeneratedImage(event) {
   return event.imgGenerated === true || /^ai[- ]generated\b/i.test(event.imgCredit || '');
 }
 
+// One explicitly requested, labelled fallback for the December 2026 Christmas guide.
+function eventAllowsGeneratedIllustration(event) {
+  return event.imgGenerated === true &&
+    eventSlug(event) === 'christmas-on-the-coast-2026' &&
+    event.img === 'images/events/christmas-on-the-coast-illustration-2026' &&
+    event.imgCredit === 'AI-generated illustration by What’s On Wellington (not an event photo)';
+}
+
 function publicEventCopy(event) {
   const copy = { ...event };
   for (const field of ['title', 'description', 'time', 'venue', 'cost', 'free', 'family', 'label', 'imgAlt', 'imgCredit', 'imgLicense']) {
     if (typeof copy[field] === 'string') copy[field] = shortEventDashes(copy[field]);
   }
-  if (eventHasGeneratedImage(event)) {
+  if (eventHasGeneratedImage(event) && !eventAllowsGeneratedIllustration(event)) {
     for (const field of Object.keys(copy)) {
       if (field.startsWith('img')) delete copy[field];
     }
