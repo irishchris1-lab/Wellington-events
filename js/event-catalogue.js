@@ -66,12 +66,22 @@ function eventHasGeneratedImage(event) {
   return event.imgGenerated === true || /^ai[- ]generated\b/i.test(event.imgCredit || '');
 }
 
-// One explicitly requested, labelled fallback for the December 2026 Christmas guide.
+// Exact event and asset pairs for the December 2026 images Chris approved.
+const APPROVED_EVENT_ILLUSTRATIONS = new Map([
+  ['christmas-on-the-coast-2026', {
+    img: 'images/events/christmas-on-the-coast-illustration-2026',
+    credit: 'AI-generated illustration by What’s On Wellington (not an event photo)',
+  }],
+  ['a-christmas-cracker-2026-12-12', {
+    img: 'images/events/christmas-cracker-illustrated-poster-2026',
+    credit: 'AI-generated illustration by What’s On Wellington (not the official event poster)',
+  }],
+]);
+
 function eventAllowsGeneratedIllustration(event) {
-  return event.imgGenerated === true &&
-    eventSlug(event) === 'christmas-on-the-coast-2026' &&
-    event.img === 'images/events/christmas-on-the-coast-illustration-2026' &&
-    event.imgCredit === 'AI-generated illustration by What’s On Wellington (not an event photo)';
+  const approved = APPROVED_EVENT_ILLUSTRATIONS.get(eventSlug(event));
+  return event.imgGenerated === true && !!approved &&
+    event.img === approved.img && event.imgCredit === approved.credit;
 }
 
 function publicEventCopy(event) {

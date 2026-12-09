@@ -234,13 +234,18 @@ if (publicCopy.title !== 'A long - dash' || publicCopy.url !== liveArt.url ||
     Object.keys(publicCopy).some(field => field.startsWith('img'))) {
   fail('public copy', 'hide generated artwork and shorten long dashes without changing URLs or IDs');
 }
-const approvedIllustration = sandbox.STATIC_EVENTS.find(ev => ev.publicId === 'christmas-on-the-coast-2026');
-if (!approvedIllustration || !eventAllowsGeneratedIllustration(approvedIllustration) ||
-    publicEventCopy(approvedIllustration).img !== approvedIllustration.img ||
-    publicEventCopy({ ...approvedIllustration, img: 'images/events/unapproved-illustration' }).img ||
-    publicEventCopy({ ...approvedIllustration, imgCredit: '' }).img ||
-    publicEventCopy({ ...approvedIllustration, publicId: 'some-other-event' }).img) {
-  fail('public copy', 'keep only the approved, attributed Christmas cartoon; reject other generated images');
+const approvedIllustrations = [
+  sandbox.STATIC_EVENTS.find(ev => ev.publicId === 'christmas-on-the-coast-2026'),
+  sandbox.STATIC_EVENTS.find(ev => eventSlug(ev) === 'a-christmas-cracker-2026-12-12'),
+];
+for (const ev of approvedIllustrations) {
+  if (!ev || !eventAllowsGeneratedIllustration(ev) ||
+      publicEventCopy(ev).img !== ev.img ||
+      publicEventCopy({ ...ev, img: 'images/events/unapproved-illustration' }).img ||
+      publicEventCopy({ ...ev, imgCredit: '' }).img ||
+      publicEventCopy({ ...ev, publicId: 'some-other-event' }).img) {
+    fail('public copy', 'keep only the approved, attributed Christmas illustrations; reject other generated images');
+  }
 }
 const authentic = { ...liveArt, imgGenerated: false };
 if (publicEventCopy(authentic).img !== liveArt.img || !publicEventCopy(authentic).imgPoster) {
