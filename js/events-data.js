@@ -3121,6 +3121,12 @@ const STATIC_EVENTS = [
     labelStyle: "color:#1A6B3A",
     family: "Family",
     cost: "Free",
+    "img": "images/events/real-cracker-location",
+    "imgAlt": "Waitangi Park and the former Post and Telegraph Building, photographed in 2007.",
+    "imgCredit": "Waitangi Park archive photo: Phillip Capper, Wikimedia Commons (cropped to fit)",
+    "imgSource": "https://commons.wikimedia.org/wiki/File:Waitangi_Park,_Wellington,_New_Zealand,_March_2007.jpg",
+    "imgLicense": "CC BY 2.0",
+    "imgLicenseUrl": "https://creativecommons.org/licenses/by/2.0/",
   },
   {
     title: "Candlelight: Christmas Carols on Strings",
@@ -3778,11 +3784,17 @@ const STATIC_EVENTS = [
     time: "Friday 11 December · 7:00 pm",
     venue: "Vogelmorn Hall, Brooklyn",
     description: "Aotearoa dream-pop duo Purple Pilgrims bring songs from Given To The Night to Vogelmorn Hall, with Mercury Fèng. All ages.",
-    url: "https://www.moshtix.co.nz/v2/event/purple-pilgrims-mercury-feng/201138",
+    url: "https://www.vogelmorn.nz/vogelmorn-events/purple-pilgrims-mercury-fng-vogelmorn-hall",
     cost: "$49.90 first-release general admission; $39.90 unwaged/student, including fees at last check",
     priceTier: "$",
     indoor: true,
     ticketed: true,
+    "img": "images/events/real-purple",
+    "imgAlt": "Purple Pilgrims and Mercury Fèng tour poster for Vogelmorn Hall on 11 December 2026.",
+    "imgCredit": "Official event poster: Purple Pilgrims via Vogelmorn Community",
+    "imgSource": "https://www.vogelmorn.nz/vogelmorn-events/purple-pilgrims-mercury-fng-vogelmorn-hall",
+    "imgFit": "contain",
+    "imgPoster": true,
   },
   {
     title: "Paekākāriki Christmas Fete",
@@ -4359,7 +4371,12 @@ const STATIC_EVENTS = [
     "url": "https://www.kaitahi.co.nz/events-Vs0no/kids-craft-workshops",
     "cost": "$5 per child. Booking required via the organiser’s registration link; check session availability.",
     "description": "Festive crafts for ages 4-12: make crackers on 6 or 19 December, a cardboard reindeer on 12 December, or a mini Christmas house mobile on 20 December. Materials are included and each session is limited to 25 children. A parent or caregiver needs to stay.",
-    "pick": false
+    "pick": false,
+    "img": "images/events/real-kaitaicraft",
+    "imgAlt": "Kai Tahi’s $5 Kids Craft Workshops graphic showing colourful handmade characters.",
+    "imgCredit": "Official event artwork: Kai Tahi",
+    "imgSource": "https://www.kaitahi.co.nz/events-Vs0no/kids-craft-workshops",
+    "imgFit": "contain",
   },
   {
     "title": "Explore Belmont Hills",
@@ -4493,7 +4510,11 @@ const STATIC_EVENTS = [
     "priceTier": "$",
     "cost": "$2 per person",
     "description": "Celebrate 30 years of Upper Hutt’s pool with inflatables, games, prizes and a sausage sizzle. To ride the hydroslides, children must be at least five years old and 1.02 m tall. Check the venue’s usual supervision ratios if you’re bringing younger kids. Coming on Sunday 13 December instead? Slide passes are free from 11 am to 1 pm; the venue hasn’t advertised free pool entry.",
-    "pick": false
+    "pick": false,
+    "img": "images/events/real-poolslides",
+    "imgAlt": "The blue, green and pink hydroslides outside H₂O Xtream in Upper Hutt.",
+    "imgCredit": "Venue photo: H₂O Xtream / Upper Hutt City Council",
+    "imgSource": "https://www.h2oxtream.com/News/price-changes-july-2026",
   },
   {
     "title": "Kaitoke Anytime Bingo",
@@ -4533,7 +4554,13 @@ const STATIC_EVENTS = [
     "priceUnknown": true,
     "cost": "Admission price not listed; food and goods are sold separately.",
     "description": "Find Pacific food stalls and food trucks outside, with crafts, clothing and packaged food inside Te Akapuanga. Porirua City Council lists extra parking at Cannons Creek School.",
-    "pick": false
+    "pick": false,
+    "img": "images/events/real-porirua",
+    "imgAlt": "An aerial view of eastern Porirua including Cannons Creek on the right.",
+    "imgCredit": "Cannons Creek area photo (2013): Derrick Coetzee, Wikimedia Commons (cropped to fit)",
+    "imgSource": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Porirua_east_of_downtown.jpg",
+    "imgLicense": "CC0 1.0",
+    "imgLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
   },
   {
     "title": "Ōtaki Kids Christmas Market",
@@ -4572,7 +4599,12 @@ const STATIC_EVENTS = [
     "cost": "Free entry; food and stall purchases extra.",
     "description": "Browse craft stalls, grab dinner from a food truck and listen to live music. Come earlier for the free Christmas Picnic at the Races: racing starts around 1 pm, with Santa, lawn games and a lolly scramble in the afternoon. The market itself starts at 4 pm. Free parking is through the third Racecourse Road gate. Registration on the organiser’s page is for stallholders.",
     "family": "Family",
-    "pick": false
+    "pick": false,
+    "img": "images/events/real-trentham",
+    "imgAlt": "Wellington Racing’s collage of visitors and stalls at previous night markets.",
+    "imgCredit": "Night market promotional photos: Wellington Racing Club",
+    "imgSource": "https://wellingtonracing.co.nz/upper-hutt-night-market",
+    "imgFit": "contain",
   },
   {
     "title": "Carols by Porirua City Brass",
@@ -4590,7 +4622,12 @@ const STATIC_EVENTS = [
     "description": "Hear Porirua City Brass play Christmas carols indoors in the Kai Tahi arcade.",
     "family": "Family",
     "pick": false,
-    "indoor": true
+    "indoor": true,
+    "img": "images/events/real-kaitahibrass",
+    "imgAlt": "Kai Tahi’s Carols by Porirua City Brass graphic with a close-up of a brass instrument.",
+    "imgCredit": "Official event artwork: Kai Tahi",
+    "imgSource": "https://www.kaitahi.co.nz/events-Vs0no/3kwrl34jdf6vkr4t5729qj2gbs6kng",
+    "imgFit": "contain",
   },
   {
     "title": "Magic Show & Balloon Twisting",
@@ -4719,7 +4756,11 @@ const STATIC_EVENTS = [
     "publicId": "h2o-xtream-food-bank-swim-2026",
     "date": "2026-12-19",
     "cost": "$2 per person with a non-perishable food donation. Swim only.",
-    "description": "Bring a non-perishable item for the Upper Hutt Food Bank to get $2 swim-only entry. Slides and hot spots aren’t included."
+    "description": "Bring a non-perishable item for the Upper Hutt Food Bank to get $2 swim-only entry. Slides and hot spots aren’t included.",
+    "img": "images/events/real-wave",
+    "imgAlt": "Swimmers in the indoor wave pool at H₂O Xtream.",
+    "imgCredit": "Venue photo: H₂O Xtream / Upper Hutt City Council",
+    "imgSource": "https://www.h2oxtream.com/Facility/Waves-and-Slides",
   },
   {
     "region": "upper-hutt",
@@ -4736,7 +4777,11 @@ const STATIC_EVENTS = [
     "date": "2026-12-21",
     "startTime": "11:00",
     "cost": "$3.60 per child for swim and slides from 11 am.",
-    "description": "The pool is offering 1996 pricing for kids’ swims and slides. Hydroslides are for children aged five or older who are at least 1.02 m tall. Usual supervision rules apply."
+    "description": "The pool is offering 1996 pricing for kids’ swims and slides. Hydroslides are for children aged five or older who are at least 1.02 m tall. Usual supervision rules apply.",
+    "img": "images/events/real-poolslides",
+    "imgAlt": "The blue, green and pink hydroslides outside H₂O Xtream in Upper Hutt.",
+    "imgCredit": "Venue photo: H₂O Xtream / Upper Hutt City Council",
+    "imgSource": "https://www.h2oxtream.com/News/price-changes-july-2026",
   },
   {
     "scheduleType": "ongoing",
@@ -4753,7 +4798,13 @@ const STATIC_EVENTS = [
     "region": "kapiti",
     "venue": "Queen Elizabeth Park, Mackay’s Crossing or Paekākāriki entrance",
     "url": "https://www.gw.govt.nz/your-region/events-and-meetings/queen-elizabeth-park-anytime-bingo-2/",
-    "description": "Pick up a bingo card from the Whareroa building at Mackay’s entrance or at the Paekākāriki entrance. Look for wildlife and other clues around the dunes and wetlands."
+    "description": "Pick up a bingo card from the Whareroa building at Mackay’s entrance or at the Paekākāriki entrance. Look for wildlife and other clues around the dunes and wetlands.",
+    "img": "images/events/real-wetland",
+    "imgAlt": "A restored wetland surrounded by vegetation at Queen Elizabeth Park.",
+    "imgCredit": "Park photo: Marshelec, Wikimedia Commons (cropped to fit)",
+    "imgSource": "https://commons.wikimedia.org/wiki/File:Wetland_scene_at_Queen_Elizabeth_Park.jpg",
+    "imgLicense": "CC BY-SA 4.0",
+    "imgLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   },
   {
     "scheduleType": "ongoing",
@@ -4770,7 +4821,13 @@ const STATIC_EVENTS = [
     "region": "porirua",
     "venue": "Battle Hill Farm Forest Park, Pāuatahanui",
     "url": "https://www.gw.govt.nz/your-region/events-and-meetings/battle-hill-anytime-bingo-2/",
-    "description": "Find the bingo cards outside the ranger’s office, then explore the farm park at your own pace and see what you can spot."
+    "description": "Find the bingo cards outside the ranger’s office, then explore the farm park at your own pace and see what you can spot.",
+    "img": "images/events/real-battlehill",
+    "imgAlt": "Green paddocks and a wooden fence at Battle Hill Farm Forest Park.",
+    "imgCredit": "Park photo: Pseudopanax, Wikimedia Commons (cropped to fit)",
+    "imgSource": "https://commons.wikimedia.org/wiki/File:Paddocks_in_Battle_Hill_Farm.jpg",
+    "imgLicense": "Public domain",
+    "imgLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
   },
   {
     "title": "Ōtaki International Kite Festival",
@@ -4789,7 +4846,12 @@ const STATIC_EVENTS = [
     "url": "https://nzka.org.nz/events/otaki-beach-kite-festival/",
     "cost": "Free entry; food and stall purchases extra.",
     "description": "Watch kite flyers from New Zealand and overseas fill the sky above Ōtaki Beach. The festival also has live entertainment and food and craft stalls. Daily programme times are yet to be published.",
-    "pick": false
+    "pick": false,
+    "img": "images/events/real-kitemain",
+    "imgAlt": "Kites above a crowd on Ōtaki Beach during an earlier festival.",
+    "imgCredit": "Previous festival photo: Ōtaki Promotions Group",
+    "imgSource": "https://otakipromogroup.nz/projects",
+    "imgFit": "contain",
   },
   {
     "title": "Ceremony of Carols",
@@ -4828,7 +4890,14 @@ const STATIC_EVENTS = [
     "cost": "The museum lists free HIV and STI testing. Separate exhibition admission fees apply; price for the event itself is not listed.",
     "description": "Wellington Museum and Burnett Foundation Aotearoa mark Carmen Rupe’s legacy and safe sex advocacy. Join the community packing session in the Von Kohorn Room. Free HIV and STI testing is available in the WHESA Room.",
     "indoor": true,
-    "pick": false
+    "pick": false,
+    "img": "images/events/real-carmen-photo",
+    "imgAlt": "A 2009 portrait of Carmen Rupe wearing a red headdress, jewellery and sunglasses.",
+    "imgCredit": "Portrait of Carmen Rupe (2009): Charles Chauvel, Wikimedia Commons",
+    "imgSource": "https://commons.wikimedia.org/wiki/File:Carmen_Rupe.jpg",
+    "imgFit": "contain",
+    "imgLicense": "CC BY 2.0",
+    "imgLicenseUrl": "https://creativecommons.org/licenses/by/2.0/",
   },
   {
     "title": "The Ninja Run",
