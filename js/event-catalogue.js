@@ -69,8 +69,8 @@ function eventHasGeneratedImage(event) {
 // Exact event and asset pairs for the December 2026 images Chris approved.
 const APPROVED_EVENT_ILLUSTRATIONS = new Map([
   ['christmas-on-the-coast-2026', {
-    img: 'images/events/christmas-on-the-coast-illustration-2026',
-    credit: 'AI-generated illustration by What’s On Wellington (not an event photo)',
+    img: 'images/events/christmas-on-the-coast-illustrated-poster-2026',
+    credit: 'AI-generated illustration by What’s On Wellington (not the official event poster)',
   }],
   ['a-christmas-cracker-2026-12-12', {
     img: 'images/events/christmas-cracker-illustrated-poster-2026',
