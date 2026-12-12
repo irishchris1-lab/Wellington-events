@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<base href="/">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4S8CDB402R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4S8CDB402R');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ── SEO ── -->
+<title>Things to do in Wellington with kids this weekend | What's On Wellington</title>
+<meta name="description" content="Find Saturday and Sunday events across Wellington, with start times, areas and entry prices. On Sunday, see what’s still ahead.">
+<meta name="keywords" content="Wellington family events, Wellington kids activities, Wellington cafes kids, Wellington walks children, Hutt Valley family, Kāpiti family events, Wellington weekend, Wellington zoo, Staglands, Zealandia, things to do Wellington">
+<meta name="author" content="What's On Wellington">
+<link rel="canonical" href="https://whatsonwellington.co.nz/this-weekend/">
+<script>
+  const requestedEvent = new URLSearchParams(location.search).get('e');
+  if (requestedEvent) {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    canonical.href += '?e=' + encodeURIComponent(requestedEvent);
+  }
+</script>
+
+<!-- ── Open Graph (Facebook, WhatsApp) ── -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://whatsonwellington.co.nz/this-weekend/">
+<meta property="og:title" content="Things to do in Wellington with kids this weekend | What's On Wellington">
+<meta property="og:description" content="Find Saturday and Sunday events across Wellington, with start times, areas and entry prices. On Sunday, see what’s still ahead.">
+<meta property="og:image" content="https://whatsonwellington.co.nz/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What's On Wellington - weekend events across the Wellington region">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:site_name" content="What's On Wellington">
+
+<!-- ── Twitter / X card ── -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Things to do in Wellington with kids this weekend | What's On Wellington">
+<meta name="twitter:description" content="Find Saturday and Sunday events across Wellington, with start times, areas and entry prices. On Sunday, see what’s still ahead.">
+<meta name="twitter:image" content="https://whatsonwellington.co.nz/og-image.jpg">
+
+<!-- ── Structured data ── -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://whatsonwellington.co.nz/#website",
+      "url": "https://whatsonwellington.co.nz/",
+      "name": "What's On Wellington",
+      "description": "The best family weekends in Wellington - curated events, cafés, walks, playgrounds and activities across the Wellington region.",
+      "inLanguage": "en-NZ",
+      "publisher": { "@id": "https://whatsonwellington.co.nz/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://whatsonwellington.co.nz/#organization",
+      "name": "What's On Wellington",
+      "url": "https://whatsonwellington.co.nz/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://whatsonwellington.co.nz/icons/icon-512.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://whatsonwellington.co.nz/#webpage",
+      "url": "https://whatsonwellington.co.nz/",
+      "name": "What's On Wellington | Family Events, Cafés, Walks & Activities",
+      "isPartOf": { "@id": "https://whatsonwellington.co.nz/#website" },
+      "about": { "@id": "https://whatsonwellington.co.nz/#organization" },
+      "description": "Discover the best family weekends in Wellington - curated events, cafés, walks, playgrounds and activities across Wellington City, the Hutt Valley, Kāpiti Coast and Wairarapa.",
+      "inLanguage": "en-NZ",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "What's On Wellington", "item": "https://whatsonwellington.co.nz/" }]
+      }
+    }
+  ]
+}
+</script>
+
+<!-- ── PWA & theme ── -->
+<meta name="theme-color" content="#f8f6ef">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="What's On Welly">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/wellington-profile-48.png">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/guide.css">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("welly-theme") === "night" ? "night" : "day"; } catch {}</script>
+<style>
+  .masthead h1 { position: relative; }
+  .masthead-hat {
+    position: absolute;
+    width: .79em;
+    height: auto;
+    left: -.29em;
+    top: -.24em;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body data-guide="this-weekend">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- ════════════════════════════════════
+     ✏️  HOW TO UPDATE THE SITE
+     ════════════════════════════════════
+  • Events: add an object to STATIC_EVENTS in js/events-data.js with its
+    Wellington `date` in YYYY-MM-DD, or choose the date in /admin/.
+    Older events still use their `weekend` Saturday and `day` fields.
+  • Every event needs a `category`: music, festivals, sports, exhibitions,
+    workshops or food (see EVENT_CATEGORIES in js/script.js). Add
+    `indoor: true` for anything under a roof - it powers the Rainy Day filter.
+  • Set `priceTier` to Free, $, $$ or $$$. Use standard adult admission
+    (under NZ$30, NZ$30-79.99, or NZ$80 and up) and mark guesses with `priceEstimated: true`.
+  • Use the organiser's original poster or real event photo first. Credit and link
+    to the source, respect reuse restrictions, and fit posters without cropping.
+    Use an appropriately licensed real photo or leave the image blank if needed.
+    Do not use generated images. Use short hyphens in site copy.
+  • Run `npm run validate` before pushing.
+═══════════════════════════════════════ -->
+
+<!-- ── HEADER ── -->
+<header class="masthead">
+  <div class="masthead-top"><span>Pōneke / Wellington</span><div class="switch" role="group" aria-label="Colour theme"><button data-mode="day" aria-label="Day mode"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button data-mode="night" aria-label="Night mode"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A8.8 8.8 0 0 1 10 3.5 8.8 8.8 0 1 0 20.5 14Z"/></svg></button></div></div>
+  <h1><svg class="masthead-hat" aria-hidden="true" focusable="false" viewBox="0 0 90 64" fill="none" stroke="#563328" stroke-width="1.4" stroke-linejoin="round">
+    <path fill="#d9402d" d="M10 49C12 33 16 11 31 6c16-6 34 4 48 17L33 42c-3-7-2-13 0-18-8 4-14 14-19 26Z"/>
+    <path stroke="#992d25" stroke-linecap="round" d="M33 24q6-9 13-11m-14 17q2-6 6-9"/>
+    <path fill="#fff0d8" d="M28 36c9-8 36-18 49-17q5 1 6 8l1 5q-1 3-6 3c-14 0-31 7-43 14q-5 3-7-3l-2-5q-1-3 2-5Z"/>
+    <path fill="#fff0d8" d="m5 47 3-2 3 1 3-2 2 3 3 1v3l2 3-3 2-1 4-4-1-3 2-2-2-4-1 1-3-2-3 2-2Z"/>
+  </svg>What’s On Wellington</h1>
+  <p>Find a family day out across the Wellington region.</p>
+  <nav class="section-nav" aria-label="Guide navigation">
+    <button data-jump="highlights-section">Weekend picks</button><button data-jump="upcomingHeading">Events</button><button data-jump="onNowEvents">On now</button>
+  </nav>
+</header>
+
+<!-- ══════════════════════════════════════
+     EVENTS SECTION
+═══════════════════════════════════════ -->
+<div class="app-section active" id="section-events">
+<main class="event-home" id="main-content" tabindex="-1">
+
+<div id="guideIntro"><h2 class="home-section-heading">Things to do in Wellington with kids this weekend</h2>Find Saturday and Sunday events across Wellington, with start times, areas and entry prices. On Sunday, see what’s still ahead. <a href="/">All events</a></div>
+<div class="quick" role="group" aria-label="Quick filters">
+<button data-q="today">Today</button><button data-q="weekend">This weekend</button><button data-q="free">Free</button><button data-q="indoor">Indoors</button><button data-q="near" title="Use device location to select the nearest area">Near me</button>
+<button data-q="reset" hidden>Reset</button>
+</div>
+<p role="status" id="nearStatus"></p>
+<section id="highlights-section" aria-labelledby="picksHeading" hidden>
+  <h2 class="home-section-heading" id="picksHeading">Weekend picks</h2>
+  <div class="highlights-track" id="highlightsTrack" tabindex="0" aria-label="Weekend picks carousel"></div>
+  <div id="pickControls" class="pick-controls" hidden><button id="previousPick" aria-label="Previous weekend pick">‹</button><output id="pickPosition"></output><button id="nextPick" aria-label="Next weekend pick">›</button></div>
+  <nav id="pickLinks" aria-label="All weekend picks"></nav><div id="highlightsDetails"></div>
+</section>
+
+<details class="join" id="join"><summary>Get three family picks every Thursday</summary>
+<p>Three local outings, including a free option and a rainy-day idea when available.</p>
+<p><strong>Sample edition</strong> · A waterfront festival, a library craft session and a Sunday farmers market.</p>
+<a class="primary" href="mailto:whatsonwelly@gmail.com?subject=Thursday%20picks%20signup&amp;body=Please%20add%20me%20to%20the%20Thursday%20family%20picks.%20My%20preferred%20area%20%28optional%29%3A%20">Request by email ↗</a>
+<p>Send the prepared email to request a place on the list. Your email and optional area are for the weekly guide only. Reply “unsubscribe” to leave.</p></details>
+<section class="upcoming-section" aria-labelledby="upcomingHeading">
+<h2 class="home-section-heading" id="upcomingHeading">Upcoming events</h2>
+<div class="event-filter-banner" id="eventDateFilters" role="group" aria-label="Upcoming event filters" tabindex="-1">
+  <label class="event-filter-field"><span>Day</span>
+    <select id="dayFilter" aria-describedby="dateRangeSummary">
+      <option value="weekend">This weekend</option><option value="this-week" selected>This week</option><option value="next-week">Next week</option>
+      <optgroup id="dayOptions" label="Choose a day"></optgroup>
+      <option id="activeRange" value="custom" hidden></option><option value="choose">Custom dates…</option>
+    </select>
+  </label>
+  <p class="sr-only" id="dateRangeSummary" aria-live="polite"></p>
+  <label class="event-filter-field filter-location">
+    <span>Area</span>
+    <select id="regionFilter">
+      <option value="all" selected>All areas</option>
+      <option value="wellington">Wellington City</option>
+      <option value="hutt">Hutt Valley</option><option value="lower-hutt">Lower Hutt</option>
+      <option value="upper-hutt">Upper Hutt</option>
+      <option value="kapiti">Kāpiti Coast</option>
+      <option value="porirua">Porirua</option>
+      <option value="wairarapa">Wairarapa</option>
+    </select>
+  </label>
+  <label class="event-filter-field filter-category">
+    <span>Category</span>
+    <select id="categoryFilter">
+      <option value="all" selected>All categories</option>
+      <option value="music">Concerts &amp; Gigs</option>
+      <option value="festivals">Festivals &amp; Lifestyle</option>
+      <option value="sports">Sports &amp; Outdoors</option>
+      <option value="exhibitions">Exhibitions</option>
+      <option value="workshops">Workshops, Conferences &amp; Classes</option>
+      <option value="food">Food &amp; Drink</option>
+      
+    </select>
+  </label>
+  <label><input type="checkbox" id="inside"> Indoors</label>
+<label><input type="checkbox" id="young"> Under fives</label>
+<label class="event-filter-field filter-price">
+    <span>Price</span>
+    <input id="priceFilter" aria-label="Maximum price" type="range" min="0" max="3" step="1" value="3">
+    <output id="priceLabel" for="priceFilter">Any price</output>
+  </label>
+</div>
+
+<div id="prices" class="quick" role="group" aria-label="Price shortcuts"><button data-price="0">Free</button><button data-price="1">Under $30</button><button data-price="2">Under $80</button><button data-price="3">Any price</button></div>
+<div class="summary"><span id="resultCount" role="status"></span><button id="clearAll">Reset</button></div>
+<p id="budgetNote" hidden></p>
+<dialog class="calendar-dialog" id="customDates" aria-labelledby="calendarTitle" aria-describedby="calendarInstructions">
+  <div class="calendar-dialog-header">
+    <h2 id="calendarTitle">Custom dates</h2>
+    <button type="button" class="calendar-control" id="closeCalendar" aria-label="Close calendar">×</button>
+  </div>
+  <p class="calendar-instructions" id="calendarInstructions">Choose one date, or choose a second date for a range.</p>
+  <div class="calendar-month-nav">
+    <button type="button" class="calendar-control" id="previousCalendarMonth" aria-label="Previous month">‹</button>
+    <h3 id="calendarMonth" aria-live="polite"></h3>
+    <button type="button" class="calendar-control" id="nextCalendarMonth" aria-label="Next month">›</button>
+  </div>
+  <table class="calendar-grid" role="grid" aria-labelledby="calendarMonth" aria-multiselectable="true">
+    <thead><tr>
+      <th scope="col" aria-label="Monday">Mon</th>
+      <th scope="col" aria-label="Tuesday">Tue</th>
+      <th scope="col" aria-label="Wednesday">Wed</th>
+      <th scope="col" aria-label="Thursday">Thu</th>
+      <th scope="col" aria-label="Friday">Fri</th>
+      <th scope="col" aria-label="Saturday">Sat</th>
+      <th scope="col" aria-label="Sunday">Sun</th>
+    </tr></thead>
+    <tbody id="calendarDays"></tbody>
+  </table>
+  <div class="calendar-dialog-footer">
+    <p id="calendarSelection" aria-live="polite" aria-atomic="true"></p>
+    <button type="button" class="calendar-apply" id="applyCalendarDates">Apply dates</button>
+  </div>
+</dialog>
+
+<div id="calendarResults"></div>
+</section>
+
+<section aria-labelledby="onNowHeading" id="onNowEvents" hidden>
+  <h2 class="home-section-heading" id="onNowHeading">On now in Wellington</h2>
+  <div class="events-grid" id="onNowResults"></div>
+</section>
+
+</main>
+
+</div><!-- /section-events -->
+
+<div class="app-section" id="section-event">
+  <main class="event-detail" id="event-detail-content" tabindex="-1">
+    <a class="event-detail-back" href="./">← Browse upcoming events</a>
+    <div id="eventDetail"></div>
+  </main>
+</div>
+
+<!-- ══════════════════════════════════════
+     ABOUT SECTION
+═══════════════════════════════════════ -->
+<div class="app-section" id="section-about">
+<main>
+  <div class="section-intro" style="padding-top:0">
+    <h2>About This Guide</h2>
+    <p>Helping Wellington families find brilliant things to do throughout the week.</p>
+  </div>
+  <div style="max-width:640px;margin:28px auto 0;padding:0 28px;">
+    <div style="background:#fff;border-radius:4px;border:1px solid rgba(0,0,0,0.07);padding:28px 24px;">
+      <p id="aboutPara1" style="font-size:14px;color:#4a5a5a;line-height:1.75;margin-bottom:16px;">Built with love by <strong style="color:#1a2a2a">Chris, Ash and their family</strong> - a Wellington whānau who know how hard it can be to find great things to do with young kids on the weekend.</p>
+      <p id="aboutPara2" style="font-size:14px;color:#4a5a5a;line-height:1.75;margin-bottom:16px;">Our mission is simple: help families across the Wellington region discover brilliant experiences for their tamariki, whether that's a waterfront festival, a hidden fairy trail, or just a great café with a playground out back.</p>
+      <p id="aboutPara3" style="font-size:14px;color:#4a5a5a;line-height:1.75;margin-bottom:16px;">Updated regularly. If you spot something missing or wrong, we'd love to hear from you.</p>
+      <p style="font-size:13px;color:#6a7a7a;line-height:1.7;text-align:center;padding-top:16px;border-top:1px solid #f0eeea;">
+        For questions or event suggestions, email <a style="color:var(--teal);font-weight:600;" href="mailto:whatsonwelly@gmail.com">whatsonwelly@gmail.com</a>.
+      </p>
+      <p style="font-size:12px;color:#9aacac;text-align:center;margin-top:20px;letter-spacing:0.05em;">Made with ❤️ in Wellington</p>
+    </div>
+  </div>
+</main>
+</div><!-- /section-about -->
+
+<!-- ── TOAST NOTIFICATION ── -->
+<div class="toast" id="toast"></div>
+
+<!-- ── INSTALL BANNER (Android / Chrome) ── -->
+<div id="installBanner" class="install-banner" role="complementary" aria-label="Add to Home Screen">
+  <img src="icons/icon-192.png" class="install-banner-icon" alt="">
+  <div class="install-banner-text">
+    <strong>What's On Wellington</strong>
+    <span>Add to your home screen</span>
+  </div>
+  <button class="install-banner-btn" id="installBannerInstallBtn">Install</button>
+  <button class="install-banner-close" id="installBannerCloseBtn" aria-label="Dismiss">✕</button>
+</div>
+
+<!-- ── IOS INSTALL MODAL ── -->
+<div id="iosInstallOverlay" class="ios-install-overlay" style="display:none">
+  <div class="ios-install-modal" role="dialog" aria-modal="true" aria-label="Add to Home Screen">
+    <div class="ios-install-header">
+      <img src="icons/apple-touch-icon.png" class="ios-install-icon" alt="">
+      <div>
+        <div class="ios-install-title">Add to Home Screen</div>
+        <div class="ios-install-sub">Get quick access to Wellington events</div>
+      </div>
+    </div>
+    <ol class="ios-install-steps">
+      <li><span class="ios-step-num">1</span>Tap the <strong>Share</strong> <span class="ios-share-icon">⬆</span> button in Safari's toolbar</li>
+      <li><span class="ios-step-num">2</span>Scroll down and tap <strong>"Add to Home Screen"</strong></li>
+      <li><span class="ios-step-num">3</span>Tap <strong>"Add"</strong> in the top-right corner</li>
+    </ol>
+    <button class="ios-install-done-btn" id="iosDoneBtn">Got it</button>
+  </div>
+</div>
+
+<nav class="guides" aria-label="Family guides"><a href="/this-weekend/">This weekend</a><a href="/free-events/">Free events</a><a href="/rainy-day-activities/">Rainy days</a><a href="/school-holidays/">School holidays</a><a href="/hutt-valley/">Hutt Valley</a><a href="/kapiti/">Kāpiti Coast</a><a href="/under-fives/">Under fives</a></nav>
+<details class="join suggest" id="suggest"><summary>Suggest an event</summary>
+<form id="eventForm"><label>Event name<input name="title" required maxlength="120"></label><label>Date and time<input name="time" required maxlength="100"></label><label>Venue<input name="venue" required maxlength="120"></label><label>Organiser link<input name="source" type="url" required maxlength="400"></label><label>Price, ages and access<textarea name="notes" maxlength="450"></textarea></label>
+<button class="primary">Prepare email ↗</button><p>Send the draft to whatsonwelly@gmail.com for review.</p></form></details>
+<footer id="site-footer">
+<button id="installGuide" hidden>Add to home screen</button><a href="/?s=about">About</a>
+<a href="mailto:whatsonwelly@gmail.com?subject=Listing%20correction">Report a correction</a>
+  <div class="footer-brand"><span>What’s On Wellington</span><a class="instagram-link" href="https://www.instagram.com/whatsonwellington/" aria-label="What’s On Wellington on Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.5" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></div>
+</footer>
+
+<!-- ── Firebase SDK (compat) ── -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+<script src="js/event-dates.js"></script>
+<script src="js/event-catalogue.js"></script>
+<script src="js/events-data.js"></script>
+<script src="js/planner.js"></script>
+<script src="js/script.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(e => console.warn('SW registration failed:', e));
+    });
+  }
+</script>
+</body>
+</html>
