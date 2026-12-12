@@ -154,23 +154,13 @@
 <main class="event-home" id="main-content" tabindex="-1">
 
 <div id="guideIntro"><h2 class="home-section-heading">Things to do in Wellington with kids this weekend</h2>Find Saturday and Sunday events across Wellington, with start times, areas and entry prices. On Sunday, see what’s still ahead. <a href="/">All events</a></div>
-<div class="quick" role="group" aria-label="Quick filters">
-<button data-q="today">Today</button><button data-q="weekend">This weekend</button><button data-q="free">Free</button><button data-q="indoor">Indoors</button><button data-q="near" title="Use device location to select the nearest area">Near me</button>
-<button data-q="reset" hidden>Reset</button>
-</div>
-<p role="status" id="nearStatus"></p>
 <section id="highlights-section" aria-labelledby="picksHeading" hidden>
   <h2 class="home-section-heading" id="picksHeading">Weekend picks</h2>
   <div class="highlights-track" id="highlightsTrack" tabindex="0" aria-label="Weekend picks carousel"></div>
   <div id="pickControls" class="pick-controls" hidden><button id="previousPick" aria-label="Previous weekend pick">‹</button><output id="pickPosition"></output><button id="nextPick" aria-label="Next weekend pick">›</button></div>
-  <nav id="pickLinks" aria-label="All weekend picks"></nav><div id="highlightsDetails"></div>
+  <div id="highlightsDetails"></div>
 </section>
 
-<details class="join" id="join"><summary>Get three family picks every Thursday</summary>
-<p>Three local outings, including a free option and a rainy-day idea when available.</p>
-<p><strong>Sample edition</strong> · A waterfront festival, a library craft session and a Sunday farmers market.</p>
-<a class="primary" href="mailto:whatsonwelly@gmail.com?subject=Thursday%20picks%20signup&amp;body=Please%20add%20me%20to%20the%20Thursday%20family%20picks.%20My%20preferred%20area%20%28optional%29%3A%20">Request by email ↗</a>
-<p>Send the prepared email to request a place on the list. Your email and optional area are for the weekly guide only. Reply “unsubscribe” to leave.</p></details>
 <section class="upcoming-section" aria-labelledby="upcomingHeading">
 <h2 class="home-section-heading" id="upcomingHeading">Upcoming events</h2>
 <div class="event-filter-banner" id="eventDateFilters" role="group" aria-label="Upcoming event filters" tabindex="-1">
@@ -194,6 +184,8 @@
       <option value="wairarapa">Wairarapa</option>
     </select>
   </label>
+  <button id="moreFilters" aria-expanded="false" aria-controls="filterOptions">Filters</button>
+  <div id="filterOptions" hidden>
   <label class="event-filter-field filter-category">
     <span>Category</span>
     <select id="categoryFilter">
@@ -214,9 +206,10 @@
     <input id="priceFilter" aria-label="Maximum price" type="range" min="0" max="3" step="1" value="3">
     <output id="priceLabel" for="priceFilter">Any price</output>
   </label>
+  <button data-q="near" title="Use device location to select the nearest area">Near me</button>
+  <p role="status" id="nearStatus"></p>
+  </div>
 </div>
-
-<div id="prices" class="quick" role="group" aria-label="Price shortcuts"><button data-price="0">Free</button><button data-price="1">Under $30</button><button data-price="2">Under $80</button><button data-price="3">Any price</button></div>
 <div class="summary"><span id="resultCount" role="status"></span><button id="clearAll">Reset</button></div>
 <p id="budgetNote" hidden></p>
 <dialog class="calendar-dialog" id="customDates" aria-labelledby="calendarTitle" aria-describedby="calendarInstructions">
@@ -256,6 +249,11 @@
   <div class="events-grid" id="onNowResults"></div>
 </section>
 
+<details class="join" id="join"><summary>Get three family picks every Thursday</summary>
+<p>Three local outings, including a free option and a rainy-day idea when available.</p>
+<p><strong>Sample edition</strong> · A waterfront festival, a library craft session and a Sunday farmers market.</p>
+<a class="primary" href="mailto:whatsonwelly@gmail.com?subject=Thursday%20picks%20signup&amp;body=Please%20add%20me%20to%20the%20Thursday%20family%20picks.%20My%20preferred%20area%20%28optional%29%3A%20">Request by email ↗</a>
+<p>Send the prepared email to request a place on the list. Your email and optional area are for the weekly guide only. Reply “unsubscribe” to leave.</p></details>
 </main>
 
 </div><!-- /section-events -->

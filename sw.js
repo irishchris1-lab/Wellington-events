@@ -1,4 +1,4 @@
-const CACHE = 'wow-v20';   // Real event artwork only
+const CACHE = 'wow-v21';   // Real event artwork only
 const SHELL = [
   '/', '/css/style.css', '/css/guide.css', '/js/event-dates.js', '/js/event-catalogue.js', '/js/events-data.js', '/js/planner.js', '/js/script.js',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'

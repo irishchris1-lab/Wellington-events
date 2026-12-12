@@ -271,7 +271,7 @@ const SECTION_TITLES = {
   }
 
   function showSection(section) {
-    if(section==='events' && byID('join').parentElement!==byID('main-content')) byID('highlights-section').after(byID('join'));
+    if(section==='events' && byID('join').parentElement!==byID('main-content')) byID('onNowEvents').after(byID('join'));
     currentSection = section;
     document.querySelectorAll('.app-section').forEach(s => s.classList.remove('active'));
     document.getElementById('section-' + section).classList.add('active');
@@ -362,6 +362,8 @@ const SECTION_TITLES = {
     }
 
     nextRefresh = aucklandInstant(addCalendarDays(currentToday, 1));
+    const eveningCutoff = aucklandInstant(currentToday,'18:00:00');
+    if (eveningCutoff > now) nextRefresh = Math.min(nextRefresh,eveningCutoff);
     const recentDates = [addCalendarDays(currentToday, -1), currentToday];
     for (const event of calendarEvents) {
       for (const period of scheduleFor(event)) {
@@ -926,15 +928,51 @@ const SECTION_TITLES = {
 
   let renderedWeekendPicks = '';
 
-  function renderWeekendPicks(now) {
+  // Keep the homepage feature stable while visitors refine the list below it.
+  function pickSelection(now) {
     const week = eventWeekStart(currentToday);
-    const byId = new Map(calendarEvents.map(ev => [eventSlug(ev), ev]));
+    const sunday = addCalendarDays(week, 6);
+    const weekend = { start: laterDate(addCalendarDays(week, 5)), end: sunday };
+    const allowed = ev => ev.img && !ev.cancelled && !ev.soldOut &&
+      !/cancelled|canceled|sold out|postponed/i.test([ev.status,ev.title].join(' ')) &&
+      (!guideKey || eventMatchesFilters(ev));
+    const range = guideKey ? selectedRange() : {start:currentToday,end:sunday};
+    const byId = new Map(calendarEvents.filter(allowed).map(ev=>[eventSlug(ev),ev]));
+    const evening = now >= aucklandInstant(currentToday,'18:00:00');
+    const dated = (event,window) => {
+      const date = event && nextEventDate(scheduleFor(event),window.start,window.end,now);
+      if (evening && date === currentToday) {
+        const period = sessionFor(event,date);
+        if (!period?.closing && (!period?.opening || period.startsAt <= now)) return [];
+      }
+      return date ? [{event,date,id:eventSlug(event)}] : [];
+    };
+    const chosen = [...weeklyPickIds(week,now)].flatMap(id=>dated(byId.get(id),range));
+    if (chosen.length) return {heading:'Weekend picks', chosen};
+    // When the last editorial pick expires, favour dated family events with local artwork.
+    const fill = window => [...byId.values()]
+      .filter(ev=>ev.family || ['kids','whanau'].includes(ev.type))
+      .flatMap(ev=>dated(ev,window))
+      .sort((a,b)=>Number(eventScheduleType(a.event)==='ongoing')-Number(eventScheduleType(b.event)==='ongoing')
+        || a.date.localeCompare(b.date)
+        || Number(b.event.img.startsWith('images/'))-Number(a.event.img.startsWith('images/')))
+      .slice(0,MAX_WEEKLY_PICKS);
+    const remaining = fill(guideKey ? range : weekend);
+    if (guideKey || remaining.length) return {heading:guideKey && guideKey!=='this-weekend'?'Featured events':'Weekend picks', chosen:remaining};
+    const nextWeek = addCalendarDays(sunday,1);
+    const future = {start:nextWeek,end:addCalendarDays(sunday,14)};
+    const upcoming = [...weeklyPickIds(nextWeek,now)].flatMap(id=>dated(byId.get(id),future));
+    return {heading:'Coming up',chosen:upcoming.length ? upcoming : fill(future)};
+  }
+
+  function renderWeekendPicks(now) {
+    const {heading,chosen} = pickSelection(now);
+    byID('picksHeading').textContent=heading;
+    document.querySelector('[data-jump="highlights-section"]').textContent=heading;
+    byID('highlightsTrack').setAttribute('aria-label',heading+' carousel');
     const cards = [];
     const panels = [];
-    for (const id of weeklyPickIds(week, now)) {
-      const event = byId.get(id);
-      const date = nextEventDate(scheduleFor(event),selectedRange().start,selectedRange().end,now);
-      if (!date || !eventMatchesFilters(event) || date < selectedRange().start || date > selectedRange().end) continue;
+    for (const {event,date,id} of chosen) {
       const title = escHtml(event.title);
       const image = cardImgHTML(event.img, event.imgAlt || '', false, eventUsesFittedArtwork(event));
       const panelId = `pick-details-${escHtml(id)}`;
@@ -943,7 +981,7 @@ const SECTION_TITLES = {
         <div class="highlight-card-body">
           <div class="highlight-card-title">${title}</div>
           <p class="pick-copy">${escHtml(shortPick(event))}</p>
-          <div class="highlight-card-meta"><span>${listingDateHTML(event, date)}</span>${facts(event,date,true)}</div><span class="readPick">View details ↓</span>
+          <div class="highlight-card-meta"><span>${listingDateHTML(event, date)} ·</span>${facts(event,date,true)}</div><span class="readPick">View details ↓</span>
         </div>
       </a>`);
       panels.push(eventPanelHTML(event, panelId, `${panelId}-title`, true,date));
@@ -953,7 +991,6 @@ const SECTION_TITLES = {
     if (renderedWeekendPicks !== cardsHTML + panelsHTML) {
       document.getElementById('highlightsTrack').innerHTML = cardsHTML;
       document.getElementById('highlightsDetails').innerHTML = panelsHTML;
-      document.getElementById('pickLinks').innerHTML = Array.from(document.querySelectorAll('#highlightsTrack a'), (a,i) => '<a href="'+escHtml(a.getAttribute('href'))+'" data-slide="'+i+'">'+(i+1)+'. '+escHtml(a.title)+'</a>').join('');
       renderedWeekendPicks = cardsHTML + panelsHTML;
       document.getElementById('highlightsTrack').scrollLeft = 0;
     }
@@ -1190,7 +1227,7 @@ const SECTION_TITLES = {
       if (e.target.closest('.no-results-reset')) {
         resetEventFilters();
         filterEvents();
-        document.getElementById('categoryFilter').focus();
+        document.getElementById('dayFilter').focus();
         return;
       }
 

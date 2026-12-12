@@ -12,7 +12,7 @@ guides={
 'under-fives':('Wellington with under-fives','Listings mentioning young children or all ages. Check supervision, age restrictions and pram access with the organiser.')}
 for key,(title,intro) in guides.items():
  d=Path(key);d.mkdir(exist_ok=True)
- page=s.replace('<body>',f'<body data-guide="{key}">').replace('<head>','<head>\n<base href="/">').replace('Wellington Family Events |',title+' |').replace('href="'+base+'"','href="'+base+key+'/"').replace('property="og:url" content="'+base+'"','property="og:url" content="'+base+key+'/"').replace('<div class="quick"',f'<div id="guideIntro"><h2 class="home-section-heading">{title}</h2>{intro} <a href="/">All events</a></div>\n<div class="quick"',1)
+ page=s.replace('<body>',f'<body data-guide="{key}">').replace('<head>','<head>\n<base href="/">').replace('Wellington Family Events |',title+' |').replace('href="'+base+'"','href="'+base+key+'/"').replace('property="og:url" content="'+base+'"','property="og:url" content="'+base+key+'/"').replace('<section id="highlights-section"',f'<div id="guideIntro"><h2 class="home-section-heading">{title}</h2>{intro} <a href="/">All events</a></div>\n<section id="highlights-section"',1)
  page=re.sub(r'((?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*"',r'\g<1>'+intro+'"',page)
  (d/'index.html').write_text(page)
 Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{base}{k}</loc></url>\n' for k in ['']+[k+'/' for k in guides])+'</urlset>\n')
