@@ -95,13 +95,9 @@ function exportDate(ev,day,el) {
 function syncPlanner() {
   byID('inside').checked=insideOnly;
   byID('young').checked=youngOnly;
-  const active={today:datePreset==='custom' && customRange.start===currentToday && customRange.end===currentToday,
-    weekend:datePreset==='weekend',free:maxPriceLevel===0,indoor:insideOnly};
-  document.querySelectorAll('[data-q]').forEach(b=>{
-    if (b.dataset.q in active) b.setAttribute('aria-pressed',String(active[b.dataset.q]));
-    if (b.dataset.q==='reset') b.hidden=!(datePreset!=='this-week'||insideOnly||youngOnly||currentRegion!=='all'||currentCategory!=='all'||maxPriceLevel<3);
-  });
-  document.querySelectorAll('[data-price]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.price===maxPriceLevel)));
+  const count=Number(insideOnly)+Number(youngOnly)+Number(currentCategory!=='all')+Number(maxPriceLevel<MAX_PRICE_LEVEL);
+  byID('moreFilters').textContent=count?'Filters ('+count+')':'Filters';
+  byID('clearAll').hidden=!count && currentRegion==='all' && datePreset==='this-week';
 }
 function countResults(unknown) {
   const n=byID('calendarResults').querySelectorAll('.guide-row').length;
@@ -111,7 +107,7 @@ function countResults(unknown) {
   document.querySelector('[data-jump="onNowEvents"]').hidden=!more;
   byID('resultCount').textContent = byID('dateRangeSummary').textContent+' · '+n+' upcoming · '+more+' on now';
   byID('budgetNote').hidden=!unknown;
-  byID('budgetNote').textContent=unknown+' with unconfirmed prices hidden. Select Any price to include them.';
+  byID('budgetNote').textContent=unknown+' with unconfirmed prices hidden. Choose Any price in Filters to include them.';
   if (!n && !more && document.activeElement?.closest('#section-events')) trackPlan("zero_results");
   if (guideKey==='this-weekend') document.title='Wellington with kids this weekend | '+byID('dateRangeSummary').textContent;
   if (!n && !more && byID('calendarResults').querySelector('.no-results')) {
@@ -132,6 +128,11 @@ function nearby() {
   },fallback,{timeout:8000,maximumAge:60000});
 }
 function bindPlanner() {
+  byID('moreFilters').onclick=()=>{
+    const options=byID('filterOptions');
+    options.hidden=!options.hidden;
+    byID('moreFilters').setAttribute('aria-expanded',String(!options.hidden));
+  };
   byID('inside').onchange=e=>{insideOnly=e.target.checked;filterEvents();};
   byID('young').onchange=e=>{youngOnly=e.target.checked;filterEvents();};
   byID('installGuide').onclick=()=>isIOS()?showIOSModal():triggerInstall();
@@ -148,26 +149,8 @@ function bindPlanner() {
     if(q==='near') return nearby();
     if(q==='reset'||b.id==='clearAll') {
       resetEventFilters();datePreset='this-week';filterEvents();byID('dayFilter').focus();
-    } else if(q) {
-      const pressed=b.getAttribute('aria-pressed')==='true';
-      if(q==='free') maxPriceLevel=pressed?3:0;
-      if(q==='indoor') insideOnly=!insideOnly;
-      if(q==='today'||q==='weekend') {
-        datePreset=pressed?'this-week':q==='today'?'custom':'weekend';
-        customRange={start:currentToday,end:currentToday};
-      }
-      filterEvents();
     }
     if(b.hasAttribute('data-next')) {resetEventFilters();changeDatePreset('next-week');byID('dayFilter').focus();}
-    if(b.dataset.price!==undefined) {maxPriceLevel=Number(b.dataset.price);filterEvents();}
-    if(b.dataset.slide!==undefined && !e.ctrlKey && !e.metaKey) {
-      e.preventDefault();
-      const track=byID('highlightsTrack');
-      const card=track.children[Number(b.dataset.slide)];
-      track.scrollLeft=Number(b.dataset.slide)*track.clientWidth;
-      if(card.getAttribute('aria-expanded')==='false') card.click();
-      byID('highlightsDetails').scrollIntoView({block:'nearest'});
-    }
     if(b.matches('.event-btn[href^="http"]')) trackPlan('organiser_click',b);
     if(b.matches('.addDate')) {
       const id=b.closest('[data-event-id]').dataset.eventId;
