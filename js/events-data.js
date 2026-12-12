@@ -5278,4 +5278,52 @@ const STATIC_EVENTS = [
     "imgCredit": "Official poster supplied by Artisan Craft Market",
     "imgSource": "https://www.artisancraftmarket.co.nz/"
   },
+  {
+    "title": "Pick Your Own Veges at Mangaroa Farms",
+    "publicId": "mangaroa-farms-pick-your-own-veges",
+    "date": "2026-12-12",
+    "scheduleType": "ongoing",
+    "openingHours": {
+      "mon": {
+        "opens": "11:00",
+        "closes": "17:00"
+      },
+      "tue": {
+        "opens": "11:00",
+        "closes": "17:00"
+      },
+      "wed": {
+        "opens": "11:00",
+        "closes": "17:00"
+      },
+      "thu": {
+        "opens": "11:00",
+        "closes": "17:00"
+      },
+      "fri": {
+        "opens": "11:00",
+        "closes": "17:00"
+      },
+      "sat": {
+        "opens": "09:00",
+        "closes": "17:00"
+      },
+      "sun": {
+        "opens": "10:00",
+        "closes": "17:00"
+      }
+    },
+    "region": "upper-hutt",
+    "category": "sports",
+    "type": "outdoor",
+    "family": "Family",
+    "venue": "Mangaroa Farms / Kete Kai, 98 Whitemans Valley Road, Upper Hutt",
+    "url": "https://visit.mangaroa.org/pyo",
+    "priceTier": "$",
+    "cost": "$20 per crate, not per person.",
+    "description": "A hands-on summer outing: stop at the Farm Shop for a crate, then pick whatever is ready in the marked beds. Come during shop hours, with no booking needed. Bring your own bags or boxes for the veges, as the crate stays at the farm. Supervise children and check the farm’s updates before visiting on public holidays.",
+    "rainPlan": "Check the farm’s updates before leaving in bad weather.",
+    "lastChecked": "13 December 2026",
+    "pick": false
+  },
 ];
