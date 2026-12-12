@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- The homepage is the indexable event catalogue. Event share URLs stay out of the sitemap. -->
-  <url>
-    <loc>https://whatsonwellington.co.nz/</loc>
-  </url>
+  <url><loc>https://whatsonwellington.co.nz/</loc></url>
+  <url><loc>https://whatsonwellington.co.nz/this-weekend/</loc></url>
+  <url><loc>https://whatsonwellington.co.nz/free-events/</loc></url>
+  <url><loc>https://whatsonwellington.co.nz/rainy-day-activities/</loc></url>
+  <url><loc>https://whatsonwellington.co.nz/school-holidays/</loc></url>
+  <url><loc>https://whatsonwellington.co.nz/hutt-valley/</loc></url>
+  <url><loc>https://whatsonwellington.co.nz/kapiti/</loc></url>
+  <url><loc>https://whatsonwellington.co.nz/under-fives/</loc></url>
 </urlset>

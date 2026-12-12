@@ -13,7 +13,7 @@
     e.preventDefault();
     deferredInstallPrompt = e;
     if (!isStandalone() && !localStorage.getItem('installDismissed')) {
-      setTimeout(showInstallBanner, 4000);
+      document.getElementById('installGuide').hidden = false;
     }
   });
 
@@ -57,7 +57,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     if (isIOS() && !isStandalone() && !localStorage.getItem('installDismissed')) {
-      setTimeout(showIOSModal, 5000);
+      document.getElementById('installGuide').hidden = false;
     }
   });
 
@@ -179,6 +179,7 @@ const SECTION_TITLES = {
     if (datePreset === 'custom') return customRange;
     const daysUntilSunday = (7 - calendarDay(currentToday).getUTCDay()) % 7;
     const sunday = addCalendarDays(currentToday, daysUntilSunday);
+    if (datePreset === 'weekend') return {start: laterDate(addCalendarDays(sunday,-1)), end:sunday};
     if (datePreset === 'next-week') {
       return { start: addCalendarDays(sunday, 1), end: addCalendarDays(sunday, 7) };
     }
@@ -214,8 +215,10 @@ const SECTION_TITLES = {
 
   // Save the selected view without turning relative presets into stale dates.
   function updateHash(section) {
-    if (section === 'event') return;
+    if (section === 'event' || guideKey && section === 'events') return;
     const params = new URLSearchParams();
+    if (insideOnly) params.set('inside','1');
+    if (youngOnly) params.set('young','1');
     if (section !== 'events') params.set('s', section);
     if (currentRegion !== 'all') params.set('r', currentRegion);
     if (currentCategory !== 'all') params.set('c', currentCategory);
@@ -235,18 +238,20 @@ const SECTION_TITLES = {
 
   function readHash() {
     const params = new URLSearchParams(location.search);
+    insideOnly = params.get('inside') === '1' || params.get('c') === 'rainy';
+    youngOnly = params.get('young') === '1';
     const section = params.get('s') === 'about' ? 'about' : 'events';
     const region = params.get('r');
     if ([...document.getElementById('regionFilter').options].some(option => option.value === region)) {
       currentRegion = region;
     }
-    if (CATEGORIES.includes(params.get('c'))) currentCategory = params.get('c');
+    if (params.get('c') !== 'rainy' && CATEGORIES.includes(params.get('c'))) currentCategory = params.get('c');
     const priceLevel = PRICE_TIERS.indexOf(params.get('price'));
     if (priceLevel >= 0) maxPriceLevel = priceLevel;
     else if (params.get('free') === '1') maxPriceLevel = 0;
     const preset = params.get('dates');
     const from = params.get('from'), to = params.get('to');
-    if (preset === 'next-week') {
+    if (preset === 'next-week' || preset === 'weekend') {
       datePreset = preset;
     } else if (preset === 'custom' && isCalendarDate(from) && isCalendarDate(to) && from <= to) {
       datePreset = 'custom';
@@ -266,10 +271,11 @@ const SECTION_TITLES = {
   }
 
   function showSection(section) {
+    if(section==='events' && byID('join').parentElement!==byID('main-content')) byID('highlights-section').after(byID('join'));
     currentSection = section;
     document.querySelectorAll('.app-section').forEach(s => s.classList.remove('active'));
     document.getElementById('section-' + section).classList.add('active');
-    document.title = SECTION_TITLES[section];
+    document.title = guideKey && section === 'events' ? guideTitle : SECTION_TITLES[section];
     if (section !== 'event') {
       renderEventStructuredData();
       document.getElementById('eventRobots')?.remove();
@@ -282,6 +288,7 @@ const SECTION_TITLES = {
   }
 
   function syncFilterControls() {
+    syncPlanner();
     for (const [id, value] of [
       ['regionFilter', currentRegion], ['categoryFilter', currentCategory],
     ]) {
@@ -318,6 +325,9 @@ const SECTION_TITLES = {
   }
 
   function filterEvents() {
+    trackPlan('filter_change');
+    document.getElementById('nearStatus').textContent = '';
+    if (guideKey) leaveGuide();
     renderEventView();
     updateHash('events');
   }
@@ -378,6 +388,7 @@ const SECTION_TITLES = {
   }
 
   function resetEventFilters() {
+    insideOnly = youngOnly = false;
     currentRegion = currentCategory = 'all';
     maxPriceLevel = MAX_PRICE_LEVEL;
   }
@@ -497,9 +508,11 @@ const SECTION_TITLES = {
     filterEvents();
   }
 
-  function eventMatchesFilters(ev) {
-    if (currentRegion !== 'all' && ev.region !== currentRegion) return false;
-    if (maxPriceLevel < MAX_PRICE_LEVEL) {
+  function eventMatchesFilters(ev, ignoreBudget = false) {
+    if (insideOnly && !ev.indoor || youngOnly && !forYoung(ev)) return false;
+    if (currentRegion === 'hutt' ? !['upper-hutt','lower-hutt'].includes(ev.region) : currentRegion !== 'all' && ev.region !== currentRegion) return false;
+    if (!ignoreBudget && maxPriceLevel < MAX_PRICE_LEVEL) {
+      if (uncertain(ev)) return false;
       const tierIndex = PRICE_TIERS.indexOf(eventPrice(ev, curatedEvents).tier);
       if (tierIndex < 0 || tierIndex > maxPriceLevel) return false;
     }
@@ -560,7 +573,7 @@ const SECTION_TITLES = {
   }
 
   function eventHref(id) {
-    return `?e=${encodeURIComponent(id)}`;
+    return `/?e=${encodeURIComponent(id)}`;
   }
 
   function canonicalEventUrl(id) {
@@ -630,7 +643,7 @@ const SECTION_TITLES = {
     const id = eventSlug(event);
     if (linkedEventId !== id) {
       linkedEventId = id;
-      try { history.replaceState(null, '', location.pathname + eventHref(id)); } catch (e) {}
+      try { history.replaceState(null, '', eventHref(id)); } catch (e) {}
     }
 
     const schedule = scheduleFor(event);
@@ -639,7 +652,7 @@ const SECTION_TITLES = {
     const nextDate = past ? '' : nextEventDate(schedule, currentToday, '9999-12-31', now);
     const picked = Boolean(nextDate && weeklyPickIds(eventWeekStart(nextDate)).has(eventSlug(event)));
     detail.innerHTML = (past ? '<p class="event-detail-status" role="status">Past event · This event has ended.</p>' : '') +
-      buildEventCardHTML(event, { detail: true, past, picked }) +
+      buildEventCardHTML(event, { detail: true, past, picked, listingDate: nextDate || eventDate(event) }) +
       (past ? buildRecommendations(event, now) : '');
     updateEventIndexing(id, !past && schedule.length > 0);
     renderEventStructuredData(past ? null : event, schedule);
@@ -797,6 +810,7 @@ const SECTION_TITLES = {
     return `${meta ? `<div class="card-meta">${meta}</div>` : ''}
       ${schedule.length && ev.occurrences?.length ? sessionDatesHTML(schedule) : ''}
       ${ev.description ? `<div class="card-desc">${escHtml(ev.description)}</div>` : ''}
+      ${planningNotes(ev)}
       ${imageAttributionHTML(ev)}`;
   }
 
@@ -815,9 +829,9 @@ const SECTION_TITLES = {
     return ev.imgFit === 'contain' || ev.imgPoster === true;
   }
 
-  function eventPanelHTML(ev, panelId, titleId, pick = false) {
+  function eventPanelHTML(ev, panelId, titleId, pick = false, day) {
     const title = escHtml(ev.title);
-    const actions = sourceEventLink(ev, 'Event website') + shareButtonHTML(title);
+    const actions = sourceEventLink(ev, 'Event website') + shareButtonHTML(title) + toolsHTML(ev,day);
     const artwork = (!pick || eventUsesFittedArtwork(ev)) ? cardImgHTML(ev.img, ev.imgAlt || ev.title, false, eventUsesFittedArtwork(ev)) : '';
     return `<div class="event-panel${pick ? ' event-panel-pick' : ''}" id="${panelId}" role="region" aria-labelledby="${titleId}" hidden${pick ? ` data-event-id="${escHtml(eventSlug(ev))}"` : ''}>
       ${pick ? `<div class="event-panel-header"><h3 class="card-title" id="${titleId}">${title}</h3><button type="button" class="event-panel-close" data-event-dismiss aria-controls="${panelId}">Hide details</button></div>` : ''}
@@ -864,14 +878,14 @@ const SECTION_TITLES = {
     if (!detail) {
       const area = document.getElementById('regionFilter').querySelector('option[value="' +
         CSS.escape(region) + '"]')?.textContent;
-      return `<article class="guide-row card-listing" data-event-id="${escHtml(eventId)}" data-price-tier="${price.tier}" ${idAttr}>
+      return `<article class="guide-row card-listing" data-event-id="${escHtml(eventId)}" data-price-tier="${price.tier}" data-date="${listingDate}" ${idAttr}>
         <a class="row-summary" href="${eventHref(eventId)}" ${toggleAttrs}>
-          <span class="row-date">${listingDateHTML(ev, listingDate)}</span>
-          <span class="row-title" id="${titleId}">${title}</span>
+          <span class="row-date">${listingDateHTML(ev, listingDate)}<span class="phoneArea">${region !== 'all' ? ' · '+escHtml(area || region) : ''}</span></span>
+          <span class="where"><span class="row-title" id="${titleId}">${title}</span><span class="facts">${facts(ev,listingDate)}</span></span>
           <span class="row-area">${region !== 'all' ? escHtml(area || region) : ''}</span>
           <span class="row-plus" aria-hidden="true"></span>
         </a>
-        ${eventPanelHTML(ev, panelId, titleId)}
+        ${eventPanelHTML(ev, panelId, titleId, false, listingDate)}
       </article>`;
     }
     const tierAttr = picked && !past ? 'featured' : 'standard';
@@ -888,7 +902,7 @@ const SECTION_TITLES = {
           </div>
           ${eventDetailsHTML(ev, past)}
         </div>
-        <div class="card-footer">${action}${shareButtonHTML(title)}</div>
+        <div class="card-footer">${action}${shareButtonHTML(title)}${past ? "" : toolsHTML(ev,listingDate)}</div>
       </article>`;
   }
 
@@ -919,26 +933,27 @@ const SECTION_TITLES = {
     const panels = [];
     for (const id of weeklyPickIds(week, now)) {
       const event = byId.get(id);
-      const date = eventDateInWeek(scheduleFor(event), week, now);
+      const date = nextEventDate(scheduleFor(event),selectedRange().start,selectedRange().end,now);
+      if (!date || !eventMatchesFilters(event) || date < selectedRange().start || date > selectedRange().end) continue;
       const title = escHtml(event.title);
-      const price = eventPrice(event, curatedEvents);
       const image = cardImgHTML(event.img, event.imgAlt || '', false, eventUsesFittedArtwork(event));
       const panelId = `pick-details-${escHtml(id)}`;
       cards.push(`<a class="highlight-card${image ? '' : ' highlight-card-text'}" href="${eventHref(id)}" title="${title}" data-event-toggle aria-expanded="false" aria-controls="${panelId}">
         ${image}
         <div class="highlight-card-body">
           <div class="highlight-card-title">${title}</div>
-          <p class="pick-copy">${escHtml(event.description || event.venue || '')}</p>
-          <div class="highlight-card-meta"><span>${listingDateHTML(event, date)}</span>${priceBadge(price.tier, price.estimated)}</div>
+          <p class="pick-copy">${escHtml(shortPick(event))}</p>
+          <div class="highlight-card-meta"><span>${listingDateHTML(event, date)}</span>${facts(event,date,true)}</div><span class="readPick">View details ↓</span>
         </div>
       </a>`);
-      panels.push(eventPanelHTML(event, panelId, `${panelId}-title`, true));
+      panels.push(eventPanelHTML(event, panelId, `${panelId}-title`, true,date));
     }
     const cardsHTML = cards.join('');
     const panelsHTML = panels.join('');
     if (renderedWeekendPicks !== cardsHTML + panelsHTML) {
       document.getElementById('highlightsTrack').innerHTML = cardsHTML;
       document.getElementById('highlightsDetails').innerHTML = panelsHTML;
+      document.getElementById('pickLinks').innerHTML = Array.from(document.querySelectorAll('#highlightsTrack a'), (a,i) => '<a href="'+escHtml(a.getAttribute('href'))+'" data-slide="'+i+'">'+(i+1)+'. '+escHtml(a.title)+'</a>').join('');
       renderedWeekendPicks = cardsHTML + panelsHTML;
       document.getElementById('highlightsTrack').scrollLeft = 0;
     }
@@ -961,6 +976,7 @@ const SECTION_TITLES = {
     const groups = new Map();
     const onNow = [];
     const seenOngoing = new Set();
+    let unknown = 0;
     let filteredEvents = false;
 
     for (const ev of calendarEvents) {
@@ -968,6 +984,7 @@ const SECTION_TITLES = {
       const day = nextEventDate(schedule, start, end, now);
       if (!day) continue;
       if (!eventMatchesFilters(ev)) {
+        if (uncertain(ev) && eventMatchesFilters(ev,true)) unknown++;
         filteredEvents = true;
         continue;
       }
@@ -1002,6 +1019,7 @@ const SECTION_TITLES = {
         ${filteredEvents ? '<button type="button" class="no-results-reset">Clear event filters</button>' : ''}
       </div>`;
     }
+    countResults(unknown);
     setEagerImages();
   }
 
@@ -1081,6 +1099,10 @@ const SECTION_TITLES = {
     const expand = panel.hidden && !dismiss;
     if (previous && previous !== panel) setEventPanelExpanded(previous, false);
     setEventPanelExpanded(panel, expand);
+    if (expand) {
+      trackPlan('event_open',panel);
+      if(panel.classList.contains('event-panel-pick')) requestAnimationFrame(()=>panel.scrollIntoView({block:'nearest'}));
+    }
     expandedEventPanel = expand ? panel.id : '';
     if (dismiss) anchor.focus({ preventScroll: true });
 
@@ -1185,7 +1207,9 @@ const SECTION_TITLES = {
 
   document.addEventListener('DOMContentLoaded', () => {
     bindEventListeners();
+    bindPlanner();
     const section = readHash();
+    if (section === "events") applyGuide();
     calendarReady = true;
     showSection(section);
 

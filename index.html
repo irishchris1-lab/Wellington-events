@@ -140,7 +140,7 @@
     <path fill="#fff0d8" d="M28 36c9-8 36-18 49-17q5 1 6 8l1 5q-1 3-6 3c-14 0-31 7-43 14q-5 3-7-3l-2-5q-1-3 2-5Z"/>
     <path fill="#fff0d8" d="m5 47 3-2 3 1 3-2 2 3 3 1v3l2 3-3 2-1 4-4-1-3 2-2-2-4-1 1-3-2-3 2-2Z"/>
   </svg>What’s On Wellington</h1>
-  <p>Events, exhibitions and family days out across the Wellington region.</p>
+  <p>Find a family day out across the Wellington region.</p>
   <nav class="section-nav" aria-label="Guide navigation">
     <button data-jump="highlights-section">Weekend picks</button><button data-jump="upcomingHeading">Events</button><button data-jump="onNowEvents">On now</button>
   </nav>
@@ -152,19 +152,29 @@
 <div class="app-section active" id="section-events">
 <main class="event-home" id="main-content" tabindex="-1">
 
+<div class="quick" role="group" aria-label="Quick filters">
+<button data-q="today">Today</button><button data-q="weekend">This weekend</button><button data-q="free">Free</button><button data-q="indoor">Indoors</button><button data-q="near" title="Use device location to select the nearest area">Near me</button>
+<button data-q="reset" hidden>Reset</button>
+</div>
+<p role="status" id="nearStatus"></p>
 <section id="highlights-section" aria-labelledby="picksHeading" hidden>
   <h2 class="home-section-heading" id="picksHeading">Weekend picks</h2>
   <div class="highlights-track" id="highlightsTrack" tabindex="0" aria-label="Weekend picks carousel"></div>
   <div id="pickControls" class="pick-controls" hidden><button id="previousPick" aria-label="Previous weekend pick">‹</button><output id="pickPosition"></output><button id="nextPick" aria-label="Next weekend pick">›</button></div>
-  <div id="highlightsDetails"></div>
+  <nav id="pickLinks" aria-label="All weekend picks"></nav><div id="highlightsDetails"></div>
 </section>
 
+<details class="join" id="join"><summary>Get three family picks every Thursday</summary>
+<p>Three local outings, including a free option and a rainy-day idea when available.</p>
+<p><strong>Sample edition</strong> · A waterfront festival, a library craft session and a Sunday farmers market.</p>
+<a class="primary" href="mailto:whatsonwelly@gmail.com?subject=Thursday%20picks%20signup&amp;body=Please%20add%20me%20to%20the%20Thursday%20family%20picks.%20My%20preferred%20area%20%28optional%29%3A%20">Request by email ↗</a>
+<p>Send the prepared email to request a place on the list. Your email and optional area are for the weekly guide only. Reply “unsubscribe” to leave.</p></details>
 <section class="upcoming-section" aria-labelledby="upcomingHeading">
 <h2 class="home-section-heading" id="upcomingHeading">Upcoming events</h2>
 <div class="event-filter-banner" id="eventDateFilters" role="group" aria-label="Upcoming event filters" tabindex="-1">
   <label class="event-filter-field"><span>Day</span>
     <select id="dayFilter" aria-describedby="dateRangeSummary">
-      <option value="this-week">This week</option><option value="next-week">Next week</option>
+      <option value="weekend">This weekend</option><option value="this-week" selected>This week</option><option value="next-week">Next week</option>
       <optgroup id="dayOptions" label="Choose a day"></optgroup>
       <option id="activeRange" value="custom" hidden></option><option value="choose">Custom dates…</option>
     </select>
@@ -175,7 +185,7 @@
     <select id="regionFilter">
       <option value="all" selected>All areas</option>
       <option value="wellington">Wellington City</option>
-      <option value="lower-hutt">Lower Hutt</option>
+      <option value="hutt">Hutt Valley</option><option value="lower-hutt">Lower Hutt</option>
       <option value="upper-hutt">Upper Hutt</option>
       <option value="kapiti">Kāpiti Coast</option>
       <option value="porirua">Porirua</option>
@@ -192,16 +202,21 @@
       <option value="exhibitions">Exhibitions</option>
       <option value="workshops">Workshops, Conferences &amp; Classes</option>
       <option value="food">Food &amp; Drink</option>
-      <option value="rainy">Rainy Day</option>
+      
     </select>
   </label>
-  <label class="event-filter-field filter-price">
+  <label><input type="checkbox" id="inside"> Indoors</label>
+<label><input type="checkbox" id="young"> Under fives</label>
+<label class="event-filter-field filter-price">
     <span>Price</span>
     <input id="priceFilter" aria-label="Maximum price" type="range" min="0" max="3" step="1" value="3">
     <output id="priceLabel" for="priceFilter">Any price</output>
   </label>
 </div>
 
+<div id="prices" class="quick" role="group" aria-label="Price shortcuts"><button data-price="0">Free</button><button data-price="1">Under $30</button><button data-price="2">Under $80</button><button data-price="3">Any price</button></div>
+<div class="summary"><span id="resultCount" role="status"></span><button id="clearAll">Reset</button></div>
+<p id="budgetNote" hidden></p>
 <dialog class="calendar-dialog" id="customDates" aria-labelledby="calendarTitle" aria-describedby="calendarInstructions">
   <div class="calendar-dialog-header">
     <h2 id="calendarTitle">Custom dates</h2>
@@ -306,9 +321,14 @@
   </div>
 </div>
 
+<nav class="guides" aria-label="Family guides"><a href="/this-weekend/">This weekend</a><a href="/free-events/">Free events</a><a href="/rainy-day-activities/">Rainy days</a><a href="/school-holidays/">School holidays</a><a href="/hutt-valley/">Hutt Valley</a><a href="/kapiti/">Kāpiti Coast</a><a href="/under-fives/">Under fives</a></nav>
+<details class="join suggest" id="suggest"><summary>Suggest an event</summary>
+<form id="eventForm"><label>Event name<input name="title" required maxlength="120"></label><label>Date and time<input name="time" required maxlength="100"></label><label>Venue<input name="venue" required maxlength="120"></label><label>Organiser link<input name="source" type="url" required maxlength="400"></label><label>Price, ages and access<textarea name="notes" maxlength="450"></textarea></label>
+<button class="primary">Prepare email ↗</button><p>Send the draft to whatsonwelly@gmail.com for review.</p></form></details>
 <footer id="site-footer">
+<button id="installGuide" hidden>Add to home screen</button><a href="/?s=about">About</a>
+<a href="mailto:whatsonwelly@gmail.com?subject=Listing%20correction">Report a correction</a>
   <div class="footer-brand"><span>What’s On Wellington</span><a class="instagram-link" href="https://www.instagram.com/whatsonwellington/" aria-label="What’s On Wellington on Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.5" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></div>
-  <a href="mailto:whatsonwelly@gmail.com?subject=New%20Wellington%20event&amp;body=Event%20name%3A%0D%0ADate%20and%20time%3A%0D%0AVenue%3A%0D%0AEvent%20link%3A%0D%0ADetails%3A%0D%0A">Suggest an event</a>
 </footer>
 
 <!-- ── Firebase SDK (compat) ── -->
@@ -318,6 +338,7 @@
 <script src="js/event-dates.js"></script>
 <script src="js/event-catalogue.js"></script>
 <script src="js/events-data.js"></script>
+<script src="js/planner.js"></script>
 <script src="js/script.js"></script>
 <script>
   if ('serviceWorker' in navigator) {
