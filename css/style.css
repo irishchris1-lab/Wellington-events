@@ -473,7 +473,7 @@
   /* ── PLATFORM RATING REFERRAL ── */
 
   .card-desc { font-size: 12px; color: var(--muted); line-height: 1.65; border-top: 1px solid #f0eeea; padding-top: 10px; }
-  .card-footer { padding: 8px 18px 10px; border-top: 1px solid #f5f3ef; display: flex; justify-content: space-between; align-items: center; }
+  .card-footer { padding: 8px 18px 10px; border-top: 1px solid #f5f3ef; display: flex; gap: 8px; align-items: center; }
   .event-btn {
     display: inline-flex; align-items: center; gap: 6px;
     background: var(--teal); color: #fff; text-decoration: none;
@@ -483,9 +483,9 @@
   .event-btn:hover { background: #0d6b7c; }
   .event-btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
   .share-btn {
-    display: inline-flex; align-items: center; gap: 6px; margin-left: auto;
+    display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex-shrink: 0;
     background: none; border: 1.5px solid rgba(11,85,99,0.25); color: var(--teal);
-    font: 600 13px 'DM Sans', sans-serif; padding: 8px 14px; border-radius: 20px; cursor: pointer;
+    font: 600 13px 'DM Sans', sans-serif; padding: 0; border-radius: 20px; cursor: pointer;
     transition: border-color 0.15s, background 0.15s;
   }
   .share-btn:hover { border-color: var(--teal); background: rgba(11,85,99,0.05); }
@@ -568,7 +568,6 @@
   .card-listing > .card-body .card-desc { display: none; }
   .card-listing .card-footer { grid-area: actions; gap: 4px; padding: 4px 10px 8px; }
   .card-listing .card-footer > :is(a, button) { position: relative; z-index: 2; min-height: 34px; font-size: 12px; padding: 5px 9px; }
-  .card-listing .share-btn-label { display: none; }
   .card-listing .event-image-credit { font-size: 8px; right: 3px; bottom: 3px; padding: 1px 2px; }
   .card-toggle { border: 0; cursor: pointer; }
   .card-toggle-icon {
@@ -584,13 +583,13 @@
   }
   .event-panel-header, .event-panel-actions { display: flex; align-items: center; gap: 8px 12px; }
   .event-panel-header { justify-content: space-between; margin-bottom: 8px; }
-  .event-panel-actions { flex-wrap: wrap; margin-top: 10px; }
+  .event-panel-actions { gap: 8px; margin-top: 10px; }
   .event-panel-close {
     display: inline-flex; align-items: center; min-height: 40px; color: var(--teal);
     font: 600 13px 'DM Sans', sans-serif; text-decoration: underline; text-underline-offset: 3px;
   }
   .event-panel-close { flex: none; border: 0; background: transparent; cursor: pointer; }
-  .event-panel-actions :is(.event-btn, .share-btn) { min-height: 40px; }
+  .card-footer .event-btn, .event-panel-actions :is(.event-btn, .share-btn) { min-height: 40px; }
   .newsletter-section {
     padding: 12px 14px; border: 1px solid rgba(11,85,99,0.14); border-radius: 8px; background: #fff;
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px;
@@ -613,7 +612,6 @@
       height: 3em; margin-top: 6px; padding: 0; border: 0; overflow: hidden; line-height: 1.5;
     }
     .card-listing .card-footer { padding: 5px 14px 9px; }
-    .card-listing .share-btn-label { display: inline; }
   }
   @media (min-width: 910px) {
     .event-home .events-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

@@ -65,33 +65,6 @@ function shortPick(ev) {
   const line = copy.match(/^.*?[.!?](?=\s|$)/)?.[0] || copy;
   return line.length>125 ? line.slice(0,122).replace(/\s+\S*$/,'')+'…' : line;
 }
-function toolsHTML(ev,day) {
-  const calendar = day && sessionFor(ev,day) ? '<button class="addDate" data-day="'+escHtml(day)+'">Add to calendar</button>' : '';
-  const subject = encodeURIComponent('Correction for '+ev.title);
-  return calendar+'<a class="fix" href="mailto:whatsonwelly@gmail.com?subject='+subject+'">Report a change</a><button class="joinLink">Get Thursday picks</button>';
-}
-function exportDate(ev,day,el) {
-  const p=sessionFor(ev,day);
-  if (!p) return showToast('This session has ended.');
-  const stamp=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
-  const clean=value=>String(value).replace(/[\\;,]/g,'\\$&').replace(/\r\n?|\n/g,'\\n');
-  const url = canonicalEventUrl(eventSlug(ev));
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Whats On Wellington//Guide//EN','BEGIN:VEVENT',
-    'UID:'+eventSlug(ev)+'-'+day+'@whatsonwellington.co.nz','DTSTAMP:'+stamp(Date.now()),'SUMMARY:'+clean(ev.title),
-    'LOCATION:'+clean(ev.venue||''),'URL:'+url,'DESCRIPTION:'+clean((ev.time||'Check organiser for times')+' '+url)];
-  if (p.opening) {
-    const start=aucklandInstant(day,p.opening,false);
-    lines.push('DTSTART:'+stamp(start));
-    if(p.closing && p.expiry(day)>start) lines.push('DTEND:'+stamp(p.expiry(day)));
-  } else lines.push('DTSTART;VALUE=DATE:'+day.replaceAll('-',''));
-  lines.push('END:VEVENT','END:VCALENDAR','');
-  const link=document.createElement('a');
-  link.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}));
-  link.download=eventSlug(ev)+'.ics';
-  link.click();
-  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
-  trackPlan('calendar_add',el);
-}
 function syncPlanner() {
   byID('inside').checked=insideOnly;
   byID('young').checked=youngOnly;
@@ -152,16 +125,6 @@ function bindPlanner() {
     }
     if(b.hasAttribute('data-next')) {resetEventFilters();changeDatePreset('next-week');byID('dayFilter').focus();}
     if(b.matches('.event-btn[href^="http"]')) trackPlan('organiser_click',b);
-    if(b.matches('.addDate')) {
-      const id=b.closest('[data-event-id]').dataset.eventId;
-      const ev=calendarEvents.find(x=>eventSlug(x)===id);
-      if(ev) exportDate(ev,b.dataset.day,b);
-    }
-    if(b.matches('.joinLink')) {
-      const join=byID('join');
-      if(currentSection==='event') byID('eventDetail').after(join);
-      join.open=true;join.querySelector('summary').focus();join.scrollIntoView({block:'center'});
-    }
   });
 }
 

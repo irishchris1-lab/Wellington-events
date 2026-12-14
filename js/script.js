@@ -792,7 +792,7 @@ const SECTION_TITLES = {
     const source = safeUrl(ev.imgSource);
     const license = safeUrl(ev.imgLicenseUrl);
     const credit = escHtml(ev.imgCredit);
-    return `<p class="card-desc"><small>${source ? `<a href="${escHtml(source)}" target="_blank" rel="noopener noreferrer">${credit}</a>` : credit}${license && ev.imgLicense ? ` · <a href="${escHtml(license)}" target="_blank" rel="noopener noreferrer">${escHtml(ev.imgLicense)}</a>` : ''}</small></p>`;
+    return `<p class="photo-credit">${source ? `<a href="${escHtml(source)}" target="_blank" rel="noopener noreferrer">${credit}</a>` : credit}${license && ev.imgLicense ? ` · <a href="${escHtml(license)}" target="_blank" rel="noopener noreferrer">${escHtml(ev.imgLicense)}</a>` : ''}</p>`;
   }
 
   function eventDetailsHTML(ev, past = false) {
@@ -816,30 +816,24 @@ const SECTION_TITLES = {
       ${imageAttributionHTML(ev)}`;
   }
 
-  function sourceEventLink(ev, label, past = false) {
+  function eventActionsHTML(ev) {
     const url = safeUrl(ev.url);
-    if (!url) return '';
-    const text = past ? 'Original event details' : url.startsWith('https://www.google.com/search?') ? 'Search for details' : label;
-    return `<a class="event-btn" href="${escHtml(url)}" target="_blank" rel="noopener noreferrer">${text} <span aria-hidden="true">↗</span><span class="sr-only"> (opens ${escHtml(extractDomain(url))} in a new tab)</span></a>`;
-  }
-
-  function shareButtonHTML(title) {
-    return `<button type="button" class="share-btn" aria-label="Share ${title}">${SHARE_ICON}<span class="share-btn-label">Share</span></button>`;
+    const source = url ? `<a class="event-btn" href="${escHtml(url)}" target="_blank" rel="noopener noreferrer">Find out more <span aria-hidden="true">↗</span><span class="sr-only"> (opens ${escHtml(extractDomain(url))} in a new tab)</span></a>` : '';
+    return `${source}<button type="button" class="share-btn" aria-label="Share ${escHtml(ev.title)}">${SHARE_ICON}</button>`;
   }
 
   function eventUsesFittedArtwork(ev) {
     return ev.imgFit === 'contain' || ev.imgPoster === true;
   }
 
-  function eventPanelHTML(ev, panelId, titleId, pick = false, day) {
+  function eventPanelHTML(ev, panelId, titleId, pick = false) {
     const title = escHtml(ev.title);
-    const actions = sourceEventLink(ev, 'Event website') + shareButtonHTML(title) + toolsHTML(ev,day);
     const artwork = (!pick || eventUsesFittedArtwork(ev)) ? cardImgHTML(ev.img, ev.imgAlt || ev.title, false, eventUsesFittedArtwork(ev)) : '';
     return `<div class="event-panel${pick ? ' event-panel-pick' : ''}" id="${panelId}" role="region" aria-labelledby="${titleId}" hidden${pick ? ` data-event-id="${escHtml(eventSlug(ev))}"` : ''}>
       ${pick ? `<div class="event-panel-header"><h3 class="card-title" id="${titleId}">${title}</h3><button type="button" class="event-panel-close" data-event-dismiss aria-controls="${panelId}">Hide details</button></div>` : ''}
       ${artwork}
       ${eventDetailsHTML(ev)}
-      ${actions ? `<div class="event-panel-actions">${actions}</div>` : ''}
+      <div class="event-panel-actions">${eventActionsHTML(ev)}</div>
     </div>`;
   }
 
@@ -887,11 +881,10 @@ const SECTION_TITLES = {
           <span class="row-area">${region !== 'all' ? escHtml(area || region) : ''}</span>
           <span class="row-plus" aria-hidden="true"></span>
         </a>
-        ${eventPanelHTML(ev, panelId, titleId, false, listingDate)}
+        ${eventPanelHTML(ev, panelId, titleId)}
       </article>`;
     }
     const tierAttr = picked && !past ? 'featured' : 'standard';
-    const action = sourceEventLink(ev, 'View event', past);
     const image = cardImgHTML(ev.img, ev.imgAlt || ev.title, false, eventUsesFittedArtwork(ev));
     return `
       <article class="card card-${tierAttr} revealed${ev.imgPoster ? ' card-poster' : ''}${eventUsesFittedArtwork(ev) ? ' card-fitted-artwork' : ''}${detail ? ' open' : ' card-listing'}" aria-labelledby="${titleId}" data-tier="${tierAttr}" data-region="${escHtml(region)}" data-event-id="${escHtml(eventId)}" ${idAttr} data-weekend="${escHtml(ev.weekend || '')}" data-day="${escHtml(ev.day || 'sat')}" data-date="${listingDate}" data-category="${eventCategory(ev)}" data-price-tier="${price.tier}"${ev.img ? ` data-img="${escHtml(ev.img)}"` : ''}${picked && !past ? ' data-pick="1"' : ''}${ev.indoor ? ' data-indoor="1"' : ''}>
@@ -904,7 +897,7 @@ const SECTION_TITLES = {
           </div>
           ${eventDetailsHTML(ev, past)}
         </div>
-        <div class="card-footer">${action}${shareButtonHTML(title)}${past ? "" : toolsHTML(ev,listingDate)}</div>
+        <div class="card-footer">${eventActionsHTML(ev)}</div>
       </article>`;
   }
 
@@ -984,7 +977,7 @@ const SECTION_TITLES = {
           <div class="highlight-card-meta"><span>${listingDateHTML(event, date)} ·</span>${facts(event,date,true)}</div><span class="readPick">View details ↓</span>
         </div>
       </a>`);
-      panels.push(eventPanelHTML(event, panelId, `${panelId}-title`, true,date));
+      panels.push(eventPanelHTML(event, panelId, `${panelId}-title`, true));
     }
     const cardsHTML = cards.join('');
     const panelsHTML = panels.join('');
