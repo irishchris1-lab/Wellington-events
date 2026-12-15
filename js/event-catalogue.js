@@ -128,7 +128,7 @@ const EDITORIAL_PICKS_BY_WEEK = Object.freeze({
   '2026-11-23': ['johnsonville-rotary-christmas-market-2026-11-28'],
   '2026-11-30': ['upper-hutt-santa-parade-2026-12-06'],
   '2026-12-07': ['a-christmas-cracker-2026-12-12', 'h2o-xtream-30th-birthday-pool-party-2026', 'pacific-night-market-porirua-2026-12-11'],
-  '2026-12-14': ['christmas-crafternoon-war-memorial-library-2026', 'christmas-on-the-lawn-2026-12-19', 'white-ferns-bangladesh-odi-wellington-2026-12-18'],
+  '2026-12-14': ['wellington-phoenix-v-auckland-fc-2026-12-19', 'christmas-crafternoon-war-memorial-library-2026', 'christmas-on-the-lawn-2026-12-19'],
 });
 
 function readWeeklyPicks(value) {

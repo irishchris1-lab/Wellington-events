@@ -5496,4 +5496,27 @@ const STATIC_EVENTS = [
     "imgCredit": "Official event poster: Ōtaki Market / Ōtaki Women’s Community Club",
     "imgSource": "https://www.otakiwomensclub.org/otakimarket"
   },
+  {
+    "title": "Wellington Phoenix v Auckland FC",
+    "publicId": "wellington-phoenix-v-auckland-fc-2026-12-19",
+    "date": "2026-12-19",
+    "startTime": "17:00",
+    "region": "wellington",
+    "category": "sports",
+    "type": "outdoor",
+    "family": "Family",
+    "venue": "Hnry Stadium, 105 Waterloo Quay, Wellington",
+    "priceTier": "$",
+    "ticketed": true,
+    "pick": false,
+    "cost": "Advance promo: adults from $20 and ages 4-15 from $10. Ages 3 and under free. Try code FILLTHEYELLOW at Ticketek; check total and availability. Prices rise on match day.",
+    "description": "The Kiwi Derby is back at Hnry Stadium. Gates open at 4 pm and Wellington Phoenix kick off against Auckland FC at 5 pm. Book by Friday for advance prices.",
+    "url": "https://wellingtonphoenix.com/news/a-letter-to-wellington/",
+    "img": "images/events/phoenix-derby-fill-the-yellow-2026",
+    "imgFit": "contain",
+    "imgPoster": true,
+    "imgAlt": "Official Fill the Yellow art for Wellington Phoenix v Auckland FC, Saturday 19 December at 5 pm, Hnry Stadium.",
+    "imgCredit": "Official match artwork: Wellington Phoenix",
+    "imgSource": "https://wellingtonphoenix.com/news/a-letter-to-wellington/"
+  },
 ];
