@@ -63,7 +63,9 @@
 
 const MONTHS_FULL  = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
+const SANTA_LAST_DAY = "2026-12-25";
 const SECTION_TITLES = {
+    santa:   "Where to see Santa - What's On Wellington",
     events:  "Wellington Events - What's On Wellington",
     about:   "About - What's On Wellington",
     event:   "Event details - What's On Wellington",
@@ -215,7 +217,7 @@ const SECTION_TITLES = {
 
   // Save the selected view without turning relative presets into stale dates.
   function updateHash(section) {
-    if (section === 'event' || guideKey && section === 'events') return;
+    if (section === 'event' || section === 'santa' || guideKey && section === 'events') return;
     const params = new URLSearchParams();
     if (insideOnly) params.set('inside','1');
     if (youngOnly) params.set('young','1');
@@ -240,7 +242,8 @@ const SECTION_TITLES = {
     const params = new URLSearchParams(location.search);
     insideOnly = params.get('inside') === '1' || params.get('c') === 'rainy';
     youngOnly = params.get('young') === '1';
-    const section = params.get('s') === 'about' ? 'about' : 'events';
+    const section = params.get('s') === 'about' ? 'about' :
+      params.get('s') === 'santa' && byID('section-santa') && aucklandToday() <= SANTA_LAST_DAY ? 'santa' : 'events';
     const region = params.get('r');
     if ([...document.getElementById('regionFilter').options].some(option => option.value === region)) {
       currentRegion = region;
@@ -281,7 +284,7 @@ const SECTION_TITLES = {
       document.getElementById('eventRobots')?.remove();
       document.querySelector('link[rel="canonical"]').href = document.querySelector('meta[property="og:url"]').content;
     }
-    document.querySelector('.skip-link').href = section === 'event' ? '#event-detail-content' : '#main-content';
+    document.querySelector('.skip-link').href = section === 'event' ? '#event-detail-content' : section === 'santa' ? '#santa-content' : '#main-content';
     window.scrollTo({ top: 0, behavior: 'smooth' });
     updateHash(section);
     renderEventView();
@@ -336,6 +339,22 @@ const SECTION_TITLES = {
     const now = Date.now();
     const previousToday = currentToday;
     currentToday = aucklandToday(now);
+    const santaNav = byID('santaNav');
+    if (santaNav) {
+      santaNav.hidden = currentToday > SANTA_LAST_DAY;
+      if (santaNav.hidden && currentSection === 'santa') { showSection('events'); return; }
+      if (currentSection === 'santa') santaNav.setAttribute('aria-current', 'page');
+      else santaNav.removeAttribute('aria-current');
+      if (currentSection === 'santa') {
+        document.querySelectorAll('[data-santa-through]').forEach(link => {
+          link.hidden = link.dataset.santaThrough < currentToday;
+        });
+        document.querySelectorAll('[data-santa-group]').forEach(group => {
+          group.hidden = !group.querySelector('[data-santa-through]:not([hidden])');
+        });
+        byID('santaNoResults').hidden = !!document.querySelector('[data-santa-group]:not([hidden])');
+      }
+    }
     if (datePreset === 'custom' && customRange.start < currentToday) {
       if (customRange.end < currentToday) {
         datePreset = 'this-week';
