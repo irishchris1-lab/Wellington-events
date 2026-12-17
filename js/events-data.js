@@ -5695,4 +5695,54 @@ const STATIC_EVENTS = [
     "priceUnknown": true,
     "indoor": true
   },
+  {
+    "title": "Game Face - Holiday Edition",
+    "publicId": "game-face-holiday-edition-stokes-valley-2026-12-19",
+    "date": "2026-12-19",
+    "startTime": "14:00",
+    "endTime": "16:00",
+    "region": "lower-hutt",
+    "category": "workshops",
+    "type": "indoor",
+    "indoor": true,
+    "venue": "Kōraunui Stokes Valley Neighbourhood Hub, 186 Stokes Valley Road",
+    "url": "https://events.huttcity.govt.nz/event?id=281490",
+    "description": "Drop in for two hours of board games at the neighbourhood hub. No booking needed.",
+    "cost": "Price TBC.",
+    "priceUnknown": true,
+    "pick": false
+  },
+  {
+    "title": "Festive Flicks",
+    "publicId": "festive-flicks-moera-2026-12-22",
+    "date": "2026-12-22",
+    "occurrences": [
+      {
+        "date": "2026-12-22",
+        "startTime": "13:00",
+        "endTime": "14:30"
+      },
+      {
+        "date": "2026-12-23",
+        "startTime": "13:00",
+        "endTime": "14:30"
+      },
+      {
+        "date": "2026-12-24",
+        "startTime": "13:00",
+        "endTime": "14:30"
+      }
+    ],
+    "region": "lower-hutt",
+    "category": "exhibitions",
+    "type": "indoor",
+    "indoor": true,
+    "family": "Family",
+    "venue": "Moerā Neighbourhood Hub, 107 Randwick Crescent, Lower Hutt",
+    "url": "https://events.huttcity.govt.nz/event?id=274239",
+    "description": "Drop in for a festive film and popcorn. No booking needed. The hub has not published which films are screening.",
+    "cost": "Price TBC.",
+    "priceUnknown": true,
+    "pick": false
+  },
 ];
