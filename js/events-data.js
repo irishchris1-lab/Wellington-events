@@ -3344,15 +3344,15 @@ const STATIC_EVENTS = [
     category: "sports",
     indoor: true,
     priceTier: "$",
-    time: "Sundays 6, 13, 20 & 27 December · 4.30-5.30pm",
-    venue: "Huia Pool & Fitness, Lower Hutt",
-    description: "A quieter hour at the pool with lights, music and noise dialled down - run for tamariki and whānau who find a busy pool overwhelming. Worth knowing about in the middle of the school holidays.",
-    url: "https://events.huttcity.govt.nz/event?id=260035",
+    time: "Sundays, 4:30-5:30 pm",
+    venue: "Learn to Swim Pool, Huia Pool, Lower Hutt",
+    description: "A quieter swim with softer lighting, no music and staff on hand to help. The session is in the Learn to Swim Pool, next to the Hydro Pool.",
+    url: "https://events.huttcity.govt.nz/series?si=261012",
     label: "🤫 Sensory Friendly",
     labelStyle: "color:#2478A8",
     family: "Family",
-    cost: "$5.50 child · $7.60 adult · no extra session charge",
-    occurrences: ["2026-12-06","2026-12-13","2026-12-20","2026-12-27"],
+    cost: "$5.50 ages 15 and under; $7.60 adult. A supervising adult for a child under 10 is free. No extra Sensory Hour charge.",
+    occurrences: ["2026-12-06","2026-12-13","2026-12-20","2026-12-27","2027-01-03","2027-01-10","2027-01-17","2027-01-24","2027-01-31"],
     startTime: "16:30",
     endTime: "17:30",
   },
@@ -5743,6 +5743,38 @@ const STATIC_EVENTS = [
     "description": "Drop in for a festive film and popcorn. No booking needed. The hub has not published which films are screening.",
     "cost": "Price TBC.",
     "priceUnknown": true,
+    "pick": false
+  },
+  {
+    "title": "Explore Naenae Scavenger Trail",
+    "publicId": "naenae-scavenger-trail-2026-12",
+    "date": "2026-12-29",
+    "occurrences": [
+      {
+        "date": "2026-12-29",
+        "startTime": "09:30",
+        "endTime": "17:00"
+      },
+      {
+        "date": "2026-12-30",
+        "startTime": "09:30",
+        "endTime": "17:00"
+      },
+      {
+        "date": "2026-12-31",
+        "startTime": "09:30",
+        "endTime": "17:00"
+      }
+    ],
+    "region": "lower-hutt",
+    "category": "sports",
+    "type": "outdoor",
+    "family": "Family",
+    "venue": "Naenae Neighbourhood Hub, Hillary Court, Lower Hutt",
+    "url": "https://events.huttcity.govt.nz/event?id=265112",
+    "cost": "Price TBC. No booking needed.",
+    "priceUnknown": true,
+    "description": "Collect a clue sheet at Naenae Library, follow the clues to local play spots, then bring the finished sheet back to the hub. Holiday pickup is 9:30 am-5 pm on 29-31 December. Children under 12 need an adult.",
     "pick": false
   },
 ];
