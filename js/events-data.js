@@ -5828,4 +5828,21 @@ const STATIC_EVENTS = [
     "pick": false,
     "priceTier": "$"
   },
+  {
+    "title": "Kai Tahi Phoenix Women Pre-Match Hub",
+    "publicId": "kai-tahi-phoenix-pre-match-hub-2026-12-20",
+    "date": "2026-12-20",
+    "startTime": "12:00",
+    "endTime": "14:00",
+    "region": "porirua",
+    "category": "sports",
+    "type": "indoor",
+    "family": "Family",
+    "venue": "Kai Tahi arcade, 20 Parumoana Street, Porirua",
+    "url": "https://www.kaitahi.co.nz/events-Vs0no/pre-match-hub-dmxhn",
+    "description": "Get Phoenix face paint and make a supporter sign. A free shuttle runs to Porirua Park for the 3 pm Phoenix Women v Brisbane Roar match. The match is separately ticketed.",
+    "priceTier": "Free",
+    "cost": "Free face painting, sign-making and shuttle. Match ticket not included.",
+    "pick": false
+  },
 ];
