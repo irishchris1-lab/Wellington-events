@@ -15,6 +15,66 @@
 // Firestore so they can be edited and managed via the admin interface.
 // ─────────────────────────────────────────────────────────────────────────────
 const STATIC_EVENTS = [
+  {
+    "title": "The Penguin and the Snowman",
+    "publicId": "penguin-and-the-snowman-newlands-2026-12-21",
+    "date": "2026-12-21",
+    "startTime": "11:00",
+    "endTime": "11:40",
+    "time": "11 am-11:40 am",
+    "region": "wellington",
+    "category": "exhibitions",
+    "type": "kids",
+    "venue": "Newlands Community Centre, 9 Batchelor Street, Newlands",
+    "priceTier": "Free",
+    "cost": "Free",
+    "description": "Watch a live family puppet show by Wellington’s String Bean Puppets. A penguin alone on the ice sets out to find a friend.",
+    "url": "https://stringbeanpuppets.wordpress.com/",
+    "family": "Family",
+    "indoor": true,
+    "pick": false
+  },
+  {
+    "title": "Imagine This! Christmas stories and craft",
+    "publicId": "imagine-this-christmas-kick-off-porirua-2026-12-22",
+    "date": "2026-12-22",
+    "startTime": "10:30",
+    "time": "10:30 am",
+    "region": "porirua",
+    "category": "exhibitions",
+    "type": "kids",
+    "venue": "Porirua City Centre Library, corner of Norrie and Parumoana streets",
+    "priceUnknown": true,
+    "cost": "Price TBC",
+    "description": "Start the school holidays with Christmas stories and make a keepsake craft at the library’s Imagine This! festival. The library has not published an end time or booking requirements for this session.",
+    "url": "https://porirualibrary.org.nz/whats-on/imagine-this-summer-festival/",
+    "family": "Family",
+    "indoor": true,
+    "pick": false
+  },
+  {
+    "title": "Wellington Museum Animal Discovery Trail",
+    "publicId": "wellington-museum-animal-discovery-trail-boxing-weekend-2026",
+    "date": "2026-12-26",
+    "occurrences": [
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "startTime": "10:00",
+    "endTime": "17:00",
+    "time": "10 am-5 pm both days",
+    "region": "wellington",
+    "category": "exhibitions",
+    "type": "kids",
+    "venue": "Wellington Museum, 3 Jervois Quay, Queens Wharf, Wellington",
+    "priceTier": "$",
+    "cost": "$2 per trail. Museum general admission is free for NZ residents; international visitor charges apply.",
+    "description": "Pick up a $2 Discovery Trail at the front desk and see how many animals you can spot inside the museum. Open 10 am-5 pm on both days of Boxing Day weekend.",
+    "url": "https://www.museumswellington.org.nz/wellington-museum-sh/",
+    "family": "Family",
+    "indoor": true,
+    "pick": false
+  },
   // ── 28 Feb – 1 Mar 2026 ──────────────────────────────────────────────────
   {
     title: 'Wellington Art Show 2026',
@@ -3368,7 +3428,7 @@ const STATIC_EVENTS = [
     priceTier: "Free",
     time: "Thursday 31 December · food trucks from 3:00 pm, music 8:00 pm - midnight",
     venue: "Whairepo Lagoon & Odlins Plaza, Frank Kitts Park",
-    description: "See the free kids’ countdown and fireworks at 9:30 pm, without waiting for midnight. Food trucks open at Odlins Plaza at 3 pm, Zephyr plays from 8 pm and Orchestra Wellington from 10 pm. A second fireworks display follows the midnight countdown.",
+    description: "See the free kids’ countdown and fireworks at 9:30 pm, without waiting for midnight. Food trucks open at Odlins Plaza at 3 pm, Zephyr plays from 8 pm and Orchestra Wellington from 10 pm. A second fireworks display follows the midnight countdown. Heading home on the Hutt Valley Line? Trains run between Wellington and Petone on New Year’s Eve; change at Petone for replacement buses towards Upper Hutt. Check your return trip with Metlink before heading out.",
     url: "https://www.scoop.co.nz/stories/CU2611/S00155/lots-of-cool-events-are-heating-up-in-poneke-this-summer.htm",
     pick: true,
     label: "🎆 Free · New Year",
