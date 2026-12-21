@@ -36,10 +36,6 @@ const STATIC_EVENTS = [
     "url": "https://www.museumswellington.org.nz/cable-car-museum-sh/",
     "family": "Family",
     "indoor": true,
-    "img": "https://upload.wikimedia.org/wikipedia/commons/4/49/Original_Kelburn_Cable_Car.jpg",
-    "imgAlt": "Historic Kelburn cable car on display inside the Cable Car Museum.",
-    "imgCredit": "Historic cable car photo: Karora / Wikimedia Commons (public domain)",
-    "imgSource": "https://commons.wikimedia.org/wiki/File:Original_Kelburn_Cable_Car.jpg",
     "pick": false
   },
   {
