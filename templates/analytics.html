@@ -1,0 +1,9 @@
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=@@measurement@@"></script>
+<script>
+  if (window !== window.top && window.name === 'welly-editor') window['ga-disable-@@measurement@@'] = true;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '@@measurement@@', { edition: '@@cityId@@' });
+</script>

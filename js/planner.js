@@ -9,8 +9,7 @@ function applyGuide() {
   if (guideKey === 'rainy-day-activities') insideOnly = true;
   if (guideKey === 'under-fives') youngOnly = true;
   if (guideKey === 'free-events') maxPriceLevel = 0;
-  if (guideKey === 'hutt-valley') currentRegion = 'hutt';
-  if (guideKey === 'kapiti') currentRegion = 'kapiti';
+  if (Object.hasOwn(EDITION.localGuides, guideKey)) currentRegion = EDITION.localGuides[guideKey];
   if (guideKey === 'school-holidays') {
     if (currentToday > SCHOOL_HOLIDAYS.end) {
       byID('guideIntro').textContent = 'Holiday dates are being updated. Explore this week’s events below.';
@@ -24,14 +23,14 @@ function leaveGuide() {
   guideKey = '';
   byID('guideIntro')?.remove();
   document.title = SECTION_TITLES.events;
-  history.replaceState(null,'','/');
-  document.querySelector('link[rel=canonical]').href = location.origin + '/';
-  document.querySelector('meta[property="og:url"]').content = location.origin + '/';
+  history.replaceState(null,'',EDITION.base);
+  document.querySelector('link[rel=canonical]').href = location.origin + EDITION.base;
+  document.querySelector('meta[property="og:url"]').content = location.origin + EDITION.base;
 }
 function trackPlan(name, el) {
   const card = el?.closest('[data-event-id]');
   if (typeof gtag === 'function') gtag('event',name,{
-    item_id:card?.dataset.eventId, area:currentRegion, category:currentCategory,
+    edition:EDITION.id, item_id:card?.dataset.eventId, area:currentRegion, category:currentCategory,
     placement:el?.closest('#highlights-section')?'pick':currentSection,
     price_level:maxPriceLevel, indoor:insideOnly?1:0, date_preset:datePreset
   });
@@ -82,7 +81,7 @@ function countResults(unknown) {
   byID('budgetNote').hidden=!unknown;
   byID('budgetNote').textContent=unknown+' with unconfirmed prices hidden. Choose Any price in Filters to include them.';
   if (!n && !more && document.activeElement?.closest('#section-events')) trackPlan("zero_results");
-  if (guideKey==='this-weekend') document.title='Wellington with kids this weekend | '+byID('dateRangeSummary').textContent;
+  if (guideKey==='this-weekend') document.title=EDITION.name+' with kids this weekend | '+byID('dateRangeSummary').textContent;
   if (!n && !more && byID('calendarResults').querySelector('.no-results')) {
     byID('calendarResults').querySelector('.no-results').insertAdjacentHTML('beforeend','<button data-q="reset">Browse this week</button> <button data-next>Try next week</button>');
   }
@@ -93,7 +92,7 @@ function nearby() {
   if (!navigator.geolocation) return fallback();
   status.textContent='Finding your nearest area…';
   navigator.geolocation.getCurrentPosition(({coords})=>{
-    const centres=[['wellington',-41.29,174.78],['lower-hutt',-41.21,174.91],['upper-hutt',-41.12,175.07],['porirua',-41.13,174.84],['kapiti',-40.91,175.01],['wairarapa',-41.08,175.46],['wairarapa',-40.95,175.66]];
+    const centres=EDITION.centres;
     const [distance,area]=centres.map(([id,y,x])=>[Math.hypot((coords.latitude-y)*111,(coords.longitude-x)*84),id]).sort((a,b)=>a[0]-b[0])[0];
     if(distance>48) return fallback();
     currentRegion=area; filterEvents();
@@ -113,7 +112,8 @@ function bindPlanner() {
     e.preventDefault();
     const data=new FormData(e.target);
     const body=Array.from(data,([k,v])=>k+': '+v).join('\r\n');
-    location.href='mailto:whatsonwelly@gmail.com?subject=New%20Wellington%20event&body='+encodeURIComponent(body);
+    if (EDITION.preview || !EDITION.email) return showToast('Email is disabled in preview.');
+    location.href='mailto:'+EDITION.email+'?subject='+encodeURIComponent('New '+EDITION.name+' event')+'&body='+encodeURIComponent(body);
   };
   document.addEventListener('click',e=>{
     const b=e.target.closest('button,a');

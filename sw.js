@@ -1,6 +1,6 @@
-const CACHE = 'wow-v21';   // Real event artwork only
+const CACHE = 'wow-wellington-v22';   // Edition-specific shell
 const SHELL = [
-  '/', '/css/style.css', '/css/guide.css', '/js/event-dates.js', '/js/event-catalogue.js', '/js/events-data.js', '/js/planner.js', '/js/script.js',
+  '/', '/css/style.css', '/css/guide.css', '/js/edition.js', '/js/event-dates.js', '/js/event-catalogue.js', '/js/events-data.js', '/js/planner.js', '/js/script.js',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'
 ];
 
@@ -19,7 +19,10 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))));
+  const prefix = CACHE.slice(0, CACHE.lastIndexOf('-v') + 2);
+  const outdated = k => k !== CACHE && (k.startsWith(prefix) ||
+    (prefix === 'wow-wellington-v' && /^wow-v[0-9]+$/.test(k)));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(outdated).map(k => caches.delete(k)))));
   self.clients.claim();
 });
 
@@ -40,6 +43,6 @@ self.addEventListener('fetch', e => {
         }
         return res;
       })
-      .catch(() => caches.match(e.request))
+      .catch(() => caches.open(CACHE).then(c => c.match(e.request)))
   );
 });

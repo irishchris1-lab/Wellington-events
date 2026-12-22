@@ -647,3 +647,7 @@ fieldset.form-row { min-width: 0; border: 0; }
   .editor-bar button {padding:0 6px}
   .editor-bar strong {display:none}
 }
+
+.editor-bar:has(.edition-links), .editor-bar .edition-links {display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.editor-bar .edition-links a {display:inline-flex}
+.editor-bar .edition-links [aria-current] {color:#26261f;background:#f8f6ef}

@@ -1,0 +1,10 @@
+{
+  "name":"Wellington", "label":"Pōneke / Wellington", "base":"/",
+  "origin":"https://whatsonwellington.co.nz", "status":"live",
+  "email":"whatsonwelly@gmail.com", "instagram":"whatsonwellington",
+  "analytics":"G-4S8CDB402R", "venue":"Frank Kitts Park",
+  "areas":{"wellington":"Wellington City","lower-hutt":"Lower Hutt","upper-hutt":"Upper Hutt","kapiti":"Kāpiti Coast","porirua":"Porirua","wairarapa":"Wairarapa"},
+  "groups":{"hutt":["upper-hutt","lower-hutt"]},
+  "centres":[["wellington",-41.29,174.78],["lower-hutt",-41.21,174.91],["upper-hutt",-41.12,175.07],["porirua",-41.13,174.84],["kapiti",-40.91,175.01],["wairarapa",-41.08,175.46],["wairarapa",-40.95,175.66]],
+  "localGuides":{"hutt-valley":["hutt","Hutt Valley","Explore Upper Hutt and Lower Hutt together or choose one city in the area filter."],"kapiti":["kapiti","Kāpiti Coast","Find local outings along the Kāpiti Coast. Check the organiser’s page for last-minute travel and weather updates."]}
+}

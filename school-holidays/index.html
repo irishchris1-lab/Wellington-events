@@ -2,13 +2,15 @@
 <html lang="en-NZ">
 <head>
 <base href="/">
+
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4S8CDB402R"></script>
 <script>
+  if (window !== window.top && window.name === 'welly-editor') window['ga-disable-G-4S8CDB402R'] = true;
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4S8CDB402R');
+  gtag('config', 'G-4S8CDB402R', { edition: 'wellington' });
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -76,7 +78,7 @@
       "name": "What's On Wellington | Family Events, Cafés, Walks & Activities",
       "isPartOf": { "@id": "https://whatsonwellington.co.nz/#website" },
       "about": { "@id": "https://whatsonwellington.co.nz/#organization" },
-      "description": "Discover the best family weekends in Wellington - curated events, cafés, walks, playgrounds and activities across Wellington City, the Hutt Valley, Kāpiti Coast and Wairarapa.",
+      "description": "Discover the best family weekends in Wellington - curated events, cafés, walks, playgrounds and activities across Wellington City, Lower Hutt, Upper Hutt, Kāpiti Coast, Porirua, Wairarapa.",
       "inLanguage": "en-NZ",
       "breadcrumb": {
         "@type": "BreadcrumbList",
@@ -91,7 +93,7 @@
 <meta name="theme-color" content="#f8f6ef">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="What's On Welly">
+<meta name="apple-mobile-web-app-title" content="What's On Wellington">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/wellington-profile-48.png">
@@ -134,6 +136,7 @@
 
 <!-- ── HEADER ── -->
 <header class="masthead">
+
   <div class="masthead-top"><span>Pōneke / Wellington</span><div class="switch" role="group" aria-label="Colour theme"><button data-mode="day" aria-label="Day mode"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button data-mode="night" aria-label="Night mode"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A8.8 8.8 0 0 1 10 3.5 8.8 8.8 0 1 0 20.5 14Z"/></svg></button></div></div>
   <h1><svg class="masthead-hat" aria-hidden="true" focusable="false" viewBox="0 0 90 64" fill="none" stroke="#563328" stroke-width="1.4" stroke-linejoin="round">
     <path fill="#d9402d" d="M10 49C12 33 16 11 31 6c16-6 34 4 48 17L33 42c-3-7-2-13 0-18-8 4-14 14-19 26Z"/>
@@ -143,7 +146,7 @@
   </svg>What’s On Wellington</h1>
   <p>Find a family day out across the Wellington region.</p>
   <nav class="section-nav" aria-label="Guide navigation">
-    <button data-jump="highlights-section">Weekend picks</button><button data-jump="upcomingHeading">Events</button><button data-jump="onNowEvents">On now</button>
+    <button data-jump="highlights-section">Weekend picks</button><button data-jump="upcomingHeading">Events</button><button data-jump="onNowEvents">On now</button><a class="instagram-link" href="https://www.instagram.com/whatsonwellington/" aria-label="What’s On Wellington on Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.5" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
   </nav>
 </header>
 
@@ -177,11 +180,12 @@
     <select id="regionFilter">
       <option value="all" selected>All areas</option>
       <option value="wellington">Wellington City</option>
-      <option value="hutt">Hutt Valley</option><option value="lower-hutt">Lower Hutt</option>
+      <option value="lower-hutt">Lower Hutt</option>
       <option value="upper-hutt">Upper Hutt</option>
       <option value="kapiti">Kāpiti Coast</option>
       <option value="porirua">Porirua</option>
       <option value="wairarapa">Wairarapa</option>
+      <option value="hutt">Hutt Valley</option>
     </select>
   </label>
   <button id="moreFilters" aria-expanded="false" aria-controls="filterOptions">Filters</button>
@@ -196,7 +200,7 @@
       <option value="exhibitions">Exhibitions</option>
       <option value="workshops">Workshops, Conferences &amp; Classes</option>
       <option value="food">Food &amp; Drink</option>
-      
+
     </select>
   </label>
   <label><input type="checkbox" id="inside"> Indoors</label>
@@ -258,6 +262,41 @@
 
 </div><!-- /section-events -->
 
+<div class="app-section" id="section-santa">
+  <main class="event-home santa-guide" id="santa-content" tabindex="-1" aria-labelledby="santaHeading">
+    <h2 class="home-section-heading" id="santaHeading">Where to see Santa</h2>
+    <p>Free visits, mall photos and family shows around Wellington until Christmas. Check the organiser’s page before heading out.</p>
+    <p id="santaNoResults" hidden>Santa visits have finished for 2026. <a href="/">Browse upcoming events</a>.</p>
+    <section data-santa-group>
+      <h3>Free Santa visits</h3>
+      <ul>
+        <li data-santa-through="2026-12-24"><h4><a href="https://uhconnection.co.nz/wp-content/uploads/2026/11/santas-grotto.jpg">The Mall Upper Hutt</a></h4><p>Upper Hutt · Selected sessions 16-24 Dec</p><p>Free BYO-phone photos. No booking.</p></li>
+        <li data-santa-through="2026-12-19"><h4><a href="/?e=low-sensory-christmas-paraparaumu-2026">Low-sensory Christmas</a></h4><p>Paraparaumu Library · Sat 19 Dec, 10 am-noon</p><p>Free. Quiet spaces, crafts and bubbles. No music.</p></li>
+        <li data-santa-through="2026-12-19"><h4><a href="/?e=christmas-on-the-lawn-2026-12-19">Christmas on the Lawn</a></h4><p>Riddiford Gardens, Lower Hutt · Sat 19 Dec, 3-7 pm</p><p>Free. Santa arrives at 4:30 pm.</p></li>
+        <li data-santa-through="2026-12-20"><h4><a href="/?e=otaki-christmas-market-2026-12-20">Ōtaki Christmas Market</a></h4><p>Main Highway, opposite New World · Sun 20 Dec, 10 am-2 pm</p><p>Free Santa photo. Santa’s time hasn’t been announced.</p></li>
+        <li data-santa-through="2026-12-20"><h4><a href="/?e=kirihimete-in-the-city-porirua-2026">Kirihimete in the City</a></h4><p>Te Rauparaha Park, Porirua · Sun 20 Dec, 10 am-4 pm</p><p>Free. Look for Santa near the winter wonderland tent.</p></li>
+      </ul>
+    </section>
+    <section data-santa-group>
+      <h3>Mall photo sessions</h3>
+      <ul>
+        <li data-santa-through="2026-12-24"><h4><a href="https://queensgate.co.nz/whats-on/santa-photos">Queensgate Toy Emporium</a></h4><p>Lower Hutt · Daily to 24 Dec</p><p>Paid photos. Booking recommended.</p></li>
+        <li data-santa-through="2026-12-24"><h4><a href="https://bookings.santaphotography.co.nz/l/6745-johnsonville-shopping-centre">Johnsonville Shopping Centre</a></h4><p>Johnsonville · Check available sessions</p><p>Paid photos. Check the booking page for prices.</p></li>
+        <li data-santa-through="2026-12-24"><h4><a href="https://north-city.co.nz/news/santa-photos/">North City</a></h4><p>Porirua · Daily to 24 Dec</p><p>$21 photo magnet or $41 standard digital bundle.</p></li>
+        <li data-santa-through="2026-12-24"><h4><a href="https://santamagic.co.nz/coastlands/">Coastlands Garden Court</a></h4><p>Paraparaumu · 10 am-4 pm, 15-20 Dec</p><p>Paid photos. Walk-ins welcome; check later dates.</p></li>
+      </ul>
+    </section>
+    <section data-santa-group>
+      <h3>Ticketed Santa outings</h3>
+      <ul>
+        <li data-santa-through="2026-12-20"><h4><a href="https://www.trybooking.com/nz/event/kcc-christmas-carnival-2026-21950">KCC Christmas Carnival</a></h4><p>Indian Cultural Centre, Petone · Sun 20 Dec, 3-9 pm</p><p>Ages 13+ $13-15, ages 6-12 $11-13, under 6 free. Booking fees may apply.</p></li>
+        <li data-santa-through="2026-12-20"><h4><a href="https://gather.rsvp/yt7ahe8">A Very Kiwi Christmas - Carterton</a></h4><p>Wairarapa Events Centre · Sun 20 Dec, 1 pm</p><p>Photos with Santa after the show. Check booking for current prices.</p></li>
+        <li data-santa-through="2026-12-21"><h4><a href="https://www.eventfinda.co.nz/2026/a-very-kiwi-christmas/wellington-region">A Very Kiwi Christmas - Lower Hutt</a></h4><p>Little Theatre · Mon 21 Dec, 11 am or 1 pm</p><p>Photos with Santa after the show. $23.25 each or $78.60 for four, including fees.</p></li>
+        <li data-santa-through="2026-12-22"><h4><a href="https://teraukura.nz/event/a-very-kiwi-christmas">A Very Kiwi Christmas - Paraparaumu</a></h4><p>Te Raukura ki Kāpiti · Tue 22 Dec, 1 pm</p><p>Photos with Santa after the show. $21 each or $75.80 for four, including fees.</p></li>
+      </ul>
+    </section>
+  </main>
+</div>
 <div class="app-section" id="section-event">
   <main class="event-detail" id="event-detail-content" tabindex="-1">
     <a class="event-detail-back" href="./">← Browse upcoming events</a>
@@ -276,13 +315,13 @@
   </div>
   <div style="max-width:640px;margin:28px auto 0;padding:0 28px;">
     <div style="background:#fff;border-radius:4px;border:1px solid rgba(0,0,0,0.07);padding:28px 24px;">
-      <p id="aboutPara1" style="font-size:14px;color:#4a5a5a;line-height:1.75;margin-bottom:16px;">Built with love by <strong style="color:#1a2a2a">Chris, Ash and their family</strong> - a Wellington whānau who know how hard it can be to find great things to do with young kids on the weekend.</p>
+      <p id="aboutPara1" style="font-size:14px;color:#4a5a5a;line-height:1.75;margin-bottom:16px;">Built with love by <strong style="color:#1a2a2a">Chris, Ash and their family</strong> - a local whānau who know how hard it can be to find great things to do with young kids on the weekend.</p>
       <p id="aboutPara2" style="font-size:14px;color:#4a5a5a;line-height:1.75;margin-bottom:16px;">Our mission is simple: help families across the Wellington region discover brilliant experiences for their tamariki, whether that's a waterfront festival, a hidden fairy trail, or just a great café with a playground out back.</p>
       <p id="aboutPara3" style="font-size:14px;color:#4a5a5a;line-height:1.75;margin-bottom:16px;">Updated regularly. If you spot something missing or wrong, we'd love to hear from you.</p>
       <p style="font-size:13px;color:#6a7a7a;line-height:1.7;text-align:center;padding-top:16px;border-top:1px solid #f0eeea;">
         For questions or event suggestions, email <a style="color:var(--teal);font-weight:600;" href="mailto:whatsonwelly@gmail.com">whatsonwelly@gmail.com</a>.
       </p>
-      <p style="font-size:12px;color:#9aacac;text-align:center;margin-top:20px;letter-spacing:0.05em;">Made with ❤️ in Wellington</p>
+      <p style="font-size:12px;color:#9aacac;text-align:center;margin-top:20px;letter-spacing:0.05em;">Made with ❤️ in New Zealand</p>
     </div>
   </div>
 </main>
@@ -335,6 +374,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 
+<script type="application/json" id="editionConfig">{"name": "Wellington", "areas": {"wellington": "Wellington City", "lower-hutt": "Lower Hutt", "upper-hutt": "Upper Hutt", "kapiti": "Kāpiti Coast", "porirua": "Porirua", "wairarapa": "Wairarapa"}, "groups": {"hutt": ["upper-hutt", "lower-hutt"]}, "centres": [["wellington", -41.29, 174.78], ["lower-hutt", -41.21, 174.91], ["upper-hutt", -41.12, 175.07], ["porirua", -41.13, 174.84], ["kapiti", -40.91, 175.01], ["wairarapa", -41.08, 175.46], ["wairarapa", -40.95, 175.66]], "email": "whatsonwelly@gmail.com", "id": "wellington", "base": "/", "preview": false, "localGuides": {"hutt-valley": "hutt", "kapiti": "kapiti"}}</script>
+<script src="js/edition.js"></script>
 <script src="js/event-dates.js"></script>
 <script src="js/event-catalogue.js"></script>
 <script src="js/events-data.js"></script>

@@ -79,6 +79,7 @@ const APPROVED_EVENT_ILLUSTRATIONS = new Map([
 ]);
 
 function eventAllowsGeneratedIllustration(event) {
+  if (typeof EDITION !== "undefined" && EDITION.id !== "wellington") return false;
   const approved = APPROVED_EVENT_ILLUSTRATIONS.get(eventSlug(event));
   return event.imgGenerated === true && !!approved &&
     event.img === approved.img && event.imgCredit === approved.credit;
@@ -145,7 +146,8 @@ function eventDateInWeek(schedule, week, now) {
 
 function resolveWeeklyPicks(events, week, saved, now, scheduleFor = eventSchedule) {
   const custom = Object.hasOwn(saved, week);
-  const approved = custom ? saved[week] : EDITORIAL_PICKS_BY_WEEK[week];
+  const approved = custom ? saved[week] :
+    (typeof EDITION === 'undefined' || EDITION.id === 'wellington' ? EDITORIAL_PICKS_BY_WEEK[week] : undefined);
   const candidates = events.flatMap(ev => {
     const id = eventSlug(ev);
     const rank = approved?.findIndex(key => key === id || key === legacyEventSlug(ev)) ?? -1;

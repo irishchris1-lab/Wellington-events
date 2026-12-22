@@ -3,15 +3,6 @@
 // ✏️  Add your Google account email here
 const ADMIN_EMAILS = ['whatsonwelly@gmail.com', 'irishchris1@gmail.com'];
 
-// Firebase config (same project as the main site)
-const FIREBASE_CONFIG = {
-  apiKey:            "AIzaSyCql0Pc_sSFcQSo8NDTWO29lLcXqFKFFgg",
-  authDomain:        "whatsonwellington-4b7a7.firebaseapp.com",
-  projectId:         "whatsonwellington-4b7a7",
-  storageBucket:     "whatsonwellington-4b7a7.firebasestorage.app",
-  messagingSenderId: "51704787462",
-  appId:             "1:51704787462:web:b2cedc8d4c46602b814987"
-};
 
 // ── Init Firebase ──────────────────────────────────────────────────────────────
 firebase.initializeApp(FIREBASE_CONFIG);
@@ -84,11 +75,12 @@ function openSiteEditor() {
     editorDocument = siteEditor.contentDocument;
     const doc = editorDocument;
     const track = doc?.getElementById('highlightsTrack');
-    if (!track) {
+    if (!track || JSON.parse(doc.getElementById('editionConfig')?.textContent || '{}').id !== EDITION.id) {
       showManagement(true);
       showToast('The guide could not load. You can still manage events here.');
       return;
     }
+    doc.querySelector('.edition-links')?.remove();
     const style = doc.createElement('style');
     style.textContent = `
       .guide-row {display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:16px}
@@ -128,7 +120,7 @@ function openSiteEditor() {
     }
     refreshSiteActions();
   };
-  siteEditor.src = '../';
+  siteEditor.src = EDITION.base;
 }
 
 function refreshSiteActions(featuredOnly = false) {
@@ -235,7 +227,7 @@ function showDashboard(user) {
   openSiteEditor();
   applyFilters();
   subscribeToWeeklyPicks();
-  db.collection('settings').doc('hiddenStatics').get().then(doc => {
+  editionCollection(db, 'settings').doc('hiddenStatics').get().then(doc => {
     if (session === dashboardSession && doc.exists) (doc.data().keys || []).forEach(k => hiddenStaticKeys.add(k));
   }).catch(() => {}).finally(() => {
     if (session === dashboardSession) subscribeToEvents();
@@ -272,8 +264,8 @@ function openFromUrlParams() {
 // ── Catalogue and Picks listeners ───────────────────────────────────────────
 function subscribeToEvents() {
   unsubscribeSnap?.();
-  unsubscribeSnap = db.collection('events').onSnapshot(snapshot => {
-    const live = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }));
+  unsubscribeSnap = editionCollection(db, 'events').onSnapshot(snapshot => {
+    const live = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id })).filter(belongsToEdition);
     const catalogue = eventCatalogue(adminStaticEvents, live);
     publishedEvents = catalogue.published.filter(ev => !ev._static || !hiddenStaticKeys.has(legacyEventKey(ev)));
     allEvents = [...publishedEvents, ...catalogue.drafts];
@@ -288,7 +280,7 @@ function subscribeToEvents() {
 
 function subscribeToWeeklyPicks() {
   unsubscribePicks?.();
-  unsubscribePicks = db.collection('siteConfig').doc('about').onSnapshot(doc => {
+  unsubscribePicks = editionCollection(db, 'siteConfig').doc('about').onSnapshot(doc => {
     savedWeeklyPicks = readWeeklyPicks(doc.data()?.weeklyPicks);
     picksState = 'ready';
     applyFilters();
@@ -395,7 +387,7 @@ function applyFilters() {
   results.innerHTML = days.length ? days.map(day => {
     const cards = groups.get(day).sort((a, b) => a.ev.title.localeCompare(b.ev.title))
       .map(({ ev, date, past }) => renderAdminCard(ev, date, past, picks, now)).join('');
-    const title = day ? adminDayLabel.format(calendarDay(day)) : 'On Now in Wellington';
+    const title = day ? adminDayLabel.format(calendarDay(day)) : 'On Now in ' + EDITION.name;
     return `<section class="admin-event-group" aria-labelledby="admin-day-${day || 'ongoing'}">
       <div class="day-label"><span class="pip"></span><h2 id="admin-day-${day || 'ongoing'}">${title}</h2><span class="line"></span></div>
       <div class="events-grid">${cards}</div>
@@ -504,7 +496,7 @@ async function toggleWeeklyPick(id, week = selectedWeek) {
   savingPick = true;
   const session = dashboardSession;
   applyFilters();
-  const config = db.collection('siteConfig').doc('about');
+  const config = editionCollection(db, 'siteConfig').doc('about');
   try {
     await db.runTransaction(async transaction => {
       const snapshot = await transaction.get(config);
@@ -862,7 +854,7 @@ async function handleImageUpload(input) {
 function uploadToStorage(blob, slug, onProgress) {
   return new Promise((resolve, reject) => {
     const filename = slug + '-' + Date.now() + '.jpg';
-    const ref  = storage.ref('event-images/' + filename);
+    const ref  = storage.ref(EDITION_PREFIX + 'event-images/' + filename);
     const task = ref.put(blob, { contentType: 'image/jpeg' });
 
     const timer = setTimeout(() => {
@@ -1005,9 +997,10 @@ async function handleFormSubmit(e) {
   btn.textContent = 'Saving…';
 
   try {
+    if (!Object.hasOwn(EDITION.areas, data.region)) throw new Error('Choose an area in this edition.');
     if (editingDocId) {
       if (existing) data.publicId = eventSlug(existing);
-      await db.collection('events').doc(editingDocId).update(data);
+      await editionCollection(db, 'events').doc(editingDocId).update(data);
       showToast('Event updated.');
     } else {
       await createEvent(data);
@@ -1023,9 +1016,10 @@ async function handleFormSubmit(e) {
 }
 
 async function createEvent(data) {
-  const ref = db.collection('events').doc();
+  const ref = editionCollection(db, 'events').doc();
   await ref.set({
     ...data,
+    edition: EDITION.id,
     publicId: `event-${ref.id}`,
     createdAt: firebase.firestore.FieldValue.serverTimestamp(),
   });
@@ -1065,7 +1059,7 @@ async function confirmDelete() {
     if (!ev) { closeDeleteModal(); return; }
     const key = legacyEventKey(ev);
     try {
-      await db.collection('settings').doc('hiddenStatics').set(
+      await editionCollection(db, 'settings').doc('hiddenStatics').set(
         { keys: firebase.firestore.FieldValue.arrayUnion(key) },
         { merge: true }
       );
@@ -1082,7 +1076,7 @@ async function confirmDelete() {
   }
   if (!deletingDocId) return;
   try {
-    await db.collection('events').doc(deletingDocId).delete();
+    await editionCollection(db, 'events').doc(deletingDocId).delete();
     showToast(`"${deletingTitle}" deleted.`);
     closeDeleteModal();
   } catch (err) {
@@ -1128,7 +1122,7 @@ async function bulkImportDraftEvents() {
   btn.textContent = 'Importing…';
 
   try {
-    const existing = await db.collection('events').get();
+    const existing = await editionCollection(db, 'events').get();
     let created = 0;
     let skipped = 0;
 
@@ -1143,12 +1137,12 @@ async function bulkImportDraftEvents() {
 
       if (isDupe) { skipped++; continue; }
 
-      await db.collection('events').add({
+      await editionCollection(db, 'events').add({
         title:       ev.title,
         description: ev.description || '',
         type:        ev.type        || 'other',
         ...adminEventSchedule(ev),
-        region:      ev.region      || 'wellington',
+        region:      ev.region      || DEFAULT_AREA,
         venue:       ev.venue       || '',
         time:        ev.time        || '',
         url:         ev.url         || '',
@@ -1194,13 +1188,13 @@ async function editStaticEvent(staticId, btn, fromGuide = false) {
     if (existing) {
       docId = existing.id;
     } else {
-      const ref = await db.collection('events').add({
+      const ref = await editionCollection(db, 'events').add({
         ...ev,
         title:       ev.title,
         description: ev.description || '',
         type:        ev.type        || 'other',
         ...adminEventSchedule(ev),
-        region:      ev.region      || 'wellington',
+        region:      ev.region      || DEFAULT_AREA,
         venue:       ev.venue       || '',
         time:        ev.time        || '',
         url:         ev.url         || '',
@@ -1284,6 +1278,17 @@ async function importFromJSON() {
       resultEl.classList.add('json-import-error');
       return;
     }
+    if ((ev.edition && ev.edition !== EDITION.id) || (ev.region && !Object.hasOwn(EDITION.areas, ev.region)) ||
+        (EDITION.id !== 'wellington' && ev.edition !== EDITION.id)) {
+      resultEl.textContent = `Event ${i + 1}: check the edition (${EDITION.id}) and local area.`;
+      resultEl.classList.add('json-import-error');
+      return;
+    }
+    if (ev.url && !/^https?:\/\/[^\s]+$/i.test(ev.url)) {
+      resultEl.textContent = `Event ${i + 1}: invalid source URL.`;
+      resultEl.classList.add('json-import-error');
+      return;
+    }
     if (!isCalendarDate(ev.date)) {
       resultEl.textContent = `Event ${i + 1}: "date" must be YYYY-MM-DD (got "${ev.date}").`;
       resultEl.classList.add('json-import-error');
@@ -1321,10 +1326,10 @@ async function importFromJSON() {
         date:        ev.date,
         day,
         weekend,
-        region:      'wellington',
+        region:      ev.region || DEFAULT_AREA,
         venue:       String(ev.location || '').trim(),
         time:        String(ev.time || '').trim(),
-        url:         '',
+        url:         ev.url || '',
         img:         '',
         tags:        [],
         active:      false,
@@ -1352,7 +1357,7 @@ function toggleAboutPanel(btn) {
 }
 
 function loadAbout() {
-  db.collection('siteConfig').doc('about').get().then(doc => {
+  editionCollection(db, 'siteConfig').doc('about').get().then(doc => {
     if (!doc.exists) return;
     const d = doc.data();
     if (d.para1) document.getElementById('aPara1').value = d.para1;
@@ -1376,7 +1381,7 @@ async function saveAbout() {
   btn.disabled = true;
   btn.textContent = 'Saving…';
   try {
-    await db.collection('siteConfig').doc('about').set(data, { merge: true });
+    await editionCollection(db, 'siteConfig').doc('about').set(data, { merge: true });
     showToast('About section updated.');
   } catch (err) {
     showToast('Save failed: ' + err.message);

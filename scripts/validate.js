@@ -18,12 +18,13 @@ const cp = require('child_process');
 const vm = require('vm');
 
 const root = path.join(__dirname, '..');
+cp.execFileSync(process.execPath, [path.join(__dirname, 'test-editions.js')], {stdio: 'inherit'});
 const errors = [];
 const fail = (check, msg) => errors.push(`${check}: ${msg}`);
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 
 // ── 1. syntax ──────────────────────────────────────────────────────────
-const scripts = ['js/event-dates.js', 'js/event-catalogue.js', 'js/events-data.js', 'js/script.js', 'admin/admin.js', 'sw.js',
+const scripts = ['js/edition.js', 'js/planner.js', 'scripts/local-preview.js', 'js/event-dates.js', 'js/event-catalogue.js', 'js/events-data.js', 'js/script.js', 'admin/admin.js', 'sw.js',
                  'scripts/process-image.js',
                  'scripts/import-event-image.js'];
 for (const f of scripts) {
@@ -36,10 +37,10 @@ for (const f of scripts) {
 }
 
 // ── 2. shared classic scripts must coexist in both pages ───────────────
-const sharedScripts = ['js/event-dates.js', 'js/event-catalogue.js', 'js/events-data.js'];
+const sharedScripts = ['js/edition.js', 'js/event-dates.js', 'js/event-catalogue.js', 'js/events-data.js'];
 for (const entry of ['js/script.js', 'admin/admin.js']) {
   try {
-    new vm.Script([...sharedScripts, entry].map(read).join('\n;\n'));
+    new vm.Script([...sharedScripts, ...(entry === 'js/script.js' ? ['js/planner.js'] : []), entry].map(read).join('\n;\n'));
   } catch (err) {
     fail('global-collision', `${entry}: ${err.message}`);
   }

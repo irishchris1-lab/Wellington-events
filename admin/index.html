@@ -16,7 +16,7 @@
   <!-- ── LOGIN SCREEN ── -->
   <div id="loginScreen" class="login-screen">
     <div class="login-card">
-      <img src="../icons/icon-192.png" alt="Welly Events" class="login-logo">
+      <img src="../icons/icon-192.png" alt="Wellington Events" class="login-logo">
       <h1 class="login-title">What's on <em>Wellington</em></h1>
       <p class="login-sub">Admin Portal</p>
       <button class="login-btn" onclick="signIn()">
@@ -32,6 +32,7 @@
 
     <header class="editor-bar">
       <strong>Admin</strong>
+
       <button type="button" id="viewToggle" aria-controls="management" aria-expanded="false">Manage events</button>
       <button type="button" onclick="openModal()">+ Add event</button>
       <span id="adminEmail" class="admin-email"></span>
@@ -76,11 +77,11 @@
         <select id="regionFilter" class="filter-select" aria-label="Area" onchange="applyFilters()">
           <option value="">All regions</option>
           <option value="wellington">Wellington City</option>
-          <option value="lower-hutt">Lower Hutt</option>
-          <option value="upper-hutt">Upper Hutt</option>
-          <option value="kapiti">Kāpiti Coast</option>
-          <option value="porirua">Porirua</option>
-          <option value="wairarapa">Wairarapa</option>
+      <option value="lower-hutt">Lower Hutt</option>
+      <option value="upper-hutt">Upper Hutt</option>
+      <option value="kapiti">Kāpiti Coast</option>
+      <option value="porirua">Porirua</option>
+      <option value="wairarapa">Wairarapa</option>
         </select>
         <select id="statusFilter" class="filter-select" aria-label="Publication status" onchange="applyFilters()">
           <option value="">All status</option>
@@ -132,7 +133,7 @@
         <span class="about-chevron">▼</span>
       </button>
       <div class="about-panel-body hidden" id="jsonPanelBody">
-        <p class="about-panel-hint">Paste a single JSON object or an array of objects. Accepted fields: <code>title</code> (required), <code>date</code> YYYY-MM-DD (required), <code>time</code>, <code>location</code>, <code>description</code>. Events are saved as drafts with type <em>General Event</em> and region <em>Wellington City</em> - edit afterwards to refine.</p>
+        <p class="about-panel-hint">Paste a single JSON object or an array of objects. Accepted fields: <code>title</code> (required), <code>date</code> YYYY-MM-DD (required), <code>time</code>, <code>location</code>, <code>description</code>. Supply <code>edition</code>, <code>region</code> and an official <code>url</code> for local imports. Events are saved as drafts with type <em>General Event</em> and region <em>Wellington City</em> - edit afterwards to refine.</p>
         <p class="about-panel-hint">Optional schedule fields include <code>scheduleType</code> (one-off, multi-day, recurring or ongoing), <code>endDate</code>, <code>startTime</code> and <code>endTime</code> (24-hour Wellington time), and <code>daysOfOperation</code> (e.g. ["mon", "thu"]). Use <code>openingHours</code> for weekday overrides (e.g. {"thu": {"closes": "21:00"}}) or <code>occurrences</code> for specific dates and sessions.</p>
         <div class="form-row">
           <label class="form-label" for="jsonInput">JSON</label>
@@ -193,11 +194,11 @@
           <select class="form-select" id="fRegion" required>
             <option value="">Select…</option>
             <option value="wellington">Wellington City</option>
-            <option value="lower-hutt">Lower Hutt</option>
-            <option value="upper-hutt">Upper Hutt</option>
-            <option value="kapiti">Kāpiti Coast</option>
-            <option value="porirua">Porirua</option>
-            <option value="wairarapa">Wairarapa</option>
+      <option value="lower-hutt">Lower Hutt</option>
+      <option value="upper-hutt">Upper Hutt</option>
+      <option value="kapiti">Kāpiti Coast</option>
+      <option value="porirua">Porirua</option>
+      <option value="wairarapa">Wairarapa</option>
           </select>
         </div>
 
@@ -385,6 +386,8 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
+  <script type="application/json" id="editionConfig">{"name": "Wellington", "areas": {"wellington": "Wellington City", "lower-hutt": "Lower Hutt", "upper-hutt": "Upper Hutt", "kapiti": "Kāpiti Coast", "porirua": "Porirua", "wairarapa": "Wairarapa"}, "groups": {"hutt": ["upper-hutt", "lower-hutt"]}, "centres": [["wellington", -41.29, 174.78], ["lower-hutt", -41.21, 174.91], ["upper-hutt", -41.12, 175.07], ["porirua", -41.13, 174.84], ["kapiti", -40.91, 175.01], ["wairarapa", -41.08, 175.46], ["wairarapa", -40.95, 175.66]], "email": "whatsonwelly@gmail.com", "id": "wellington", "base": "/", "preview": false, "localGuides": {"hutt-valley": "hutt", "kapiti": "kapiti"}}</script>
+<script src="../js/edition.js"></script>
   <script src="../js/event-dates.js"></script>
   <script src="../js/event-catalogue.js"></script>
   <script src="../js/events-data.js"></script>

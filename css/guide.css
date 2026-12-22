@@ -224,3 +224,7 @@ footer {margin-top:24px}
 .santa-guide a {color:var(--accent); display:inline-block; min-height:28px; text-underline-offset:3px}
 .santa-guide a:focus-visible,.section-nav .instagram-link:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
 .santa-guide li p {margin:2px 0; color:var(--sub)}
+
+.edition-links {display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-size:.9rem}
+.edition-links a {color:inherit; padding:10px 0}
+.edition-links a[aria-current] {color:var(--accent); font-weight:700}

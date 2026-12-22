@@ -65,10 +65,10 @@ const MONTHS_FULL  = ['January','February','March','April','May','June','July','
 
 const SANTA_LAST_DAY = "2026-12-25";
 const SECTION_TITLES = {
-    santa:   "Where to see Santa - What's On Wellington",
-    events:  "Wellington Events - What's On Wellington",
-    about:   "About - What's On Wellington",
-    event:   "Event details - What's On Wellington",
+    santa:   `Where to see Santa - What's On ${EDITION.name}`,
+    events:  `${EDITION.name} Events - What's On ${EDITION.name}`,
+    about:   `About - What's On ${EDITION.name}`,
+    event:   `Event details - What's On ${EDITION.name}`,
   };
 
   // Filter values: 'all', a category, or 'rainy' (anything marked indoor)
@@ -118,7 +118,7 @@ const SECTION_TITLES = {
   function safeUrl(url) {
     if (!url) return '';
     try {
-      const u = new URL(url, location.href);
+      const u = new URL(url, document.baseURI);
       return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
     } catch (e) { return ''; }
   }
@@ -525,7 +525,7 @@ const SECTION_TITLES = {
 
   function eventMatchesFilters(ev, ignoreBudget = false) {
     if (insideOnly && !ev.indoor || youngOnly && !forYoung(ev)) return false;
-    if (currentRegion === 'hutt' ? !['upper-hutt','lower-hutt'].includes(ev.region) : currentRegion !== 'all' && ev.region !== currentRegion) return false;
+    if (!matchesArea(currentRegion, ev.region)) return false;
     if (!ignoreBudget && maxPriceLevel < MAX_PRICE_LEVEL) {
       if (uncertain(ev)) return false;
       const tierIndex = PRICE_TIERS.indexOf(eventPrice(ev, curatedEvents).tier);
@@ -542,21 +542,14 @@ const SECTION_TITLES = {
   //  the admin email check in admin/admin.js is client-side only, so the
   //  rules are what actually stop strangers writing events.
   // ═══════════════════════════════════════════════════════
-  const firebaseConfig = {
-    apiKey:            "AIzaSyCql0Pc_sSFcQSo8NDTWO29lLcXqFKFFgg",
-    authDomain:        "whatsonwellington-4b7a7.firebaseapp.com",
-    projectId:         "whatsonwellington-4b7a7",
-    storageBucket:     "whatsonwellington-4b7a7.firebasestorage.app",
-    messagingSenderId: "51704787462",
-    appId:             "1:51704787462:web:b2cedc8d4c46602b814987"
-  };
+
 
   // ── Initialise Firebase (silently skipped if not configured) ──
   let firebaseReady = false;
   let db = null;
   try {
-    if (!firebaseConfig.apiKey.startsWith('YOUR_')) {
-      firebase.initializeApp(firebaseConfig);
+    if (!FIREBASE_CONFIG.apiKey.startsWith('YOUR_')) {
+      firebase.initializeApp(FIREBASE_CONFIG);
       db   = firebase.firestore();
       firebaseReady = true;
       loadFirestoreEvents();
@@ -588,7 +581,7 @@ const SECTION_TITLES = {
   }
 
   function eventHref(id) {
-    return `/?e=${encodeURIComponent(id)}`;
+    return `${EDITION.base}?e=${encodeURIComponent(id)}`;
   }
 
   function canonicalEventUrl(id) {
@@ -618,7 +611,7 @@ const SECTION_TITLES = {
   // Elsewhere: copy the link.
   async function shareEvent(card) {
     const url = eventLink(card);
-    const title = card.querySelector('.card-title, .row-title')?.textContent.trim() || "What's On Wellington";
+    const title = card.querySelector('.card-title, .row-title')?.textContent.trim() || `What's On ${EDITION.name}`;
     const firstMeta = card.querySelector('.meta-row');
     let when = (firstMeta?.querySelector('.meta-text') || firstMeta)?.textContent.replace(/^[🕐📅]/u, '').trim() || '';
     // Times like "5:00 pm" need the date in front to make sense in a message
@@ -663,7 +656,7 @@ const SECTION_TITLES = {
 
     const schedule = scheduleFor(event);
     const past = eventIsPast(schedule, now);
-    document.title = `${event.title}${past ? ' (Past event)' : ''} - What's On Wellington`;
+    document.title = `${event.title}${past ? ' (Past event)' : ''} - What's On ${EDITION.name}`;
     const nextDate = past ? '' : nextEventDate(schedule, currentToday, '9999-12-31', now);
     const picked = Boolean(nextDate && weeklyPickIds(eventWeekStart(nextDate)).has(eventSlug(event)));
     detail.innerHTML = (past ? '<p class="event-detail-status" role="status">Past event · This event has ended.</p>' : '') +
@@ -1068,8 +1061,8 @@ const SECTION_TITLES = {
 
   function loadFirestoreEvents() {
     if (!firebaseReady) return;
-    db.collection('events').where('active', '==', true).onSnapshot(snapshot => {
-      const liveEvents = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }));
+    editionCollection(db, 'events').where('active', '==', true).onSnapshot(snapshot => {
+      const liveEvents = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id })).filter(belongsToEdition);
       calendarEvents = eventCatalogue(staticEvents, liveEvents).published.map(publicEventCopy);
       liveEventsLoaded = true;
       if (calendarReady) renderEventView();
@@ -1082,7 +1075,7 @@ const SECTION_TITLES = {
 
   function loadAboutContent() {
     if (!firebaseReady) return;
-    db.collection('siteConfig').doc('about').onSnapshot(doc => {
+    editionCollection(db, 'siteConfig').doc('about').onSnapshot(doc => {
       const d = doc.data() || {};
       const picks = readWeeklyPicks(d.weeklyPicks);
       const changed = JSON.stringify(picks) !== JSON.stringify(savedWeeklyPicks);
@@ -1265,7 +1258,7 @@ const SECTION_TITLES = {
       const heroWeather = document.getElementById('heroWeather');
       if (!heroWeather) return;
 
-      const CACHE_KEY = 'wow_weather_v2';   // v2: drops forecasts cached with the UTC date bug
+      const CACHE_KEY = 'wow_weather_v2_' + EDITION.id;   // v2: drops forecasts cached with the UTC date bug
       const CACHE_TTL = 3 * 60 * 60 * 1000;
 
       function wmoEmoji(code) {
@@ -1318,7 +1311,7 @@ const SECTION_TITLES = {
             }
           }
         } catch (e) {}
-        const url = 'https://api.open-meteo.com/v1/forecast?latitude=-41.2865&longitude=174.7762&daily=weathercode,temperature_2m_max,precipitation_probability_max&start_date=' + satKey + '&end_date=' + sunKey + '&timezone=Pacific%2FAuckland';
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + EDITION.centres[0][1] + '&longitude=' + EDITION.centres[0][2] + '&daily=weathercode,temperature_2m_max,precipitation_probability_max&start_date=' + satKey + '&end_date=' + sunKey + '&timezone=Pacific%2FAuckland';
 
         try {
           const res = await fetch(url);

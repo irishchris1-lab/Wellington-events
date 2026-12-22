@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      # validate.js uses only the Node standard library, so there is
+      # Checks use the Node and Python standard libraries, so there is
       # nothing to install — sharp is needed to *make* images, not to check them.
       - name: Run pre-deploy checks
         run: node scripts/validate.js
@@ -37,10 +37,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Compile live editions
+        run: python3 scripts/build-guides.py --release "$RUNNER_TEMP/editions"
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .          # static site, served straight from the repo root
+          path: ${{ runner.temp }}/editions/whatsonwellington.co.nz
 
   deploy:
     needs: upload

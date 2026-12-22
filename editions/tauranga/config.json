@@ -1,0 +1,9 @@
+{
+  "name":"Tauranga", "label":"Tauranga / Bay of Plenty", "base":"/tauranga/",
+  "origin":null, "status":"preview",
+  "email":null, "instagram":null, "analytics":null, "venue":"The Strand",
+  "areas":{"tauranga":"Tauranga","mount-maunganui":"Mount Maunganui","papamoa":"Pāpāmoa","bethlehem":"Bethlehem","greerton":"Greerton","ohauiti":"Ohauiti","welcome-bay":"Welcome Bay"},
+  "groups":{},
+  "centres":[["tauranga",-37.686,176.168],["mount-maunganui",-37.638,176.183],["papamoa",-37.699,176.282],["bethlehem",-37.696,176.111],["greerton",-37.729,176.132],["ohauiti",-37.74,176.165],["welcome-bay",-37.721,176.194]],
+  "localGuides":{"mount-maunganui":["mount-maunganui","Mount Maunganui","Explore family activities at the Mount."],"papamoa":["papamoa","Pāpāmoa","Explore activities and events in Pāpāmoa."]}
+}
