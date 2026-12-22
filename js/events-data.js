@@ -36,7 +36,12 @@ const STATIC_EVENTS = [
     "url": "https://www.museumswellington.org.nz/cable-car-museum-sh/",
     "family": "Family",
     "indoor": true,
-    "pick": false
+    "pick": false,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Original_Kelburn_Cable_Car.jpg/1280px-Original_Kelburn_Cable_Car.jpg",
+    "imgAlt": "Historic Kelburn cable car on display at the Cable Car Museum.",
+    "imgCredit": "Museum exhibit photo: Karora / Wikimedia Commons (public domain)",
+    "imgSource": "https://commons.wikimedia.org/wiki/File:Original_Kelburn_Cable_Car.jpg",
+    "imgLicense": "Public domain"
   },
   {
     "title": "Ray White Karori Wellington Open Finals Day",
@@ -132,7 +137,13 @@ const STATIC_EVENTS = [
     "url": "https://www.museumswellington.org.nz/wellington-museum-sh/",
     "family": "Family",
     "indoor": true,
-    "pick": false
+    "pick": false,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Himalayan_tahr_-_Wellington_Museum_-_Wellington%2C_NZ_-_DSC00071.jpg/1280px-Himalayan_tahr_-_Wellington_Museum_-_Wellington%2C_NZ_-_DSC00071.jpg",
+    "imgAlt": "Himalayan tahr display in Wellington Museum.",
+    "imgCredit": "Museum exhibit photo: Daderot / Wikimedia Commons (CC0)",
+    "imgSource": "https://commons.wikimedia.org/wiki/File:Himalayan_tahr_-_Wellington_Museum_-_Wellington,_NZ_-_DSC00071.jpg",
+    "imgLicense": "CC0 1.0",
+    "imgLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   // ── 28 Feb – 1 Mar 2026 ──────────────────────────────────────────────────
   {
