@@ -339,21 +339,15 @@ const SECTION_TITLES = {
     const now = Date.now();
     const previousToday = currentToday;
     currentToday = aucklandToday(now);
-    const santaNav = byID('santaNav');
-    if (santaNav) {
-      santaNav.hidden = currentToday > SANTA_LAST_DAY;
-      if (santaNav.hidden && currentSection === 'santa') { showSection('events'); return; }
-      if (currentSection === 'santa') santaNav.setAttribute('aria-current', 'page');
-      else santaNav.removeAttribute('aria-current');
-      if (currentSection === 'santa') {
-        document.querySelectorAll('[data-santa-through]').forEach(link => {
-          link.hidden = link.dataset.santaThrough < currentToday;
-        });
-        document.querySelectorAll('[data-santa-group]').forEach(group => {
-          group.hidden = !group.querySelector('[data-santa-through]:not([hidden])');
-        });
-        byID('santaNoResults').hidden = !!document.querySelector('[data-santa-group]:not([hidden])');
-      }
+    if (currentSection === 'santa') {
+      if (currentToday > SANTA_LAST_DAY) { showSection('events'); return; }
+      document.querySelectorAll('[data-santa-through]').forEach(link => {
+        link.hidden = link.dataset.santaThrough < currentToday;
+      });
+      document.querySelectorAll('[data-santa-group]').forEach(group => {
+        group.hidden = !group.querySelector('[data-santa-through]:not([hidden])');
+      });
+      byID('santaNoResults').hidden = !!document.querySelector('[data-santa-group]:not([hidden])');
     }
     if (datePreset === 'custom' && customRange.start < currentToday) {
       if (customRange.end < currentToday) {
