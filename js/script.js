@@ -982,7 +982,7 @@ const SECTION_TITLES = {
       const title = escHtml(event.title);
       const image = cardImgHTML(event.img, event.imgAlt || '', false, eventUsesFittedArtwork(event));
       const panelId = `pick-details-${escHtml(id)}`;
-      cards.push(`<a class="highlight-card${image ? '' : ' highlight-card-text'}" href="${eventHref(id)}" title="${title}" data-event-toggle aria-expanded="false" aria-controls="${panelId}">
+      cards.push(`<a class="highlight-card${image ? '' : ' highlight-card-text'}" data-event-id="${escHtml(id)}" data-date="${date}" href="${eventHref(id)}" title="${title}" data-event-toggle aria-expanded="false" aria-controls="${panelId}">
         ${image}
         <div class="highlight-card-body">
           <div class="highlight-card-title">${title}</div>

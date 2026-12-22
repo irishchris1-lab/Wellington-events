@@ -52,6 +52,138 @@ function toggleShowPast(btn) {
   applyFilters();
 }
 
+// Keep the guide's layout, filters, theme and live listeners in their own document.
+// Only the signed-in parent supplies controls and performs writes.
+const siteEditor = document.getElementById('siteEditor');
+const management = document.getElementById('management');
+const viewToggle = document.getElementById('viewToggle');
+let editorObserver;
+let editorDocument;
+
+function showManagement(open) {
+  management.hidden = !open;
+  siteEditor.hidden = open;
+  viewToggle.textContent = open ? 'Back to site' : 'Manage events';
+  viewToggle.setAttribute('aria-expanded', String(open));
+  if (open) applyFilters();
+  else refreshSiteActions();
+}
+viewToggle.addEventListener('click', () => showManagement(management.hidden));
+
+function closeSiteEditor() {
+  editorObserver?.disconnect();
+  editorDocument = null;
+  siteEditor.onload = null;
+  siteEditor.removeAttribute('src');
+}
+
+function openSiteEditor() {
+  showManagement(false);
+  siteEditor.onload = () => {
+    editorObserver?.disconnect();
+    editorDocument = siteEditor.contentDocument;
+    const doc = editorDocument;
+    const track = doc?.getElementById('highlightsTrack');
+    if (!track) {
+      showManagement(true);
+      showToast('The guide could not load. You can still manage events here.');
+      return;
+    }
+    const style = doc.createElement('style');
+    style.textContent = `
+      .guide-row {display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:16px}
+      .guide-row .event-panel {grid-column:1/-1;grid-row:2}
+      .guide-row .editor-actions {grid-column:2;grid-row:1}
+      @media(max-width:850px) {
+        .guide-row {display:block}
+        .guide-row .editor-actions {justify-content:flex-end;margin:0 0 10px}
+      }
+      .editor-actions {display:flex; align-items:center; gap:6px; position:relative; z-index:3}
+      #editorFeatured {margin-top:8px; justify-content:flex-end}
+      .editor-actions button {font:600 .86rem system-ui,sans-serif; color:var(--ink);
+        background:var(--paper); border:1px solid var(--line); min-width:44px;
+        min-height:44px; padding:0 10px; cursor:pointer}
+      .editor-actions .pick-star {font-size:1.35rem}
+      .editor-actions button[aria-pressed=true], .editor-actions button:hover {
+        color:var(--paper);background:var(--accent)}
+      .editor-actions button:disabled {opacity:.5}
+    `;
+    doc.head.append(style);
+    const featured = doc.createElement('div');
+    featured.id = 'editorFeatured';
+    featured.className = 'editor-actions';
+    track.after(featured);
+    doc.addEventListener('click', handleAdminAction);
+    doc.querySelectorAll('a[href^="http"]').forEach(link => {
+      if (link.origin !== location.origin) {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+    });
+    // Only watch the guide's result containers, never the injected controls.
+    editorObserver = new MutationObserver(changes => refreshSiteActions(changes.every(change => change.target.id === 'pickPosition')));
+    for (const id of ['calendarResults', 'onNowResults', 'highlightsTrack', 'pickPosition', 'event-detail-content']) {
+      const section = doc.getElementById(id);
+      if (section) editorObserver.observe(section, {childList:true});
+    }
+    refreshSiteActions();
+  };
+  siteEditor.src = '../';
+}
+
+function refreshSiteActions(featuredOnly = false) {
+  const doc = editorDocument;
+  if (!doc || siteEditor.hidden || !doc.getElementById('editorFeatured')) return;
+  const records = new Map(publishedEvents.map(ev => [eventSlug(ev), ev]));
+  const weeks = new Map();
+  const now = Date.now();
+  function controls(row, card) {
+    const ev = records.get(card?.dataset.eventId);
+    if (!ev || eventsState !== 'ready') {
+      row.replaceChildren();
+      return;
+    }
+    const id = eventSlug(ev);
+    const date = card.dataset.date;
+    const week = isCalendarDate(date) ? eventWeekStart(date) : '';
+    let star = '';
+    if (week && eventDateInWeek(adminSchedule(ev), week, now)) {
+      if (!weeks.has(week)) weeks.set(week, adminWeekPicks(week, savedWeeklyPicks, now));
+      const picked = weeks.get(week).includes(id);
+      star = pickButton(id, ev.title, picked, canEditPicks(week, now), 'guide');
+    }
+    const html = star + `<button type="button" data-admin-action="edit" data-record-id="${esc(ev.id)}" aria-label="Edit ${esc(ev.title)}">Edit</button>`;
+    if (row._markup === html && row.dataset.week === week && row.childElementCount) return;
+    const focus = row.contains(doc.activeElement) && doc.activeElement.dataset.adminAction;
+    row.innerHTML = html;
+    row._markup = html;
+    row.dataset.week = week;
+    if (star) {
+      const button = row.firstElementChild;
+      button.dataset.week = week;
+      const label = (button.getAttribute('aria-pressed') === 'true' ? 'Remove from' : 'Add to') +
+        ' Weekend Picks for week of ' + adminWeekLabel.format(calendarDay(week));
+      button.title = label;
+      button.setAttribute('aria-label', label + ' · ' + ev.title);
+    }
+    if (focus) row.querySelector('[data-admin-action="' + focus + '"]')?.focus({preventScroll:true});
+  }
+  for (const card of featuredOnly ? [] : doc.querySelectorAll('article[data-event-id]')) {
+    const footer = card.matches('.guide-row') ? card : card.querySelector('.card-footer');
+    if (!footer) continue;
+    let row = footer.querySelector('.editor-actions');
+    if (!row) {
+      row = doc.createElement('div');
+      row.className = 'editor-actions';
+      footer.append(row);
+    }
+    controls(row, card);
+  }
+  const track = doc.getElementById('highlightsTrack');
+  const index = Math.round(track.scrollLeft / (track.clientWidth || 1));
+  controls(doc.getElementById('editorFeatured'), track.children[index]);
+}
+
 // ── Auth ──────────────────────────────────────────────────────────────────────
 auth.onAuthStateChanged(user => {
   if (user && ADMIN_EMAILS.includes(user.email)) {
@@ -79,6 +211,7 @@ function signOut() {
 
 function showLogin() {
   dashboardSession++;
+  closeSiteEditor();
   unsubscribeSnap?.();
   unsubscribePicks?.();
   unsubscribeSnap = unsubscribePicks = null;
@@ -99,6 +232,7 @@ function showDashboard(user) {
   document.getElementById('dashboard').classList.remove('hidden');
   document.getElementById('adminEmail').textContent = user.email;
   selectedWeek = eventWeekStart(aucklandToday());
+  openSiteEditor();
   applyFilters();
   subscribeToWeeklyPicks();
   db.collection('settings').doc('hiddenStatics').get().then(doc => {
@@ -220,6 +354,8 @@ function canEditPicks(week, now) {
 }
 
 function applyFilters() {
+  refreshSiteActions();
+  if (management.hidden) return;
   const focus = document.activeElement?.dataset;
   syncWeekControls();
   const now = Date.now();
@@ -345,8 +481,7 @@ function renderAdminCard(ev, date, past, picks, now) {
   </article>`;
 }
 
-async function toggleWeeklyPick(id) {
-  const week = selectedWeek;
+async function toggleWeeklyPick(id, week = selectedWeek) {
   const now = Date.now();
   if (savingPick || !canEditPicks(week, now)) return;
   const current = adminWeekPicks(week, savedWeeklyPicks, now);
@@ -358,6 +493,14 @@ async function toggleWeeklyPick(id) {
     return;
   }
 
+  if (add && !publicEventCopy(event).img) {
+    showToast('Add an image before featuring this event in Weekend Picks.');
+    return;
+  }
+  if (add && (event.cancelled || event.soldOut || /cancelled|canceled|sold out|postponed/i.test([event.status, event.title].join(' ')))) {
+    showToast('This event is unavailable for Weekend Picks.');
+    return;
+  }
   savingPick = true;
   const session = dashboardSession;
   applyFilters();
@@ -382,23 +525,24 @@ async function toggleWeeklyPick(id) {
   }
 }
 
-document.getElementById('dashboard').addEventListener('click', event => {
+document.getElementById('dashboard').addEventListener('click', handleAdminAction);
+function handleAdminAction(event) {
   const button = event.target.closest('button[data-admin-action]');
   if (!button || button.getAttribute('aria-disabled') === 'true') return;
   const { adminAction, eventId, recordId } = button.dataset;
   if (adminAction === 'pick') {
-    toggleWeeklyPick(eventId);
+    toggleWeeklyPick(eventId, button.dataset.week || selectedWeek);
     return;
   }
   const record = allEvents.find(ev => ev.id === recordId);
   if (!record) return;
   if (adminAction === 'edit') {
-    if (record._static) editStaticEvent(record._staticId, button);
+    if (record._static) editStaticEvent(record._staticId, button, button.ownerDocument === editorDocument);
     else openModal(record.id);
   } else if (adminAction === 'delete') {
     openDeleteModal(record._static ? null : record.id, record.title, record._static ? record._staticId : null);
   }
-});
+}
 
 // ── Modal (add / edit) ─────────────────────────────────────────────────────────
 function syncScheduleForm() {
@@ -1031,7 +1175,7 @@ async function bulkImportDraftEvents() {
   }
 }
 
-async function editStaticEvent(staticId, btn) {
+async function editStaticEvent(staticId, btn, fromGuide = false) {
   if (typeof STATIC_EVENTS === 'undefined') return;
   const ev = STATIC_EVENTS[staticId];
   if (!ev) return;
@@ -1051,6 +1195,7 @@ async function editStaticEvent(staticId, btn) {
       docId = existing.id;
     } else {
       const ref = await db.collection('events').add({
+        ...ev,
         title:       ev.title,
         description: ev.description || '',
         type:        ev.type        || 'other',
@@ -1078,6 +1223,8 @@ async function editStaticEvent(staticId, btn) {
     btn.disabled = false;
     btn.textContent = 'Edit';
     openModal(docId);
+    // A new copy of a published listing should stay live when the editor saves.
+    if (fromGuide && !existing) document.getElementById('fActive').checked = true;
   } catch (err) {
     btn.disabled = false;
     btn.textContent = 'Edit';

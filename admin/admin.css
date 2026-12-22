@@ -1,16 +1,16 @@
 /* ── Design tokens (match main site) ── */
 :root {
-  --teal:    #0B5563;
-  --teal-dk: #083e4a;
-  --cream:   #F7F2EB;
-  --sand:    #EAE3D8;
+  --teal:    #8c3828;
+  --teal-dk: #68291d;
+  --cream:   #f8f6ef;
+  --sand:    #efece2;
   --rust:    #C1440E;
-  --text:    #1a1a1a;
+  --text:    #26261f;
   --muted:   #666;
   --border:  #d4cdc4;
   --radius:  10px;
   --shadow:  0 2px 12px rgba(0,0,0,.10);
-  --font: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font: system-ui, -apple-system, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,18 +30,18 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #6E1016, #A3171F 50%, #C8262C);
+  background: var(--cream);
   padding: 1rem;
 }
 
 .login-card {
   background: #fff;
-  border-radius: 16px;
   padding: 2.5rem 2rem;
   max-width: 360px;
   width: 100%;
   text-align: center;
-  box-shadow: 0 8px 40px rgba(0,0,0,.20);
+  border: 1px solid #bdbbb0;
+  border-radius: 0;
 }
 
 .login-logo {
@@ -52,7 +52,8 @@ body {
 }
 
 .login-title {
-  font-size: clamp(1.7rem, 6vw, 2rem);
+  font: 400 2.25rem/1.05 Georgia, serif;
+  letter-spacing: -.05em;
   color: var(--teal);
   margin-bottom: .2rem;
 }
@@ -105,7 +106,7 @@ body {
 }
 .signout-btn:hover { background: rgba(255,255,255,.24); }
 
-.admin-week-bar { background: #0A4750; }
+.admin-week-bar { background: #26261f; }
 .admin-week-inner {
   max-width: 1080px; margin: 0 auto; padding: 0 28px;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 12px;
@@ -439,7 +440,7 @@ fieldset.form-row { min-width: 0; border: 0; }
   bottom: 1.5rem;
   left: 50%;
   transform: translateX(-50%) translateY(6px);
-  background: #1a1a1a;
+  background: #26261f;
   color: #fff;
   padding: .65rem 1.4rem;
   border-radius: 24px;
@@ -620,4 +621,29 @@ fieldset.form-row { min-width: 0; border: 0; }
   .admin-event-card.card .card-title { font-size: 15px; }
   .admin-event-card.card .card-footer { padding: 4px 8px; }
   .admin-event-card .pick-star { top: 6px; right: 5px; }
+}
+
+/* The public guide owns the full viewport below the admin controls. */
+.dashboard { display:flex; flex-direction:column; height:100vh; height:100dvh; }
+.editor-bar {
+  background:#26261f; color:#f8f6ef; display:flex; gap:6px; align-items:center;
+  padding:6px max(8px, (100% - 1120px)/2); font: .86rem system-ui,sans-serif;
+}
+.editor-bar button,.editor-bar a {
+  color:inherit; font:inherit; background:none; padding:0 10px; min-height:42px;
+  display:flex; align-items:center; border:1px solid #77766a; text-decoration:none; cursor:pointer;
+}
+.editor-bar button:hover,.editor-bar a:hover,.editor-bar button[aria-expanded=true] {
+  color:#26261f; background:#f8f6ef;
+}
+.editor-bar strong {margin-right:8px}
+.editor-bar .admin-email {margin-left:auto}
+#siteEditor {flex:1; width:100%; border:0; min-height:0}
+#management {overflow:auto;flex:1}
+#management[hidden],#siteEditor[hidden] {display:none}
+@media(max-width:790px) {
+  .editor-bar .admin-email,.editor-bar a {display:none}
+  .editor-bar {font-size:.8rem;flex-wrap:wrap;justify-content:space-between}
+  .editor-bar button {padding:0 6px}
+  .editor-bar strong {display:none}
 }

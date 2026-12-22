@@ -30,23 +30,16 @@
   <!-- ── DASHBOARD ── -->
   <div id="dashboard" class="dashboard hidden">
 
-    <!-- Header -->
-    <header class="header festive">
-      <div class="festive-snow" aria-hidden="true"></div>
-      <div class="festive-lights" aria-hidden="true"></div>
-      <div class="header-inner">
-        <div class="admin-header-row">
-          <span class="admin-title">Event admin</span>
-          <div class="admin-header-right">
-            <span id="adminEmail" class="admin-email"></span>
-            <a class="signout-btn" href="../">View site</a>
-            <button type="button" class="signout-btn" onclick="signOut()">Sign out</button>
-          </div>
-        </div>
-        <h1>What's on <em>Wellington</em><span class="festive-star" aria-hidden="true">✦</span></h1>
-      </div>
+    <header class="editor-bar">
+      <strong>Admin</strong>
+      <button type="button" id="viewToggle" aria-controls="management" aria-expanded="false">Manage events</button>
+      <button type="button" onclick="openModal()">+ Add event</button>
+      <span id="adminEmail" class="admin-email"></span>
+      <a href="../" target="_blank" rel="noopener">View site ↗</a>
+      <button type="button" onclick="signOut()">Sign out</button>
     </header>
-
+    <iframe id="siteEditor" name="welly-editor" title="What's On Wellington event editor"></iframe>
+    <div id="management" hidden>
     <nav class="admin-week-bar" aria-label="Event week">
       <div class="admin-week-inner">
         <div class="admin-week-tabs">
@@ -153,6 +146,7 @@
     </div>
 
     </main>
+    </div><!-- /management -->
   </div><!-- /dashboard -->
 
   <!-- ── ADD / EDIT MODAL ── -->
