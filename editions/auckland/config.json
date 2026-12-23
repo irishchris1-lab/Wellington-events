@@ -1,0 +1,82 @@
+{
+  "name": "Auckland",
+  "label": "Tāmaki Makaurau / Auckland",
+  "base": "/auckland/",
+  "origin": null,
+  "status": "preview",
+  "email": null,
+  "instagram": null,
+  "analytics": null,
+  "venue": "Aotea Square",
+  "areas": {
+    "central": "Central Auckland",
+    "north-shore": "North Shore",
+    "west": "West Auckland",
+    "east": "East Auckland",
+    "south": "South Auckland",
+    "hibiscus-coast": "Hibiscus Coast",
+    "rodney": "Rodney",
+    "franklin": "Franklin",
+    "islands": "Hauraki Gulf Islands"
+  },
+  "groups": {},
+  "centres": [
+    [
+      "central",
+      -36.85,
+      174.76
+    ],
+    [
+      "north-shore",
+      -36.79,
+      174.77
+    ],
+    [
+      "west",
+      -36.88,
+      174.63
+    ],
+    [
+      "east",
+      -36.91,
+      174.92
+    ],
+    [
+      "south",
+      -36.99,
+      174.88
+    ],
+    [
+      "hibiscus-coast",
+      -36.59,
+      174.69
+    ],
+    [
+      "rodney",
+      -36.4,
+      174.66
+    ],
+    [
+      "franklin",
+      -37.2,
+      174.9
+    ],
+    [
+      "islands",
+      -36.78,
+      175.01
+    ]
+  ],
+  "localGuides": {
+    "north-shore": [
+      "north-shore",
+      "North Shore",
+      "Find family activities around Devonport, Takapuna and Albany."
+    ],
+    "central": [
+      "central",
+      "Central Auckland",
+      "Explore the waterfront, city centre and inner suburbs with the kids."
+    ]
+  }
+}

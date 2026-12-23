@@ -1,0 +1,76 @@
+{
+  "name": "Christchurch",
+  "label": "Ōtautahi / Christchurch",
+  "base": "/christchurch/",
+  "origin": null,
+  "status": "preview",
+  "email": null,
+  "instagram": null,
+  "analytics": null,
+  "venue": "Hagley Park",
+  "areas": {
+    "central": "Central Christchurch",
+    "north": "North Christchurch",
+    "east": "East Christchurch",
+    "west": "West Christchurch",
+    "south": "South Christchurch",
+    "sumner": "Sumner and Redcliffs",
+    "lyttelton": "Lyttelton",
+    "banks-peninsula": "Banks Peninsula"
+  },
+  "groups": {},
+  "centres": [
+    [
+      "central",
+      -43.53,
+      172.64
+    ],
+    [
+      "north",
+      -43.48,
+      172.62
+    ],
+    [
+      "east",
+      -43.51,
+      172.72
+    ],
+    [
+      "west",
+      -43.53,
+      172.56
+    ],
+    [
+      "south",
+      -43.57,
+      172.63
+    ],
+    [
+      "sumner",
+      -43.57,
+      172.76
+    ],
+    [
+      "lyttelton",
+      -43.6,
+      172.72
+    ],
+    [
+      "banks-peninsula",
+      -43.8,
+      172.97
+    ]
+  ],
+  "localGuides": {
+    "central": [
+      "central",
+      "Central Christchurch",
+      "Find family outings around Hagley Park, the Arts Centre and the central city."
+    ],
+    "lyttelton": [
+      "lyttelton",
+      "Lyttelton",
+      "Explore family events around the harbour and Lyttelton town centre."
+    ]
+  }
+}

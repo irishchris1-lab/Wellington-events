@@ -10,7 +10,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(),'edition-check-'));
 const store = new Map();
 const read = file => fs.readFileSync(file,'utf8');
 function editor(key) {
-  const base = key === 'wellington' ? '/' : '/tauranga/';
+  const base = key === 'wellington' ? '/' : '/'+key+'/';
   const file = name => read(path.join(tmp,base,name));
   const home = file('index.html');
   const admin = file('admin/index.html');
@@ -71,9 +71,13 @@ async function check() {
     assert(read(path.join(root,file))===read(path.join(target,file)), 'Rebuild '+file+' using python3 scripts/build-guides.py');
   }
   const wellington=editor('wellington');
-  const tauranga=editor('tauranga');
+  const previews = ['tauranga','auckland','christchurch'].map(key => {
+    assert(!live.includes('/'+key+'/'));
+    assert(!fs.existsSync(path.join(target,key)));
+    return editor(key);
+  });
   await new Promise(resolve=>setImmediate(resolve));
-  for (const run of [wellington,tauranga]) {
+  for (const run of [wellington,...previews]) {
     await run(`
       assert.equal(eventsState,'ready');
       const monday=addCalendarDays(eventWeekStart(aucklandToday()),7);
@@ -83,12 +87,13 @@ async function check() {
       assert.equal(publishedEvents.find(e=>e.publicId==='same').title,EDITION.name);
       assert(matchesArea(DEFAULT_AREA,record.region));
       assert(!belongsToEdition({...record,edition:'unknown'}));
-      assert.equal(EDITION_PREFIX,EDITION.id==='tauranga'?'editions/tauranga/':'');
+      assert.equal(EDITION_PREFIX,EDITION.id==='wellington'?'':'editions/'+EDITION.id+'/');
     `);
   }
-  await tauranga(`
+  for (const preview of previews) await preview(`
     const monday=addCalendarDays(eventWeekStart(aucklandToday()),7);
     assert.equal(publishedEvents.length,1);
+    assert.equal(publishedEvents[0].title,EDITION.name);
     await toggleWeeklyPick('same',monday);
     assert.equal(savedWeeklyPicks[monday][0],'same');
     openModal('fixture');
