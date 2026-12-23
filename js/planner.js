@@ -229,6 +229,37 @@ function planningNotes(ev) {
     form.scrollIntoView({block:'start'});
     form.querySelector('input').focus({preventScroll:true});
   }
+  let installedHere = false;
+  window.addEventListener('appinstalled', () => {
+    installedHere = true;
+    drawer.querySelector('[data-menu-install]')?.remove();
+  });
+  function installOption() {
+    if (installedHere || navigator.standalone || matchMedia('(display-mode: standalone)').matches) return;
+    // Separate city domains use the national app to keep saved outings on one origin.
+    if (!document.querySelector('link[rel="manifest"]')) {
+      row('Install web app', national + 'app/' + edition.id + '/?install=1', '↗');
+      return;
+    }
+    const local = !!document.getElementById('installGuide');
+    const button = row('Install web app', () => {
+      drawer.close();
+      if (!local) return; // install.js handles the same click on the national site.
+      if (typeof deferredInstallPrompt !== 'undefined' && deferredInstallPrompt) {
+        triggerInstall();
+      } else if (isIOS() || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+        showIOSModal();
+      } else {
+        panel('Install web app', /Android/i.test(navigator.userAgent)
+          ? 'In Chrome, open the ⋮ menu and choose Add to Home screen, then Install.'
+          : 'In Chrome or Edge, use the install icon in the address bar or the browser menu. In Safari on Mac, choose File → Add to Dock.');
+        drawer.showModal();
+        toggle.setAttribute('aria-expanded','true');
+      }
+    }, '↓');
+    button.dataset.menuInstall = '';
+    if (!local) button.dataset.install = '';
+  }
   function menu(previous) {
     heading.textContent = 'Menu';
     items.replaceChildren();
@@ -242,6 +273,7 @@ function planningNotes(ev) {
     });
     row('Suggest an event', form ? showForm : edition.id ? guide(edition.id) + '#suggest' : () => locations(true));
     row('Switch location', () => locations(false));
+    installOption();
     if (app || form) row('What’s On NZ',national,'↗');
     if (previous) Array.from(items.children).find(el => el.firstChild.textContent === previous)?.focus();
   }
@@ -251,7 +283,7 @@ function planningNotes(ev) {
     toggle.setAttribute('aria-expanded','true');
   };
   drawer.querySelector('.dismiss').onclick = () => drawer.close();
-  drawer.onclose = () => toggle.setAttribute('aria-expanded','false');
+  drawer.onclose = () => toggle.setAttribute('aria-expanded',String(drawer.open));
   drawer.onclick = e => {
     if (e.target === drawer && e.clientX >= drawer.getBoundingClientRect().right) drawer.close();
   };

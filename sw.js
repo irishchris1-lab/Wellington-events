@@ -1,4 +1,4 @@
-const CACHE = 'wow-wellington-v23';   // Edition-specific shell
+const CACHE = 'wow-wellington-v24';   // Edition-specific shell
 const SHELL = [
   '/', '/css/style.css', '/css/guide.css', '/js/edition.js', '/js/event-dates.js', '/js/event-catalogue.js', '/js/events-data.js', '/js/planner.js', '/js/script.js',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'
