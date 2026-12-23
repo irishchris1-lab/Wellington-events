@@ -134,3 +134,126 @@ function planningNotes(ev) {
   return fields.filter(([,value])=>typeof value==='string' && value.trim())
     .map(([label,value])=>'<div class="meta-row"><strong>'+label+'</strong> '+escHtml(value)+'</div>').join('');
 }
+
+// Shared platform menu (also bundled independently for the directory and app).
+;(() => {
+  if (!document.head || !document.body || document.getElementById('platformMenu')) return;
+  const app = location.pathname.startsWith('/app/');
+  const bar = document.querySelector(app ? 'body > header' : '.masthead-top');
+  if (!bar) return;
+  const edition = JSON.parse(document.getElementById('editionConfig')?.textContent || '{}');
+  if (edition.preview) return;
+  const cities = ['Wellington', 'Auckland', 'Christchurch', 'Tauranga'];
+  const national = 'https://whatsonnz.co.nz/';
+  const guide = id => id === 'wellington' ? 'https://whatsonwellington.co.nz/' : national + id + '/';
+  const style = document.createElement('style');
+  style.textContent = `
+    #menuToggle,#platformMenu button {appearance:none;background:none;color:var(--ink);border:0;cursor:pointer}
+    #menuToggle,#platformMenu .dismiss {display:grid;place-items:center;min-height:44px;width:44px;padding:0;border-radius:50%;flex:none}
+    #menuToggle {margin:0 8px 0 -6px}
+    #menuToggle + * {margin-right:auto}
+    #menuToggle + a {font:normal clamp(21px,6vw,27px) Georgia;letter-spacing:-.05em;color:var(--ink)}
+    #menuToggle ~ #city {font-size:clamp(13px,3.7vw,16px)}
+    #menuToggle:hover,#platformMenu :is(a,button):hover {background:var(--panel)}
+    #platformMenu {box-sizing:border-box;position:fixed;inset:0 auto 0 0;margin:0;width:min(360px,92vw);
+      height:100%;height:100dvh;max-height:none;max-width:none;border:0;overflow:auto;overscroll-behavior:contain;
+      padding:calc(14px + env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom));
+      color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif;box-shadow:4px 0 28px #0002}
+    #platformMenu::backdrop {background:rgba(17,24,23,.48)}
+    html:has(#platformMenu[open]),body:has(#platformMenu[open]) {overflow:hidden}
+    #platformMenu .menuHeading {display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid}
+    #platformMenu h2 {margin:0;color:inherit;font:normal 30px/1.2 Georgia,serif;letter-spacing:-.04em}
+    #platformMenu .dismiss {font:normal 28px system-ui;margin-right:-8px}
+    #platformMenu .row {display:flex;align-items:center;justify-content:space-between;gap:6px;box-sizing:border-box;
+      width:100%;min-height:58px;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;
+      color:var(--ink);text-align:left;font:550 16px/1.4 system-ui;text-decoration:none;overflow-wrap:anywhere}
+    #platformMenu .row span,#platformMenu .back {color:var(--accent)}
+    #platformMenu .back {min-height:46px;padding:0;font:600 15px system-ui}
+    #platformMenu p {font:inherit;color:inherit;margin:16px 0}
+    @media(max-width:365px){#menuToggle + .brand {font-size:21px} #menuToggle + span:not(.brand){font-size:12px}}
+  `;
+  document.head.append(style);
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.id = 'menuToggle';
+  toggle.setAttribute('aria-label','Menu');
+  toggle.setAttribute('aria-haspopup','dialog');
+  toggle.setAttribute('aria-controls','platformMenu');
+  toggle.setAttribute('aria-expanded','false');
+  toggle.innerHTML = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>';
+  bar.prepend(toggle);
+  const drawer = document.createElement('dialog');
+  drawer.id = 'platformMenu';
+  drawer.setAttribute('aria-labelledby','menuHeading');
+  drawer.innerHTML = '<div class="menuHeading"><h2 id="menuHeading" tabindex="-1"></h2><button class="dismiss" aria-label="Close menu">×</button></div><div class="menuItems"></div>';
+  document.body.append(drawer);
+  const heading = drawer.querySelector('h2'), items = drawer.querySelector('.menuItems');
+  function row(label, action, hint = '→') {
+    const el = document.createElement(typeof action === 'string' ? 'a' : 'button');
+    el.className = 'row';
+    el.textContent = label;
+    if (typeof action === 'string') el.href = action;
+    else el.onclick = action;
+    const end = document.createElement('span');
+    end.textContent = hint;
+    if (hint !== 'Current') end.setAttribute('aria-hidden','true');
+    el.append(end);
+    items.append(el);
+    return el;
+  }
+  function panel(title, copy) {
+    heading.textContent = title;
+    items.innerHTML = '<button class="back">← Menu</button>';
+    items.firstChild.onclick = () => menu(title);
+    if (copy) {
+      const p = document.createElement('p');
+      p.textContent = copy;
+      items.append(p);
+    }
+    heading.focus();
+  }
+  function locations(suggest) {
+    panel(suggest ? 'Suggest an event' : 'Switch location', suggest ? 'Choose the region where the event takes place.' : '');
+    for (const city of cities) {
+      const id = city.toLowerCase();
+      const current = !suggest && id === edition.id;
+      const url = suggest ? guide(id) + '#suggest' : app ? '/app/' + id + '/' : guide(id);
+      const link = row(city, current ? () => drawer.close() : url, current ? 'Current' : '→');
+      if (current) link.setAttribute('aria-current','true');
+    }
+  }
+  const form = document.getElementById('suggest');
+  function showForm() {
+    if (drawer.open) drawer.close();
+    form.open = true;
+    form.scrollIntoView({block:'start'});
+    form.querySelector('input').focus({preventScroll:true});
+  }
+  function menu(previous) {
+    heading.textContent = 'Menu';
+    items.replaceChildren();
+    row('About', form ? edition.base + '?s=about' : () => {
+      panel('About','Chris, Ash and their family built What’s On NZ to help whānau find things to do together. The guide is free, with no ads or sponsorships.');
+    });
+    row('Contact us', () => {
+      panel('Contact us','Have a question, correction or idea? Email the team and include your city.');
+      const email = edition.email || 'whatsonwelly@gmail.com';
+      row(email,'mailto:' + email + '?subject=' + encodeURIComponent('What’s On ' + (edition.name || 'NZ')), '↗');
+    });
+    row('Suggest an event', form ? showForm : edition.id ? guide(edition.id) + '#suggest' : () => locations(true));
+    row('Switch location', () => locations(false));
+    if (app || form) row('What’s On NZ',national,'↗');
+    if (previous) Array.from(items.children).find(el => el.firstChild.textContent === previous)?.focus();
+  }
+  toggle.onclick = () => {
+    menu();
+    drawer.showModal();
+    toggle.setAttribute('aria-expanded','true');
+  };
+  drawer.querySelector('.dismiss').onclick = () => drawer.close();
+  drawer.onclose = () => toggle.setAttribute('aria-expanded','false');
+  drawer.onclick = e => {
+    if (e.target === drawer && e.clientX >= drawer.getBoundingClientRect().right) drawer.close();
+  };
+  if (form && location.hash === '#suggest') window.addEventListener('load',showForm,{once:true});
+})();
