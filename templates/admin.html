@@ -31,8 +31,9 @@
   <div id="dashboard" class="dashboard hidden">
 
     <header class="editor-bar">
-      <strong>Admin</strong>
-      @@switch@@
+      <label class="admin-city"><span>City</span>
+        <select id="adminCity" autocomplete="off" aria-label="Switch admin city">@@switch@@</select>
+      </label>
       <button type="button" id="viewToggle" aria-controls="management" aria-expanded="false">Manage events</button>
       <button type="button" onclick="openModal()">+ Add event</button>
       <span id="adminEmail" class="admin-email"></span>

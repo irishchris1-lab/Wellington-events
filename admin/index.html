@@ -31,8 +31,9 @@
   <div id="dashboard" class="dashboard hidden">
 
     <header class="editor-bar">
-      <strong>Admin</strong>
-
+      <label class="admin-city"><span>City</span>
+        <select id="adminCity" autocomplete="off" aria-label="Switch admin city"><option value="https://whats-on-auckland-preview.irishchris.chatgpt.site/auckland/admin/">Auckland · Preview</option><option value="https://whats-on-christchurch-preview.irishchris.chatgpt.site/christchurch/admin/">Christchurch · Preview</option><option value="https://whats-on-tauranga-preview.irishchris.chatgpt.site/tauranga/admin/">Tauranga · Preview</option><option value="https://whatsonwellington.co.nz/admin/" selected>Wellington · Live</option></select>
+      </label>
       <button type="button" id="viewToggle" aria-controls="management" aria-expanded="false">Manage events</button>
       <button type="button" onclick="openModal()">+ Add event</button>
       <span id="adminEmail" class="admin-email"></span>

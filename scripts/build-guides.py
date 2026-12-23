@@ -67,9 +67,22 @@ def generate(key, cfg, out, sites, preview):
         origin=CONFIGS[k]['origin']
         return ('' if preview or cfg['origin']==origin else origin)+sites[k]
     def switch(admin):
+        if admin:
+            # Only navigate between editors. Never change a running editor's database.
+            choices = []
+            for k, info in sorted(CONFIGS.items(), key=lambda item: item[1]['name']):
+                if info['status'] not in ('preview', 'live'):
+                    continue
+                live = info['status']=='live'
+                origin = info['origin'] if live else f'https://whats-on-{k}-preview.irishchris.chatgpt.site'
+                url = ('' if preview else origin) + info['base'] + 'admin/'
+                selected = ' selected' if k==key else ''
+                label = escape(info['name']) + (' · Live' if live and not preview else ' · Preview')
+                choices.append(f'<option value="{escape(url)}"{selected}>{label}</option>')
+            return ''.join(choices)
         if len(sites)==1:
             return ''
-        links = ''.join(f'<a href="{link(k)}{"admin/" if admin else ""}"'+(' aria-current="page"' if k==key else '')+f'>{CONFIGS[k]["name"]}</a>' for k,path in sites.items())
+        links = ''.join(f'<a href="{link(k)}"'+(' aria-current="page"' if k==key else '')+f'>{CONFIGS[k]["name"]}</a>' for k,path in sites.items())
         return '<nav class="edition-links" aria-label="Choose city">'+('Local preview · ' if preview else '')+links+'</nav>'
     def partial(name):
         p=folder/(name+'.html')

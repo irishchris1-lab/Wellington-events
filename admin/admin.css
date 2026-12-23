@@ -651,3 +651,24 @@ fieldset.form-row { min-width: 0; border: 0; }
 .editor-bar:has(.edition-links), .editor-bar .edition-links {display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .editor-bar .edition-links a {display:inline-flex}
 .editor-bar .edition-links [aria-current] {color:#26261f;background:#f8f6ef}
+
+.editor-bar { flex-wrap:wrap }
+.admin-city { display:flex; gap:9px; align-items:center; font-weight:600 }
+.admin-city select {
+  min-height:44px; max-width:100%; padding:0 8px; font:inherit; font-size:16px;
+  color:#26261f; background:#f8f6ef; border:1px solid #bdbbb0; border-radius:4px;
+  cursor:pointer; color-scheme:light
+}
+.admin-city select:focus-visible { outline:3px solid #f2a28d; outline-offset:2px }
+.editor-bar .storage-note { font-size:.8rem; color:#e2dece }
+@media(max-width:980px) {
+  .editor-bar .admin-email { display:none }
+  .editor-bar { justify-content:flex-start }
+  .admin-city { margin-right:auto }
+}
+@media(max-width:790px) {
+  .admin-city { width:100%; margin:0 }
+  .admin-city select { flex:1; min-width:0 }
+  .editor-bar button { flex:1 1 auto; justify-content:center; min-height:44px }
+  .editor-bar .storage-note { flex-basis:100% }
+}

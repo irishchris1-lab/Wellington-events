@@ -1363,6 +1363,7 @@ function loadAbout() {
     if (d.para1) document.getElementById('aPara1').value = d.para1;
     if (d.para2) document.getElementById('aPara2').value = d.para2;
     if (d.para3) document.getElementById('aPara3').value = d.para3;
+    aboutChanged = false;
   }).catch(err => showToast('Could not load about: ' + err.message));
 }
 
@@ -1382,6 +1383,7 @@ async function saveAbout() {
   btn.textContent = 'Saving…';
   try {
     await editionCollection(db, 'siteConfig').doc('about').set(data, { merge: true });
+    aboutChanged = false;
     showToast('About section updated.');
   } catch (err) {
     showToast('Save failed: ' + err.message);
@@ -1390,3 +1392,25 @@ async function saveAbout() {
     btn.textContent = 'Save About';
   }
 }
+
+// Keep the selected city aligned with the authenticated document, including Back.
+const citySelector = document.getElementById('adminCity');
+let aboutChanged = false;
+document.getElementById('aboutPanelBody').addEventListener('input', () => { aboutChanged = true; });
+function restoreAdminCity() {
+  citySelector.selectedIndex = Array.from(citySelector.options || []).findIndex(o => o.defaultSelected);
+}
+window.addEventListener('pageshow', restoreAdminCity);
+citySelector.addEventListener('change', () => {
+  const destination = citySelector.selectedOptions[0];
+  restoreAdminCity();
+  if (!destination || destination.defaultSelected) return;
+  if (savingPick || ['submitBtn','jsonImportBtn','saveAboutBtn','importBtn'].some(id => document.getElementById(id)?.disabled)) {
+    showToast('Wait for the current save to finish before switching cities.');
+    return;
+  }
+  const openEvent = !document.getElementById('modalOverlay').classList.contains('hidden');
+  if ((openEvent || aboutChanged || document.getElementById('jsonInput').value.trim()) &&
+      !window.confirm('Discard unsaved changes and switch to ' + destination.textContent + '?')) return;
+  window.location.assign(destination.value);
+});
