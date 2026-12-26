@@ -130,6 +130,7 @@ const EDITORIAL_PICKS_BY_WEEK = Object.freeze({
   '2026-11-30': ['upper-hutt-santa-parade-2026-12-06'],
   '2026-12-07': ['a-christmas-cracker-2026-12-12', 'h2o-xtream-30th-birthday-pool-party-2026', 'pacific-night-market-porirua-2026-12-11'],
   '2026-12-14': ['wellington-phoenix-v-auckland-fc-2026-12-19', 'christmas-crafternoon-war-memorial-library-2026', 'christmas-on-the-lawn-2026-12-19'],
+  '2026-12-28': ['new-year-s-eve-on-the-waterfront-2026-12-31', 'super-smash-wellington-otago-2027-01-02', 'pick-your-own-lavender-2026-12-26'],
 });
 
 function readWeeklyPicks(value) {
